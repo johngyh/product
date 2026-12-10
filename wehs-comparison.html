@@ -616,7 +616,7 @@ function renderBenefitTable(elId, stage){
       return vals.map(([p,v])=>`<div style="white-space:nowrap;"><span style="font-weight:400;font-size:11px;color:var(--ink-600);">${periodLabel[p]}</span> ${fmt(v)} 元</div>`).join('');
     };
     body += `<tr class="total-row" style="border-top:3px solid var(--ns-gold-400);">
-      <td>身故／祝壽保險金<br><span style="font-weight:400;font-size:11px;color:var(--ink-600);">（${cstate.gender==='male'?'男':'女'}${cstate.age}歲投保・繳清後・未理賠・A級）</span></td>
+      <td>身故／祝壽保險金<br><span style="font-weight:400;font-size:11px;color:var(--ink-600);">（${cstate.gender==='male'?'男':'女'}${cstate.age}歲投保・繳清後・A級）</span><br><span style="font-weight:700;font-size:11px;color:#c0392b;">※ 需扣除已領過的理賠金</span></td>
       ${plans.map(pl=>`<td class="${planColors[pl]}">${cell(pl)}</td>`).join('')}
     </tr>`;
   }
