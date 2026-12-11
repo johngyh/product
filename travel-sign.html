@@ -406,18 +406,18 @@ function lifeMsg(){
   const p2=L.p2pn?`第 ${L.p2pn} 頁`:'要保書',ros=L.rosPns.length?`第 ${L.rosPns.join('、')} 頁`:'要保書';
   const who=L.corp?`蓋大小章（大章：${ph}；小章或簽名：${L.repN||'代表人'}）`:`由要保人 ${ph} 簽名`;
   const n=L.names.length;
-  return `您好，附件 PDF 是「${ph}」的南山人壽旅行平安保險要保文件，請在活動開始前${st}完成以下事項：\n\n`+
-  `1. 列印 PDF，在${p2}紅圈處${who}，完成後拍照或掃描回傳給我。\n\n`+
-  `2. 到郵局劃撥繳費${L.prem?`（保險費 ${L.prem.toLocaleString()} 元）`:''}\n　戶名：南山人壽保險股份有限公司\n　劃撥帳號：15149781\n　※ 劃撥單的匯款人請務必寫「${ph}」，不能寫其他人的名字。\n\n`+
-  `3. 被保險人名冊（${ros}）${n?`共 ${n} 位被保險人，`:''}每一位都需要本人親自簽名，這部分可以在活動結束後再補簽回傳。\n\n有任何問題隨時問我，謝謝！`;
+  return `您好，附件 PDF 是「${ph}」的南山人壽旅行平安保險要保文件，再麻煩在活動開始前${st}完成以下事項：\n\n`+
+  `1. 列印 PDF，在${p2}紅圈處${who}，完成後拍照或掃描回傳給我喔！\n\n`+
+  `2. 到郵局劃撥繳費${L.prem?`（保險費 ${L.prem.toLocaleString()} 元）`:''}\n　戶名：南山人壽保險股份有限公司\n　劃撥帳號：15149781\n　※ 劃撥單的匯款人請務必寫「${ph}」，不能寫其他人的名字喔！\n\n⚠️劃撥完畢再拍明細給我喔\n\n`+
+  `3. 被保險人名冊（${ros}）${n?`共 ${n} 位被保險人，`:''}每一位都需要本人親自簽名，這部分可以在活動結束後再補簽回傳就可以了。\n\n有任何問題隨時問我，謝謝！`;
 }
 function defMsg(){
   if(LIFE)return lifeMsg();
   const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
   const legal=marks.some(m=>m.active&&m.kind==='legal');
   const by=whoList();
-  const lines=by.length>1?'\n\n'+by.map(([w,c,pp])=>`・${w}：${c} 處（第 ${pp.join('、')} 頁）`).join('\n')+'\n\n不同人的簽名位置用不同顏色標示，請對照圖片上的名字簽。':'';
-  return `您好，附件 PDF 是您的旅平險要保文件。\n\n請打開 PDF，依照圖片中圈起來的位置${marks.some(m=>m.active&&/蓋/.test(m.label))?'簽名或蓋章':'親筆簽名'}（共 ${n} 處，在第 ${ps.join('、')} 頁）${legal?'，小朋友的簽名欄請寫小朋友的名字，法定代理人欄由要保人簽名':''}。${lines}\n\n簽好後拍照或掃描回傳給我就可以了，有任何問題隨時問我，謝謝！`;
+  const lines=by.length>1?'\n\n'+by.map(([w,c,pp])=>`・${w}：${c} 處（第 ${pp.join('、')} 頁）`).join('\n')+'\n\n不同人的簽名位置用不同顏色標示，再麻煩對照圖片上的名字簽名喔！':'';
+  return `您好，附件 PDF 是您的旅平險要保文件。\n\n再麻煩您打開 PDF，依照圖片中圈起來的位置${marks.some(m=>m.active&&/蓋/.test(m.label))?'簽名或蓋章':'親筆簽名'}（共 ${n} 處，在第 ${ps.join('、')} 頁）${legal?'，小朋友的簽名欄請寫小朋友的名字，法定代理人欄由要保人簽名':''}。${lines}\n\n簽好後拍照或掃描回傳給我就可以了喔！\n\n有任何問題隨時問我，謝謝！`;
 }
 function updateSummary(){
   const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
