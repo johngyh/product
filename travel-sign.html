@@ -125,7 +125,7 @@ const col=m=>whoCol.get(m.who)||RED;
 const tint=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const ROC=/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})$/;
 const T=s=>s.replace(/\s/g,'');
-let showSug=false,doc=null,fileName='',pages=[],marks=[],addMode=null;
+let LIFE=null,showSug=false,doc=null,fileName='',pages=[],marks=[],addMode=null;
 
 function age(s){const m=T(s).match(ROC);if(!m)return null;const b=new Date(+m[1]+1911,+m[2]-1,+m[3]),t=new Date();
   let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()==b.getMonth()&&t.getDate()<b.getDate()))a--;return a}
@@ -166,7 +166,7 @@ function detect(items,pn,pw){
       const d=row.find(i=>ROC.test(T(i.s))),ag=d?age(d.s):null;if(ag!=null)ages.push(ag);
       const name=T(nm.s).replace(/\*/g,'');
       const minor=ag!=null&&ag<18;
-      add(colX0,rowBot,colX1,rowTop,minor?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,'sign',true,name);
+      add(colX0,rowBot,colX1,Math.min(rowTop,nm.y-3),minor?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,'sign',true,name);
       const sl=line(st),col=sl.find(i=>/[：:]/.test(i.s)&&i.x>st.x),ex=col?col.x+col.w:st.x+80,nx=sl.find(i=>i.x>ex+2);
       add(ex+2,st.y-5,Math.min(nx?nx.x-4:ex+120,ex+140),st.y+st.h+8,'法定代理人簽名','legal',minor);
     });
@@ -210,7 +210,7 @@ function findAll(items,re){
 }
 const ORG=/公司|大學|學校|學院|中學|小學|國小|國中|高中|協會|基金會|醫院|事務所|社團|工會|商行|企業|機構|學會|中心|政府|局$|處$/;
 function lifeDetect(pages){
-  const res={marks:[],ages:[],ph:null};
+  const res={marks:[],ages:[],ph:null,names:[],prem:0};
   const p1=pages.find(P=>findAll(P.items,/旅行平安保險要保書/).length&&findAll(P.items,/南山人壽/).length);
   if(!p1)return res;
   const it1=p1.items,T2=s=>s.replace(/\s/g,'');
@@ -233,7 +233,9 @@ function lifeDetect(pages){
       const name=nm.s.trim();
       const d=P.items.find(i=>ROC.test(T2(i.s))&&i.y<nm.y-20&&i.y>nm.y-60&&i.x>f.x+60&&i.x<f.x+180);
       const ag=d?age(d.s):null;if(ag!=null)res.ages.push(ag);const minor=ag!=null&&ag<18;
-      res.marks.push({pn:P.pn,x0:f.x-8,y0:nm.y-9,x1:f.x+92,y1:f.y-7,label:minor?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,kind:'sign',active:true,who:name});
+      const f2=findAll(P.items,/意外身故保險金受益人/).filter(g=>g.y<nm.y&&g.y>nm.y-90).sort((a,b)=>b.y-a.y)[0];
+      res.names.push(name);
+      res.marks.push({pn:P.pn,x0:f.x-8,y0:f2?f2.y+10:nm.y-38,x1:f.x+92,y1:nm.y-3,label:minor?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,kind:'sign',active:true,who:name});
       const lg=findAll(P.items,/法定代理人姓名及簽署/).filter(g=>g.y<f.y&&g.y>f.y-160).sort((a,b)=>b.y-a.y)[0];
       if(lg)res.marks.push({pn:P.pn,x0:lg.x-4,y0:lg.y-38,x1:lg.x+96,y1:lg.y-17,label:corp?`${name} 的法定代理人簽名`:`法定代理人：${ph||''} 簽名`,kind:'legal',active:minor,who:corp?`${name}的家長`:ph,fixed:true});
     }
@@ -254,6 +256,9 @@ function lifeDetect(pages){
       if(!/詳附件/.test(nm1))res.marks.push({...R(.06,.165,.24,.21),label:n1?`${n1} 簽名`:'被保險人簽名',kind:'sign',active:true,who:n1||'被保險人'});
     }
   }
+  for(const P of ros)for(const f of findAll(P.items,/(\d[\d,]*)\s*元/))if(f.x>520)res.prem+=+f.m[1].replace(/,/g,'');
+  const sd=findAll(it1,/自民國\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日/)[0];
+  Object.assign(res,{life:true,corp,repN,start:sd?`${sd.m[1]}/${sd.m[2]}/${sd.m[3]}`:null,p2pn:p2?p2.pn:null,rosPns:ros.map(P=>P.pn)});
   res.pns=[p1.pn,...ros.map(P=>P.pn),...(p2?[p2.pn]:[])];
   return res;
 }
@@ -274,7 +279,7 @@ async function load(f){
     const r=detect(items,p,pg.view[2]);marks.push(...r.out);ages.push(...r.ages);if(r.ph&&!phName)phName=r.ph;if(r.ch&&!chName)chName=r.ch;
     pages.push({pn:p,pg,items});
   }
-  const LF=lifeDetect(pages);if(LF.pns)marks=marks.filter(m=>!LF.pns.includes(m.pn));marks.push(...LF.marks);ages.push(...LF.ages);if(LF.ph&&!phName)phName=LF.ph;
+  const LF=lifeDetect(pages);LIFE=LF.life?LF:null;if(LF.pns)marks=marks.filter(m=>!LF.pns.includes(m.pn));marks.push(...LF.marks);ages.push(...LF.ages);if(LF.ph&&!phName)phName=LF.ph;
   const minor=ages.some(a=>a<18);
   marks.forEach(m=>{if(m.active==='FAMILY')m.active=minor;if(m.fixed)return;if(m.kind==='legal'&&phName)m.label=`法定代理人：${phName} 簽名`;
     if(m.fixed)return;if(m.kind==='legal')m.who=phName||'法定代理人';
@@ -396,7 +401,18 @@ let msgEdited=false;
 function activePages(){return [...new Set(marks.filter(m=>m.active&&!m.ghost).map(m=>m.pn))].sort((a,b)=>a-b)}
 function whoList(){const mp=new Map();marks.filter(m=>m.active&&!m.ghost).forEach(m=>{const w=m.who||'其他';if(!mp.has(w))mp.set(w,[0,new Set()]);const e=mp.get(w);e[0]++;e[1].add(m.pn)});
   return [...mp].map(([w,[c,ps]])=>[w,c,[...ps].sort((a,b)=>a-b)])}
+function lifeMsg(){
+  const L=LIFE,ph=L.ph||'要保人',st=L.start?`（${L.start}）`:'';
+  const p2=L.p2pn?`第 ${L.p2pn} 頁`:'要保書',ros=L.rosPns.length?`第 ${L.rosPns.join('、')} 頁`:'要保書';
+  const who=L.corp?`蓋大小章（大章：${ph}；小章或簽名：${L.repN||'代表人'}）`:`由要保人 ${ph} 簽名`;
+  const n=L.names.length;
+  return `您好，附件 PDF 是「${ph}」的南山人壽旅行平安保險要保文件，請在活動開始前${st}完成以下事項：\n\n`+
+  `1. 列印 PDF，在${p2}紅圈處${who}，完成後拍照或掃描回傳給我。\n\n`+
+  `2. 到郵局劃撥繳費${L.prem?`（保險費 ${L.prem.toLocaleString()} 元）`:''}\n　戶名：南山人壽保險股份有限公司\n　劃撥帳號：15149781\n　※ 劃撥單的匯款人請務必寫「${ph}」，不能寫其他人的名字。\n\n`+
+  `3. 被保險人名冊（${ros}）${n?`共 ${n} 位被保險人，`:''}每一位都需要本人親自簽名，這部分可以在活動結束後再補簽回傳。\n\n有任何問題隨時問我，謝謝！`;
+}
 function defMsg(){
+  if(LIFE)return lifeMsg();
   const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
   const legal=marks.some(m=>m.active&&m.kind==='legal');
   const by=whoList();
