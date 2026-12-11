@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅平險簽名指引</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 業務員的隨身工具，俐落、可信，一手就能操作
+   IDEA: 像在要保書上拿紅筆圈出簽名處，再交給客戶
+   PICTURE: 簽名頁本身＋紅圈就是畫面
+   COLOUR/TYPE: 南山藍為主、黃色重點、綠色完成；Noto Sans TC
+   LAYOUT: 單欄、手機優先，底部固定操作列 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fb,#0b1526);--card:light-dark(#fff,#13233d);--ink:light-dark(#0d1b33,#e8eef8);--mute:light-dark(#5b6b85,#9aabc6);
+--blue:#0053a6;--blue2:light-dark(#003c7e,#0a3f80);--yel:#ffc20e;--grn:light-dark(#3c9a3f,#6cc070);--red:#e60012;--line:light-dark(#dbe3ef,#24385a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+button,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700}
+button:focus-visible,label:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;padding:28px 0 64px}
+header h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900;letter-spacing:.02em}
+header h1 b{color:var(--yel)}
+header p{margin:0;opacity:.88;max-width:34em}
+.pick{margin-top:-44px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,40,100,.14);padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pick label{flex:1 1 260px;display:flex;align-items:center;gap:14px;border:2px dashed var(--blue);border-radius:14px;padding:16px;cursor:pointer;min-height:76px}
+.pick label.drag{background:color-mix(in srgb,var(--yel) 20%,transparent)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick svg{flex:none}
+.pick strong{display:block;font-size:17px}
+.pick small{color:var(--mute)}
+.priv{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex:1 1 100%}
+.priv i{width:8px;height:8px;border-radius:50%;background:var(--grn);flex:none}
+</style>
+<header><div class="wrap">
+  <h1>旅平險<b>簽名指引</b></h1>
+  <p>選擇要保書 PDF，自動找出客戶要簽名的位置並畫上紅圈，輸出成圖片傳給客戶。</p>
+</div></header>
+<div class="wrap">
+  <div class="pick">
+    <label id="drop"><input type="file" id="file" accept="application/pdf,.pdf">
+      <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 2h24l12 12v34a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e8f0fb" stroke="#0053a6" stroke-width="2.5"/><path d="M28 2v12h12" fill="none" stroke="#0053a6" stroke-width="2.5"/><ellipse cx="21" cy="36" rx="13" ry="6.5" fill="none" stroke="#e60012" stroke-width="2.5"/><path d="M12 36c3-4 5 3 8-1s4 2 9-1" fill="none" stroke="#0d1b33" stroke-width="1.6"/></svg>
+      <span><strong id="pickT">選擇要保書 PDF</strong><small id="pickS">一般旅平險、來電保平安都可以</small></span>
+    </label>
+    <div class="priv"><i></i>檔案只在這台裝置上處理，不會上傳到任何地方</div>
+  </div>
+</div>
+
+<style>
+#status{margin:22px 0 6px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#status .who{display:flex;flex-wrap:wrap;gap:4px 14px;flex:1 1 100%;font-weight:500;font-size:14px}#status .who i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#status .n{background:var(--red);color:#fff;border-radius:999px;padding:2px 12px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px}
+.sug{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:40px}.sug input{width:20px;height:20px;accent-color:var(--blue)}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend em{width:22px;height:12px;border-radius:50%;border:2.5px solid var(--red);display:inline-block}
+.legend em.off{border:2px dashed #8a97ab}
+.pg{background:var(--card);border-radius:16px;margin:0 0 18px;overflow:hidden;border:1px solid var(--line)}
+.pg h3{margin:0;padding:12px 16px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.pg h3 small{color:var(--mute);font-weight:500}
+.pg .tools{display:flex;gap:8px}
+.pg .tools button{min-height:36px;padding:0 12px;font-size:14px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--ink)}
+.pg .tools button.on{background:var(--yel);color:#0d1b33}
+.stage{position:relative;background:#fff;touch-action:manipulation}
+.stage canvas{display:block;width:100%;height:auto}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage.adding{cursor:crosshair}
+.mk{cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+</style>
+<div class="wrap">
+  <div id="status"></div>
+  <p class="hint" id="hint" hidden>點紅圈可取消；要補圈，按「＋補圈」再點頁面。</p>
+  <div class="legend" id="legend" hidden><label class="sug"><input type="checkbox" id="sug"> 顯示其他可能的簽名欄（灰色虛線，點一下可改成紅圈）</label></div>
+  <div id="pages"></div>
+</div>
+
+<style>
+.msg{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:16px;margin:8px 0 18px}
+.msg h2{font-size:17px;margin:0 0 8px}
+.msg textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.msg .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn2{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:5;box-shadow:0 -6px 20px rgba(0,30,80,.08)}
+.bar button{flex:1 1 0;max-width:260px}
+.pri{background:var(--blue);color:#fff}
+.lineb{background:#06c755;color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0d1b33;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+</style>
+<div class="wrap" id="msgWrap" hidden>
+  <div class="msg">
+    <h2>傳給客戶的訊息</h2>
+    <textarea id="msg"></textarea>
+    <div class="row"><button class="btn2" id="copy">複製訊息</button><button class="btn2" id="resetMsg">恢復預設文字</button></div>
+  </div>
+</div>
+<div class="bar" id="bar" hidden>
+  <button class="lineb" id="share">分享圖片</button>
+  <button class="pri" id="dl">下載圖片</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const LIB='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+pdfjsLib.GlobalWorkerOptions.workerSrc=LIB+'pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+const RED='#e60012',BLUE='#0053a6';
+const PAL=['#e60012','#0a5bd8','#14883a','#8a2be2','#e06c00','#00838f','#c2185b','#5d4037'];
+let whoCol=new Map();
+const col=m=>whoCol.get(m.who)||RED;
+const tint=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+const ROC=/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})$/;
+const T=s=>s.replace(/\s/g,'');
+let showSug=false,doc=null,fileName='',pages=[],marks=[],addMode=null;
+
+function age(s){const m=T(s).match(ROC);if(!m)return null;const b=new Date(+m[1]+1911,+m[2]-1,+m[3]),t=new Date();
+  let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()==b.getMonth()&&t.getDate()<b.getDate()))a--;return a}
+
+/* ---------- 偵測簽名位置（PDF 座標，y 向上） ---------- */
+function detect(items,pn,pw){
+  const out=[],ages=[];let ph=null;
+  const hd=items.find(i=>/^一、要保人/.test(T(i.s)));
+  if(hd){const c=items.find(i=>i.y<hd.y-4&&i.y>hd.y-30&&i.x>95&&i.x<270&&/^[\u4e00-\u9fff]{2,4}$/.test(T(i.s)));if(c)ph=T(c.s)}
+  const line=a=>items.filter(i=>Math.abs(i.y-a.y)<3.5).sort((p,q)=>p.x-q.x);
+  const BOIL=/※|未成年|方簽名|委託|理各項|聲明同意|即要保人|被保險人|投保事宜|^[()（）]$/;
+  const add=(x0,y0,x1,y1,label,kind,active,who)=>out.push({pn,x0,y0,x1,y1,label,kind,active,who});
+  // 1. 被保險人表格（表頭「姓名及簽名 / 姓名及親簽」）
+  for(const h of items.filter(i=>/^(簽名|親簽)$/.test(T(i.s)))){
+    const L=line(h),preI=L.filter(i=>i.x<h.x&&i.x>h.x-110);
+    if(!/姓名/.test(preI.map(i=>T(i.s)).join('')))continue;
+    const colX0=Math.min(...preI.map(i=>i.x))-4,right=L.find(i=>i.x>h.x+h.w+2);
+    if(T(h.s)==='親簽'){ // 來電保平安 會員資料
+      const ids=items.filter(i=>/^[A-Z]\d{9}$/.test(T(i.s))&&i.y<h.y&&i.x>h.x&&i.x<h.x+80);
+      for(const id of ids){
+        const nm=items.find(i=>Math.abs(i.y-id.y)<3&&i.x<id.x&&i.x>=colX0-8);if(!nm)continue;
+        const d=items.find(i=>ROC.test(T(i.s))&&i.y<id.y&&i.y>id.y-40&&i.x>id.x-5&&i.x<id.x+110);
+        const ag=d?age(d.s):null;if(ag!=null)ages.push(ag);
+        const name=T(nm.s).replace(/\*/g,''),r=[nm.x-4,id.y-60,id.x-3,id.y-4];
+        if(!ph)ph=name;add(...r,ag!=null&&ag<18?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,'sign',true,name);
+      }
+      continue;
+    }
+    const colX1=(right?right.x:h.x+70)-16;
+    const boil=items.filter(i=>i.y<h.y-2&&i.y>h.y-45&&i.x<colX1&&/委託|投保事宜|聲明同意|※被保險人/.test(i.s));
+    const top=boil.length?Math.min(...boil.map(i=>i.y))-2:h.y-8;
+    const stars=items.filter(i=>/^★/.test(T(i.s))&&i.y<h.y&&i.x<colX0+15&&line(i).some(j=>/法定/.test(j.s))).sort((p,q)=>q.y-p.y);
+    stars.forEach((st,k)=>{
+      const rowTop=k?stars[k-1].y-4:top,rowBot=st.y+11;
+      const row=items.filter(i=>i.y<rowTop&&i.y>st.y-2);
+      if(row.some(i=>/詳名冊/.test(i.s)))return;
+      const nm=row.find(i=>i.x<colX1&&i.y>rowBot-2&&!BOIL.test(T(i.s))&&T(i.s).length>1);if(!nm)return;
+      const d=row.find(i=>ROC.test(T(i.s))),ag=d?age(d.s):null;if(ag!=null)ages.push(ag);
+      const name=T(nm.s).replace(/\*/g,'');
+      const minor=ag!=null&&ag<18;
+      add(colX0,rowBot,colX1,rowTop,minor?`${name} 簽名（寫小朋友名字）`:`${name} 簽名`,'sign',true,name);
+      const sl=line(st),col=sl.find(i=>/[：:]/.test(i.s)&&i.x>st.x),ex=col?col.x+col.w:st.x+80,nx=sl.find(i=>i.x>ex+2);
+      add(ex+2,st.y-5,Math.min(nx?nx.x-4:ex+120,ex+140),st.y+st.h+8,'法定代理人簽名','legal',minor);
+    });
+  }
+  // 2. 「○○簽名：」這類欄位
+  for(const a of items){
+    const s=T(a.s);if(!/(簽名|簽署)[：:]?$/.test(s))continue;
+    const L=line(a);if(L.some(i=>/^★/.test(T(i.s))))continue;
+    let ce;
+    if(/[：:]$/.test(s))ce=a.x+a.w;
+    else{const c=L.find(i=>i.x>=a.x+a.w-2&&i.x<a.x+a.w+8&&/^[：:]$/.test(T(i.s)));if(!c)continue;ce=c.x+c.w}
+    const label=(L.filter(i=>i.x<a.x&&i.x>a.x-360).map(i=>T(i.s)).join('')+s).replace(/[：:]$/,'').split(/[：:]/).pop();
+    if(/業務員|招攬|代理人公司|經紀人|[A-Z]\d{3}/.test(label))continue;
+    if(items.some(i=>i.y>a.y&&i.y<a.y+18&&i.x>a.x-70&&i.x<a.x+30&&/業務員|招攬/.test(i.s)))continue;
+    const nx=items.filter(i=>Math.abs(i.y-a.y)<10&&i.x>ce+2&&/法定|簽|日期|^[(（]/.test(T(i.s))).sort((p,q)=>p.x-q.x)[0];
+    const nb=items.filter(i=>{if(!(i.y>a.y-15&&i.y<a.y+25&&Math.abs(i.y-a.y)>=5&&i.x>ce+50)||T(i.s).length<3||/^[\d*\-–/.]+$/.test(T(i.s)))return false;
+      const pe=Math.max(-1e9,...items.filter(j=>Math.abs(j.y-i.y)<3&&j.x<i.x).map(j=>j.x+j.w));return i.x-pe>6}).sort((p,q)=>p.x-q.x)[0]; // 右側的方框/其他欄位
+    const x1=Math.min(nx?nx.x-10:ce+150,nb?nb.x-12:ce+150,ce+150,pw-8);
+    const legal=/法定/.test(label);
+    const name=legal?'法定代理人簽名':/持卡人/.test(label)?'持卡人簽名':/要保人/.test(label)?'要保人簽名':label;
+    add(ce+2,a.y-5,x1,a.y+a.h+8,name,legal?'legal':'sign',legal?'FAMILY':true);
+  }
+  let ch=null;const NM=/^[\u4e00-\u9fff]{2,4}$/;
+  for(const k of items.filter(i=>/正楷姓名|持卡人.*簽名/.test(T(i.s))||(/^簽名[：:]?$/.test(T(i.s))&&line(i).some(j=>/持卡人/.test(j.s))))){
+    const c=line(k).find(i=>i.x>k.x&&i.x<k.x+k.w+80&&NM.test(T(i.s)));if(c){ch=T(c.s);break}}
+  return {out,ages,ph,ch};
+}
+
+/* ---------- 載入 PDF ---------- */
+async function load(f){
+  fileName=f.name.replace(/\.pdf$/i,'');
+  $('pickT').textContent=f.name;$('pickS').textContent='讀取中…';
+  $('pages').innerHTML='';$('status').textContent='';
+  try{
+    doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),cMapUrl:LIB+'cmaps/',cMapPacked:true,standardFontDataUrl:LIB+'standard_fonts/'}).promise;
+  }catch(e){$('pickS').textContent='這個檔案打不開，請確認是 PDF';return}
+  pages=[];marks=[];let ages=[],phName=null,chName=null;
+  for(let p=1;p<=doc.numPages;p++){
+    $('pickS').textContent=`分析第 ${p}/${doc.numPages} 頁…`;
+    const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    const items=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:i.height||9}));
+    const r=detect(items,p,pg.view[2]);marks.push(...r.out);ages.push(...r.ages);if(r.ph&&!phName)phName=r.ph;if(r.ch&&!chName)chName=r.ch;
+    pages.push({pn:p,pg,items});
+  }
+  const minor=ages.some(a=>a<18);
+  marks.forEach(m=>{if(m.active==='FAMILY')m.active=minor;if(m.kind==='legal'&&phName)m.label=`法定代理人：${phName} 簽名`;
+    if(m.kind==='legal')m.who=phName||'法定代理人';
+    if(m.label==='要保人簽名'){m.who=phName||'要保人';if(phName)m.label=`要保人：${phName} 簽名`}
+    if(m.label==='持卡人簽名'){m.who=chName||phName||'持卡人';if(chName||phName)m.label=`持卡人：${chName||phName} 簽名`}});
+  whoCol=new Map();[...marks].sort((a,b)=>a.pn-b.pn||b.y1-a.y1).forEach(m=>{if(m.who&&!whoCol.has(m.who))whoCol.set(m.who,PAL[whoCol.size%PAL.length])});
+  $('pickS').textContent=`共 ${doc.numPages} 頁・點這裡換檔案`;
+  await renderAll();
+}
+
+/* ---------- 畫面 ---------- */
+async function renderAll(){
+  const box=$('pages');box.innerHTML='';
+  const used=[...new Set(marks.filter(m=>m.ghost||(m.active||showSug)).map(m=>m.pn))].sort((a,b)=>a-b);
+  $('hint').hidden=$('legend').hidden=$('msgWrap').hidden=$('bar').hidden=!doc;
+  if(!used.length){box.innerHTML='<div class="empty">沒有自動找到簽名欄。可以到下方任一頁按「＋補圈」手動加。</div>'}
+  const show=used.length?used:[1];
+  for(const pn of show){
+    const P=pages[pn-1];
+    const sec=document.createElement('section');sec.className='pg';sec.dataset.pn=pn;
+    sec.innerHTML=`<h3><span>第 ${pn} 頁 <small></small></span><span class="tools"><button data-a="add">＋補圈</button></span></h3><div class="stage"><canvas></canvas><svg></svg></div>`;
+    box.appendChild(sec);
+    const s=Math.min(2,1400/P.pg.view[2]),vp=P.pg.getViewport({scale:s});
+    const cv=sec.querySelector('canvas');cv.width=vp.width;cv.height=vp.height;
+    P.vp=vp;P.canvas=cv;
+    await P.pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    drawOverlay(pn);
+  }
+  // 其他頁也可以補圈
+  if(doc&&doc.numPages>show.length){
+    const more=document.createElement('p');more.className='hint';
+    more.innerHTML=`其他頁沒有偵測到簽名欄。需要的話：<select id="morePg" style="font:inherit;min-height:40px;border-radius:10px">${pages.filter(p=>!show.includes(p.pn)).map(p=>`<option value="${p.pn}">第 ${p.pn} 頁</option>`).join('')}</select> <button class="btn2" id="moreBtn" style="min-height:40px">顯示這頁</button>`;
+    box.appendChild(more);
+    $('moreBtn').onclick=async()=>{const pn=+$('morePg').value;marks.push({pn,x0:0,y0:0,x1:0,y1:0,label:'',kind:'sign',active:false,ghost:true});await renderAll();document.querySelector(`[data-pn="${pn}"]`).scrollIntoView({behavior:'smooth'})};
+  }
+  updateSummary();
+}
+
+function geo(m,vp){
+  const [a,b,c,d]=vp.convertToViewportRectangle([m.x0,m.y0,m.x1,m.y1]);
+  const x=Math.min(a,c),y=Math.min(b,d),w=Math.abs(c-a),h=Math.abs(d-b),k=vp.scale;
+  return {cx:x+w/2,cy:y+h/2,rx:w/2+3*k,ry:Math.max(h/2+5*k,15*k),k}
+}
+const mctx=document.createElement('canvas').getContext('2d');
+const ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+function layout(pn,order,onlyActive){
+  const P=pages[pn-1],vp=P.vp,k=vp.scale,W=vp.width,H=vp.height,fs=11*k,th=fs*1.6,gap=4*k;
+  mctx.font=`700 ${fs}px "Noto Sans TC",sans-serif`;
+  const rect=i=>{const [a,b,c,d]=vp.convertToViewportRectangle([i.x,i.y-1,i.x+i.w,i.y+i.h]);return [Math.min(a,c),Math.min(b,d),Math.abs(c-a),Math.abs(d-b)]};
+  const txt=P.items.filter(i=>!/簽名|簽署|親簽/.test(i.s)).map(rect),sigT=P.items.filter(i=>/簽名|簽署|親簽/.test(i.s)).map(rect);
+  const ms=marks.filter(m=>m.pn===pn&&!m.ghost&&(!onlyActive||m.active));
+  const gs=ms.map(m=>geo(m,vp)),ell=gs.map(g=>[g.cx-g.rx,g.cy-g.ry,2*g.rx,2*g.ry]);
+  const placed=[],res=new Map();
+  ms.forEach((m,idx)=>{
+    const g=gs[idx],lbl=m.active?`${order.get(m)}. ${m.label}`:m.label,tw=mctx.measureText(lbl).width+fs*1.4;
+    const C=[];
+    for(let dy=-4;dy<=4;dy++)for(const ax of [g.cx-g.rx-gap-tw,g.cx-g.rx-tw/2,g.cx-g.rx,g.cx-tw/2,g.cx+g.rx-tw,g.cx+g.rx-tw/2,g.cx+g.rx+gap])
+      C.push([ax,g.cy-th/2+dy*th*.75]);
+    let best=null,bs=Infinity;
+    for(const [x,y] of C){
+      const r=[x,y,tw,th];
+      if(x<2||y<2||x+tw>W-2||y+th>H-2)continue;
+      const dx=Math.max(0,Math.abs(x+tw/2-g.cx)-g.rx-tw/2),dy2=Math.max(0,Math.abs(y+th/2-g.cy)-g.ry-th/2);
+      let sc=Math.hypot(dx,dy2)*th*.35;
+      for(const t of txt)sc+=ov(r,t);
+      for(const t of sigT)sc+=ov(r,t)*40;
+      ell.forEach((e,j)=>{sc+=ov(r,e)*(j===idx?3:300)});
+      for(const q of placed)sc+=ov(r,q)*500;
+      if(sc<bs){bs=sc;best=r}
+    }
+    if(!best)best=[Math.max(2,g.cx-g.rx),Math.max(2,g.cy-g.ry-th-gap),tw,th];
+    placed.push(best);
+    // 引導線：標籤離紅圈較遠時
+    const bx=best[0]+tw/2,by=best[1]+th/2,ang=Math.atan2(by-g.cy,bx-g.cx);
+    const ex=g.cx+g.rx*Math.cos(ang),ey=g.cy+g.ry*Math.sin(ang);
+    const px=Math.min(Math.max(ex,best[0]),best[0]+tw),py=Math.min(Math.max(ey,best[1]),best[1]+th);
+    const lead=Math.hypot(px-ex,py-ey)>gap*2?[ex,ey,px,py]:null;
+    res.set(m,{x:best[0],y:best[1],tw,th,fs,lbl,lead});
+  });
+  return res;
+}
+function drawOverlay(pn){
+  const P=pages[pn-1],vp=P.vp,sec=document.querySelector(`[data-pn="${pn}"]`);if(!sec)return;
+  const svg=sec.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${vp.width} ${vp.height}`);
+  const order=numbering(),lay=layout(pn,order,!showSug);
+  svg.innerHTML=marks.map((m,i)=>m.pn!==pn||m.ghost||(!m.active&&!showSug)?'':(()=>{
+    const g=geo(m,vp),on=m.active,L=lay.get(m),lbl=L.lbl,fs=L.fs,tw=L.tw,tx=L.x,ty=L.y;
+    return `<g class="mk" data-i="${i}" role="button" tabindex="0" aria-label="${esc(lbl)}${on?'':'（未啟用）'}">
+      <ellipse cx="${g.cx}" cy="${g.cy}" rx="${g.rx}" ry="${g.ry}" fill="${on?tint(col(m),.08):'rgba(120,130,150,.06)'}" stroke="${on?col(m):'#8a97ab'}" stroke-width="${(on?2.6:1.6)*g.k}" ${on?'':`stroke-dasharray="${5*g.k} ${4*g.k}"`}/>
+      ${L.lead?`<line x1="${L.lead[0]}" y1="${L.lead[1]}" x2="${L.lead[2]}" y2="${L.lead[3]}" stroke="${on?col(m):'#8a97ab'}" stroke-width="${1.6*g.k}"/>`:''}<rect x="${tx}" y="${ty}" width="${tw}" height="${fs*1.6}" rx="${fs*.8}" fill="${on?col(m):'#8a97ab'}"/><text x="${tx+fs*.7}" y="${ty+fs*1.15}" font-size="${fs}" font-weight="700" fill="#fff" font-family="Noto Sans TC,sans-serif">${esc(lbl)}</text></g>`})()).join('');
+
+  const act=marks.filter(m=>m.pn===pn&&m.active&&!m.ghost).length;
+  sec.querySelector('h3 small').textContent=act?`${act} 處簽名`:'（不會輸出）';
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function numbering(){const mp=new Map();let n=0;[...marks].filter(m=>m.active&&!m.ghost).sort((a,b)=>a.pn-b.pn||b.y1-a.y1||a.x0-b.x0).forEach(m=>mp.set(m,++n));return mp}
+
+$('pages').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-a="add"]');
+  if(btn){const pn=+btn.closest('.pg').dataset.pn;addMode=addMode===pn?null:pn;
+    document.querySelectorAll('.pg').forEach(s=>{const on=+s.dataset.pn===addMode;s.querySelector('[data-a="add"]').classList.toggle('on',on);s.querySelector('[data-a="add"]').textContent=on?'點頁面放圈…':'＋補圈';s.querySelector('.stage').classList.toggle('adding',on)});return}
+  const mk=e.target.closest('.mk');
+  if(mk&&!addMode){const m=marks[+mk.dataset.i];if(m.manual&&m.active){marks.splice(+mk.dataset.i,1)}else m.active=!m.active;drawAllOverlays();return}
+  const st=e.target.closest('.stage');
+  if(st&&addMode){const pn=+st.closest('.pg').dataset.pn;if(pn!==addMode)return;
+    const P=pages[pn-1],r=st.getBoundingClientRect(),sx=P.vp.width/r.width;
+    const [px,py]=P.vp.convertToPdfPoint((e.clientX-r.left)*sx,(e.clientY-r.top)*sx);
+    marks.push({pn,x0:px-55,y0:py-12,x1:px+55,y1:py+12,label:'請在此簽名',kind:'sign',active:true,manual:true});
+    addMode=null;
+    document.querySelectorAll('.pg [data-a="add"]').forEach(b=>{b.classList.remove('on');b.textContent='＋補圈'});document.querySelectorAll('.stage').forEach(s=>s.classList.remove('adding'));
+    drawAllOverlays()}
+});
+$('sug').addEventListener('change',e=>{showSug=e.target.checked;renderAll()});
+$('pages').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.mk')){e.preventDefault();e.target.closest('.mk').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+function drawAllOverlays(){document.querySelectorAll('.pg').forEach(s=>drawOverlay(+s.dataset.pn));updateSummary()}
+
+/* ---------- 訊息 ---------- */
+let msgEdited=false;
+function activePages(){return [...new Set(marks.filter(m=>m.active&&!m.ghost).map(m=>m.pn))].sort((a,b)=>a-b)}
+function whoList(){const mp=new Map();marks.filter(m=>m.active&&!m.ghost).forEach(m=>{const w=m.who||'其他';if(!mp.has(w))mp.set(w,[0,new Set()]);const e=mp.get(w);e[0]++;e[1].add(m.pn)});
+  return [...mp].map(([w,[c,ps]])=>[w,c,[...ps].sort((a,b)=>a-b)])}
+function defMsg(){
+  const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
+  const legal=marks.some(m=>m.active&&m.kind==='legal');
+  const by=whoList();
+  const lines=by.length>1?'\n\n'+by.map(([w,c,pp])=>`・${w}：${c} 處（第 ${pp.join('、')} 頁）`).join('\n')+'\n\n不同人的簽名位置用不同顏色標示，請對照圖片上的名字簽。':'';
+  return `您好，附件 PDF 是您的旅平險要保文件。\n\n請打開 PDF，依照圖片中圈起來的位置親筆簽名（共 ${n} 處，在第 ${ps.join('、')} 頁）${legal?'，小朋友的簽名欄請寫小朋友的名字，法定代理人欄由要保人簽名':''}。${lines}\n\n簽好後拍照或掃描回傳給我就可以了，有任何問題隨時問我，謝謝！`;
+}
+function updateSummary(){
+  const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
+  const by=whoList();
+  $('status').innerHTML=doc?`<span class="n">${n} 處</span><span>需要簽名・第 ${ps.join('、')||'—'} 頁</span>`+(by.length>1?`<span class="who">${by.map(([w,c])=>`<i style="background:${whoCol.get(w)||RED}"></i>${esc(w)} ${c}`).join('')}</span>`:''):'';
+  if(!msgEdited)$('msg').value=defMsg();
+}
+$('msg').addEventListener('input',()=>{msgEdited=true});
+$('resetMsg').onclick=()=>{msgEdited=false;$('msg').value=defMsg()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);toast('已複製，貼到 LINE 即可')}catch(e){$('msg').select();document.execCommand('copy');toast('已複製')}};
+
+/* ---------- 輸出圖片 ---------- */
+async function buildImages(){
+  const order=numbering(),files=[];
+  for(const pn of activePages()){
+    const P=pages[pn-1],vp=P.vp,src=P.canvas,ms=marks.filter(m=>m.pn===pn&&m.active&&!m.ghost);
+    const k=vp.scale,lay=layout(pn,order,true),ppl=[...new Set(ms.map(m=>m.who).filter(Boolean))],multi=whoCol.size>1&&ppl.length>0;
+    const band=Math.round((multi?52:30)*k),cv=document.createElement('canvas');
+    cv.width=src.width;cv.height=src.height+band;const c=cv.getContext('2d');
+    c.fillStyle=BLUE;c.fillRect(0,0,cv.width,band);
+    c.fillStyle='#fff';c.font=`700 ${13*k}px "Noto Sans TC",sans-serif`;c.textBaseline='middle';
+    c.fillText(`第 ${pn} 頁｜請在圈起來的地方親筆簽名（${ms.length} 處）`,12*k,multi?16*k:band/2);
+    if(multi){let x=12*k;c.font=`700 ${11*k}px "Noto Sans TC",sans-serif`;
+      for(const w of ppl){const t=`${w} 簽`,tw=c.measureText(t).width+26*k;c.fillStyle='#fff';c.beginPath();c.roundRect(x,29*k,tw,17*k,8.5*k);c.fill();
+        c.fillStyle=whoCol.get(w);c.beginPath();c.arc(x+10*k,37.5*k,4*k,0,Math.PI*2);c.fill();c.fillText(t,x+18*k,38*k);x+=tw+6*k}}
+    c.fillStyle='#ffc20e';c.fillRect(0,band-3*k,cv.width,3*k);
+    c.drawImage(src,0,band);
+    c.save();c.translate(0,band);
+    for(const m of ms){
+      const g=geo(m,vp),L=lay.get(m),fs=L.fs,lbl=L.lbl;
+      c.beginPath();c.ellipse(g.cx,g.cy,g.rx,g.ry,0,0,Math.PI*2);c.lineWidth=3*k;c.strokeStyle=col(m);c.stroke();
+      c.font=`700 ${fs}px "Noto Sans TC",sans-serif`;const tw=L.tw,tx=L.x,ty=L.y;
+      if(L.lead){c.beginPath();c.moveTo(L.lead[0],L.lead[1]);c.lineTo(L.lead[2],L.lead[3]);c.lineWidth=1.8*k;c.strokeStyle=col(m);c.stroke()}
+      c.fillStyle=col(m);c.beginPath();c.roundRect(tx,ty,tw,fs*1.6,fs*.8);c.fill();
+      c.fillStyle='#fff';c.textBaseline='middle';c.fillText(lbl,tx+fs*.7,ty+fs*.82);
+    }
+    c.restore();
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
+    files.push(new File([blob],`${fileName}_簽名第${pn}頁.jpg`,{type:'image/jpeg'}));
+  }
+  return files;
+}
+$('share').onclick=async()=>{
+  if(!activePages().length)return toast('沒有要輸出的紅圈');
+  const files=await buildImages();
+  if(navigator.canShare&&navigator.canShare({files})){
+    try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')toast('分享失敗，請改用下載')}
+  }else{toast('這個瀏覽器不支援直接分享，已改為下載');download(files)}
+};
+$('dl').onclick=async()=>{if(!activePages().length)return toast('沒有要輸出的紅圈');download(await buildImages())};
+function download(files){files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},i*400))}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+
+/* ---------- 選檔 ---------- */
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f){msgEdited=false;load(f)}});
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){msgEdited=false;load(f)}});
+window.__sig={marks:()=>marks,load,buildImages};
+}
+</script>
+</body>
+</html>
