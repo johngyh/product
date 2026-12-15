@@ -4,8 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅遊不便險簽名指引</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="吳約翰｜保險實戰工具箱">
+<meta property="og:title" content="旅遊不便險簽名指引">
+<meta property="og:description" content="選擇要保書 PDF，自動圈出客戶需要簽名的位置">
+<meta property="og:url" content="https://johngyh.github.io/product/travel-sign.html">
+<meta property="og:image" content="https://johngyh.github.io/product/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="選擇要保書 PDF，自動圈出客戶需要簽名的位置">
+<meta name="theme-color" content="#0b2e5c">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 業務員的隨身工具，俐落、可信，一手就能操作
    IDEA: 像在要保書上拿紅筆圈出簽名處，再交給客戶
@@ -13,8 +28,8 @@
    COLOUR/TYPE: 南山藍為主、黃色重點、綠色完成；Noto Sans TC
    LAYOUT: 單欄、手機優先，底部固定操作列 */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f6fb,#0b1526);--card:light-dark(#fff,#13233d);--ink:light-dark(#0d1b33,#e8eef8);--mute:light-dark(#5b6b85,#9aabc6);
---blue:#0053a6;--blue2:light-dark(#003c7e,#0a3f80);--yel:#ffc20e;--grn:light-dark(#3c9a3f,#6cc070);--red:#e60012;--line:light-dark(#dbe3ef,#24385a)}
+--bg:light-dark(#f3f6fb,#0b1526);--card:light-dark(#fff,#13233d);--ink:light-dark(#101826,#e8eef8);--mute:light-dark(#5b6b85,#9aabc6);
+--blue:#134a8c;--blue2:light-dark(#0b2e5c,#0b2e5c);--yel:#e3a635;--grn:light-dark(#1f7a4d,#3f9e6d);--red:#e60012;--line:light-dark(#dbe3ef,#24385a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
@@ -23,16 +38,19 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px
 button:focus-visible,label:focus-within{outline:3px solid var(--yel);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-family:'Noto Serif TC',serif}
 </style>
+<style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
 </head>
 <body>
+<a class="jg-home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a>
 
 <style>
-header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;padding:28px 0 64px}
+header{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;padding:54px 0 64px}
 header h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900;letter-spacing:.02em}
 header h1 b{color:var(--yel)}
 header p{margin:0;opacity:.88;max-width:34em}
-.pick{margin-top:-44px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,40,100,.14);padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pick{margin-top:-44px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(11,46,92,.16);padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .pick label{flex:1 1 260px;display:flex;align-items:center;gap:14px;border:2px dashed var(--blue);border-radius:14px;padding:16px;cursor:pointer;min-height:76px}
 .pick label.drag{background:color-mix(in srgb,var(--yel) 20%,transparent)}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
@@ -49,7 +67,7 @@ header p{margin:0;opacity:.88;max-width:34em}
 <div class="wrap">
   <div class="pick">
     <label id="drop"><input type="file" id="file" accept="application/pdf,.pdf">
-      <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 2h24l12 12v34a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e8f0fb" stroke="#0053a6" stroke-width="2.5"/><path d="M28 2v12h12" fill="none" stroke="#0053a6" stroke-width="2.5"/><ellipse cx="21" cy="36" rx="13" ry="6.5" fill="none" stroke="#e60012" stroke-width="2.5"/><path d="M12 36c3-4 5 3 8-1s4 2 9-1" fill="none" stroke="#0d1b33" stroke-width="1.6"/></svg>
+      <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 2h24l12 12v34a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e7f0fb" stroke="#134a8c" stroke-width="2.5"/><path d="M28 2v12h12" fill="none" stroke="#134a8c" stroke-width="2.5"/><ellipse cx="21" cy="36" rx="13" ry="6.5" fill="none" stroke="#e60012" stroke-width="2.5"/><path d="M12 36c3-4 5 3 8-1s4 2 9-1" fill="none" stroke="#101826" stroke-width="1.6"/></svg>
       <span><strong id="pickT">選擇要保書 PDF</strong><small id="pickS">產物旅平險、來電保平安、人壽旅行平安險都可以</small></span>
     </label>
     <div class="priv"><i></i>檔案只在這台裝置上處理，不會上傳到任何地方</div>
@@ -77,7 +95,7 @@ header p{margin:0;opacity:.88;max-width:34em}
 .selbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
 .selbar button{min-height:40px;font-size:15px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--ink)}
 .selbar span{color:var(--mute);font-size:14px}
-.pg .tools button.on{background:var(--yel);color:#0d1b33}
+.pg .tools button.on{background:var(--yel);color:#101826}
 .stage{position:relative;background:#fff;touch-action:manipulation}
 .stage canvas{display:block;width:100%;height:auto}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
@@ -103,7 +121,7 @@ header p{margin:0;opacity:.88;max-width:34em}
 .bar button{flex:1 1 0;max-width:260px}
 .pri{background:var(--blue);color:#fff}
 .lineb{background:#06c755;color:#fff}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0d1b33;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#101826;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
 </style>
 <div class="wrap" id="msgWrap" hidden>
@@ -125,7 +143,7 @@ header p{margin:0;opacity:.88;max-width:34em}
 const LIB='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 pdfjsLib.GlobalWorkerOptions.workerSrc=LIB+'pdf.worker.min.js';
 const $=id=>document.getElementById(id);
-const RED='#e60012',BLUE='#0053a6';
+const RED='#e60012',BLUE='#134a8c';
 const PAL=['#e60012','#0a5bd8','#14883a','#8a2be2','#e06c00','#00838f','#c2185b','#5d4037'];
 let whoCol=new Map();
 const col=m=>whoCol.get(m.who)||RED;
@@ -469,7 +487,7 @@ async function buildImages(){
     if(multi){let x=12*k;c.font=`700 ${11*k}px "Noto Sans TC",sans-serif`;
       for(const w of ppl){const t=`${w} 簽`,tw=c.measureText(t).width+26*k;c.fillStyle='#fff';c.beginPath();c.roundRect(x,29*k,tw,17*k,8.5*k);c.fill();
         c.fillStyle=whoCol.get(w);c.beginPath();c.arc(x+10*k,37.5*k,4*k,0,Math.PI*2);c.fill();c.fillText(t,x+18*k,38*k);x+=tw+6*k}}
-    c.fillStyle='#ffc20e';c.fillRect(0,band-3*k,cv.width,3*k);
+    c.fillStyle='#e3a635';c.fillRect(0,band-3*k,cv.width,3*k);
     c.drawImage(src,0,band);
     c.save();c.translate(0,band);
     for(const m of ms){
