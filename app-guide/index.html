@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保費繳費與換卡教學</title>
+<meta name="claude:search" content="給南山人壽保戶的 App 操作教學：如何在南山人壽 App 登入後換信用卡扣款、改用銀行帳戶扣款、更改信用卡有效期限、變更保單地址電話與 Email。每一步附真實 App 截圖，紅框標出要按的地方，可逐步打勾。藍色為主、黃綠點綴。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親切清楚，像業務員坐在旁邊陪客戶按手機
+   IDEA: 一本「App 操作小冊」，每頁一張截圖、紅框就是要按的地方
+   PICTURE: 真實 App 截圖，加上編號紅框
+   COLOUR+TYPE: 南山藍為主、黃色重點、綠色完成；Noto Sans TC
+   LAYOUT: 頂部選情境 → 截圖步驟卡 → 聯絡 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fd,#071a33);--card:light-dark(#fff,#0d2546);--ink:light-dark(#0b1f3a,#e8f0fb);--mute:light-dark(#51627a,#a9bad2);--blue:#0057b8;--deep:light-dark(#003a80,#0a2f63);--yel:#ffc20e;--grn:#5fae3a;--red:#ff3b30;--line:light-dark(#dbe5f2,#1d3a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+a{color:light-dark(var(--blue),#8cc4ff)}button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"intro me";gap:clamp(20px,4vw,48px);align-items:start}
+.intro{grid-area:intro}.me{grid-area:me}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.1}
+.hero p{color:#dbe9ff;max-width:34em;margin:12px 0 0}
+.hero p b{color:var(--yel)}
+.me{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;text-align:center}
+.me img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--yel);background:#333;display:block;margin:0 auto 10px}
+.me strong{display:block;font-size:22px;line-height:1.3}
+.me span{display:block;font-size:14px;color:#dbe9ff}
+.me em{display:block;font-style:normal;font-size:14px;color:var(--yel);margin-top:4px}
+.ct{display:grid;gap:8px;margin-top:14px}
+.ct a{display:flex;justify-content:center;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ct .line{background:#06c755;color:#fff}.ct .tel{background:#fff;color:var(--blue)}
+.ct a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.login{margin-top:24px;background:#fff;color:#0b1f3a;border-radius:18px;padding:18px}
+.lh{display:flex;gap:14px;align-items:center}
+.lh img{width:60px;height:60px;border-radius:14px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lh b{display:block;font-size:18px;color:var(--deep)}
+.lh span{font-size:14px;color:#51627a}
+.ls{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:l}
+.ls li{counter-increment:l;background:#eef4fc;border-radius:12px;padding:10px 10px 10px 40px;position:relative;font-size:15px;line-height:1.4}
+.ls li::before{content:counter(l);position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.login small{display:block;color:#51627a;font-size:13px;margin-top:12px;line-height:1.6}
+@media(max-width:760px){
+ .hg{grid-template-columns:1fr;grid-template-areas:"me" "intro"}
+ .me{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;text-align:left;padding:14px;align-items:center}
+ .me img{width:76px;height:76px;border-width:3px;margin:0;grid-row:span 2}
+ .me strong{font-size:19px}
+ .me em{display:none}
+ .ct{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:8px}
+ .ct a{font-size:14px;padding:6px 8px}
+ .ls{grid-template-columns:1fr}
+}
+</style>
+<header class="band hero">
+ <div class="wrap hg">
+  <div class="me">
+   <img src="img/00-john.jpg" alt="吳約翰">
+   <div><strong>吳約翰</strong><span>南山人壽 順可通訊處 業務主任</span><em>有任何問題，隨時傳訊息給我</em></div>
+   <div class="ct"><a class="line" href="https://line.me/ti/p/~johngyh">LINE：johngyh</a><a class="tel" href="tel:0912939592">0912-939-592</a></div>
+  </div>
+  <div class="intro">
+   <h1>南山人壽 App 操作教學</h1>
+   <p>選你要辦的事，看手指點哪裡、照著截圖上的<b>紅框</b>按就對了。每做完一步可以打勾。</p>
+   <div class="login">
+    <div class="lh"><img src="img/00-icon.jpg" alt="南山人壽 App 圖示"><div><b>先登入南山人壽 App</b><span>手機桌面上藍綠色山的圖示</span></div></div>
+    <ol class="ls"><li>點開「南山人壽」App</li><li>輸入身分證字號和密碼</li><li>按「登入」</li></ol>
+    <small>找不到 App？到 App Store 或 Google Play 搜尋「南山人壽」下載。還沒有帳號或忘記密碼，在登入畫面點「註冊」／「忘記密碼」，或直接 LINE 我。</small>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.pick{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tabs{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tab{min-height:60px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;text-align:left;cursor:pointer;line-height:1.3}
+.tab small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tab[aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.tab[aria-selected=true] small{color:#dbe9ff}
+.tab:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{font-size:15px;padding:8px 10px;min-height:48px}.tab small{display:none}}
+</style>
+<nav class="pick" aria-label="選擇要辦的事">
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-k="card"><b>換信用卡扣款</b><small>改用信用卡／換新卡號</small></button>
+  <button class="tab" role="tab" data-k="bank"><b>改銀行扣款</b><small>帳戶自動扣，免插卡</small></button>
+  <button class="tab" role="tab" data-k="exp"><b>改卡片效期</b><small>卡號不變，只換到期日</small></button>
+  <button class="tab" role="tab" data-k="addr"><b>改地址電話</b><small>地址／電話／Email</small></button>
+ </div>
+</nav>
+
+<style>
+.lead h2{font-size:clamp(24px,3.4vw,32px);color:light-dark(var(--deep),#fff)}
+.lead p{color:var(--mute);margin:6px 0 0}
+.prog{margin:16px 0 6px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+.pl{font-size:14px;color:var(--mute)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:20px;align-items:center}
+.step.noimg{grid-template-columns:minmax(0,1fr)}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.num{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.num b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;flex:none}
+.step.done .num b{background:var(--grn)}
+.num h3{font-size:19px}
+.tap{background:light-dark(#fff7d6,#3a3005);border-radius:6px;padding:1px 7px;font-weight:700}
+.body ul{margin:8px 0 0;padding-left:1.2em}
+.body li{margin:6px 0}
+.mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;margin-right:4px;vertical-align:1px}
+.tip{margin-top:12px;font-size:14px;color:var(--mute);border-left:3px solid var(--yel);padding-left:10px}
+.chk{margin-top:14px;min-height:44px;border:2px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer}
+.step.done .chk{background:var(--grn);border-color:var(--grn);color:#fff}
+.chk:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.shot{position:relative}
+.tp{position:absolute;width:44px;height:54px;margin:-3px 0 0 -15px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2070%2082%22%3E%3Cg%20fill%3D%22%230b1f3a%22%20stroke%3D%22%230b1f3a%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2246%22%20rx%3D%228%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2214%22%20height%3D%2226%22%20rx%3D%227%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%226.5%22/%3E%3Crect%20x%3D%2251%22%20y%3D%2234%22%20width%3D%2211%22%20height%3D%2220%22%20rx%3D%225.5%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2238%22%20width%3D%2250%22%20height%3D%2236%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%222%22%20y%3D%2240%22%20width%3D%2222%22%20height%3D%2212%22%20rx%3D%226%22%20transform%3D%22rotate%2830%2013%2046%29%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2246%22%20rx%3D%228%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2214%22%20height%3D%2226%22%20rx%3D%227%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%226.5%22/%3E%3Crect%20x%3D%2251%22%20y%3D%2234%22%20width%3D%2211%22%20height%3D%2220%22%20rx%3D%225.5%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2238%22%20width%3D%2250%22%20height%3D%2236%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%222%22%20y%3D%2240%22%20width%3D%2222%22%20height%3D%2212%22%20rx%3D%226%22%20transform%3D%22rotate%2830%2013%2046%29%22/%3E%3C/g%3E%3Cpath%20d%3D%22M18%2010q4-3%208%200%22%20stroke%3D%22%23c9d6e6%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.35));transform-origin:15px 3px;opacity:0;animation:var(--c) var(--d) infinite both ease-in-out}
+.tp.sw{animation-name:sw}
+@keyframes sw{0%{opacity:0;transform:translate(20px,30px)}8%{opacity:1}16%{transform:translate(0,0) scale(1)}22%{transform:translate(0,0) scale(.85)}62%{transform:translate(0,-90px) scale(.85);opacity:1}72%{opacity:0;transform:translate(0,-100px)}100%{opacity:0}}
+.tp.n1{animation-name:h1}.tp.n2{animation-name:h2}.tp.n3{animation-name:h3}
+@keyframes h1{0%{opacity:0;transform:translate(28px,34px)}6.00%{opacity:1}16.00%{transform:translate(0,0) scale(1)}20.00%{transform:translate(0,0) scale(.82)}27.00%{transform:translate(0,0) scale(1);opacity:1}36.00%{opacity:0;transform:translate(12px,16px)}100%{opacity:0}}
+@keyframes h2{0%{opacity:0;transform:translate(28px,34px)}3.00%{opacity:1}8.00%{transform:translate(0,0) scale(1)}10.00%{transform:translate(0,0) scale(.82)}13.50%{transform:translate(0,0) scale(1);opacity:1}18.00%{opacity:0;transform:translate(12px,16px)}100%{opacity:0}}
+@keyframes h3{0%{opacity:0;transform:translate(28px,34px)}2.00%{opacity:1}5.33%{transform:translate(0,0) scale(1)}6.67%{transform:translate(0,0) scale(.82)}9.00%{transform:translate(0,0) scale(1);opacity:1}12.00%{opacity:0;transform:translate(12px,16px)}100%{opacity:0}}
+.step{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease}
+.step.in{opacity:1;transform:none}
+.step.done .chk{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.12)}}
+.pl.yay{color:var(--grn);font-weight:700;font-size:16px;animation:pop .5s ease 2}
+.me img{animation:rise .7s ease both}.hero h1{animation:rise .7s .1s ease both}.login{animation:rise .7s .2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.reset{margin-top:20px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+@media(max-width:640px){.step{grid-template-columns:1fr;gap:16px}.step .body{order:-1}.shot{max-width:290px;margin:0 auto;width:100%}}
+</style>
+<main class="band">
+ <div class="wrap">
+  <div class="lead"><h2 id="h"></h2><p id="sub"></p></div>
+  <div class="prog"><i id="bar"></i></div><div class="pl" id="pl"></div>
+  <div id="steps"></div>
+  <button class="reset" id="reset">清除打勾紀錄</button>
+ </div>
+</main>
+
+<style>
+.foot{background:var(--deep);color:#dbe9ff;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.foot b{color:#fff;font-size:17px}
+@media(max-width:600px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot">
+ <div class="wrap">
+  <div><b>卡住了、畫面不一樣？</b><br>把手機畫面截圖傳給我，我幫你看。<br>吳約翰｜南山人壽 順可通訊處 業務主任<br>LINE ID：<b>johngyh</b>（<a href="https://line.me/ti/p/~johngyh" style="color:var(--yel)">點我加好友</a>）<br>電話：<b>0912-939-592</b></div>
+  <div>南山人壽客服專線：<b>0800-020-060</b><br>截圖為示意，個人資料已遮蔽；實際畫面以南山人壽 App 為準。</div>
+ </div>
+</footer>
+
+<script>
+{
+const home={img:"01-home",taps:[[18.1,15.8]],t:"首頁點「保單變更」",b:"登入後在首頁上方第一個圖示 <span class='tap'>保單變更</span>。"};
+const D={
+card:{h:"換信用卡扣款",sub:"保單改用信用卡自動扣款，或換一張新卡（卡號不同）都走這裡。",steps:[
+ home,
+ {img:"02-menu-card",taps:[[50,58.2]],t:"點「續期保費改由信用卡付款」",b:"在清單中間，完整名稱是 <span class='tap'>續期保費改由信用卡付款（含變更信用卡卡號）</span>。"},
+ {img:"03-pick",taps:[[10.7,41],[50,92.2]],t:"勾選保單，按下一步",b:"<ul><li><span class='mk'>1</span>勾選要改用這張卡扣款的保單（可以勾好幾張）</li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span></li></ul>",tip:"這裡只會列出你是「要保人」的保單。找不到某張保單，點右上角「查看無法變更的保單」看原因，通常是這期還沒繳。"},
+ {img:"03b-terms-scroll",taps:[[50,58,1]],t:"把條款滑到最底",b:"出現 <span class='mk'>1</span><span class='tap'>請滑動頁面詳閱完整內容</span> 時，手指放在條款文字上<b>往上滑</b>，一直滑到最下面。",tip:"沒有滑到底，下面的勾選框和「下一步」都按不了。"},
+ {img:"03c-terms-agree",taps:[[9.8,72.7],[73.7,92.2]],t:"勾選同意，按下一步",b:"<ul><li><span class='mk'>1</span>勾選 <span class='tap'>我已閱讀並同意上述條款</span></li><li><span class='mk'>2</span>「下一步」變成藍色後按下去</li></ul>"},
+ {img:"04-card",taps:[[50,61.6],[50,75.6],[73.7,92.2]],t:"輸入信用卡資料",b:"<ul><li><span class='mk'>1</span>輸入信用卡號</li><li><span class='mk'>2</span>輸入有效日期（月／年）和卡片背面 3 碼安全碼</li><li>往下滑確認手機號碼</li><li><span class='mk'>3</span>全部填好後按 <span class='tap'>下一步</span></li></ul>",tip:"必須是要保人本人的卡，限國內發行的 VISA、MASTER、JCB、美國運通。"},
+ {t:"簡訊驗證，完成授權",b:"確認卡號與資料無誤 → 輸入銀行傳來的 <span class='tap'>3D 驗證碼</span> → 看到「授權成功！」就完成了。"}
+]},
+bank:{h:"改用銀行帳戶扣款",sub:"保單改成從你自己的銀行帳戶自動扣款，或換一個扣款帳戶。不用插卡、不用寄紙本，手機就能辦。",steps:[
+ home,
+ {img:"10-menu-bank",taps:[[50,66]],t:"點「續期保費改由銀行帳戶扣款」",b:"完整名稱是 <span class='tap'>續期保費改由銀行帳戶扣款（含變更銀行帳戶）－免插卡驗證繳本人保費</span>。"},
+ {img:"11-bank-pick",taps:[[10.7,17],[50,92.2]],t:"勾選保單，按下一步",b:"<ul><li><span class='mk'>1</span>勾選要改用銀行帳戶扣款的保單（一次最多 10 張）</li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span></li></ul>",tip:"要在保單應繳日 10 天前申請。帳戶限要保人本人的台幣帳戶；同一張保單每次扣款上限 20 萬元，超過會扣款失敗、改回自行繳費。"},
+ {img:"12-bank-popup",taps:[[68,78.5]],t:"跳出「是否更換繳費管道」，按更換銀行帳戶",b:"如果這張保單原本就是信用卡或銀行扣款，會跳出這個提醒。確定要改，就按 <span class='mk'>1</span><span class='tap'>更換銀行帳戶</span>。",tip:"原本是自行繳費的保單不會出現這個畫面，直接到下一步。"},
+ {img:"13-bank-terms",taps:[[9.8,72.7],[73.7,92.2]],t:"閱讀條款，勾選同意",b:"<ul><li>先把條款往上滑到底</li><li><span class='mk'>1</span>勾選 <span class='tap'>我已閱讀並同意上述條款</span></li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span></li></ul>"},
+ {img:"14-bank-fill",taps:[[50,61.4],[50,72.4],[73.7,92.2]],t:"選銀行、輸入帳號",b:"<ul><li><span class='mk'>1</span>點選單，選你的<b>扣款銀行</b></li><li><span class='mk'>2</span>輸入<b>扣款帳號</b>（存摺封面或網銀上的帳號）</li><li>聯絡電話可以不填</li><li><span class='mk'>3</span>按 <span class='tap'>下一步</span></li></ul>",tip:"選單裡找不到你的銀行，代表那家銀行還不能線上辦，傳訊息給我，我幫你準備紙本授權書。"},
+ {img:"15-bank-confirm",taps:[[73.7,92.2]],t:"確認資料，按下一步",b:"檢查銀行和帳號末幾碼對不對，沒問題就按 <span class='mk'>1</span><span class='tap'>下一步</span>。"},
+ {img:"16-bank-otp",taps:[[50,56.4],[69.4,72.7]],t:"選擇收驗證碼的方式",b:"<ul><li><span class='mk'>1</span>選手機簡訊或 Email</li><li><span class='mk'>2</span>按 <span class='tap'>發送驗證碼</span></li></ul>",tip:"驗證碼會送到保單上留的手機或 Email。如果號碼已經換了，請先到「改地址電話」更新。"},
+ {img:"17-bank-otp-input",taps:[[50,45.1],[69.4,79.3]],t:"輸入驗證碼，確認送出",b:"<ul><li><span class='mk'>1</span>輸入收到的 6 位數驗證碼（5 分鐘內有效）</li><li><span class='mk'>2</span>按 <span class='tap'>確認送出</span></li></ul>",tip:"沒收到？看一下 Email 垃圾郵件匣、簡訊的廣告／垃圾訊息資料夾。"},
+ {t:"看到授權成功就完成了",b:"畫面顯示授權成功，之後的保費就會從這個帳戶自動扣款。"}
+]},
+exp:{h:"信用卡到期，只改效期",sub:"銀行寄新卡、卡號一樣，只要把新的到期日改上去。",steps:[
+ home,
+ {img:"02-menu-exp",taps:[[50,29.2]],t:"點「更改信用卡有效期限」",b:"清單第二項 <span class='tap'>更改信用卡有效期限</span>。",tip:"要在保單扣款日前兩個工作天改好，才扣得到款。"},
+ {img:"07-exp-card",taps:[[50,28.2]],t:"點選要改效期的信用卡",b:"畫面會列出你綁定扣款的信用卡，點 <span class='mk'>1</span> 那張卡。",tip:"如果新卡的卡號跟這裡顯示的末幾碼不一樣，代表是換了新卡號，請改用「換信用卡扣款」分頁。"},
+ {img:"08-exp-change",taps:[[89.5,24.4]],t:"按「變更」",b:"在有效期限右邊按 <span class='mk'>1</span><span class='tap'>變更</span>。下面會列出用這張卡扣款的所有保單。"},
+ {img:"09-exp-input",taps:[[50,39.1],[50,63.1]],t:"輸入新效期，按下一步",b:"<ul><li><span class='mk'>1</span>輸入新卡正面的有效期限（月／年）</li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span>，依畫面確認送出就完成</li></ul>",tip:"改一次就好，用這張卡扣款的保單會全部一起更新。"}
+]},
+addr:{h:"改地址、電話、Email",sub:"搬家或換手機號碼，保單上的資料記得一起更新。",steps:[
+ home,
+ {img:"02-menu-addr",taps:[[50,20.2]],t:"點「保單地址／電話／E-mail變更」",b:"清單第一項 <span class='tap'>保單地址／電話／E-mail變更</span>。"},
+ {img:"05-addr-pick",taps:[[89.9,29],[50,91.3]],t:"勾選保單，按下一步",b:"<ul><li><span class='mk'>1</span>勾選要更新的保單，全部都要改可以點最上面「全選下列保單」</li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span></li></ul>"},
+ {img:"06-addr-item",taps:[[50,59.2],[50,85.8]],t:"勾選要改的項目",b:"<ul><li><span class='mk'>1</span>勾你要改的：戶籍地址、收費／聯絡地址、E-mail、住所電話、行動電話、服務單位電話（可複選）</li><li><span class='mk'>2</span>按 <span class='tap'>下一步</span></li></ul>",tip:"要保人和被保人是同一人的保單，被保人的戶籍地址和電話會一起改。要改成國外地址或電話，需要寫紙本申請書，請找我。"},
+ {t:"輸入新資料，驗證送出",b:"依畫面填入新的地址或號碼，完成驗證後送出即可。"}
+]}
+};
+const $=id=>document.getElementById(id);
+let st={};try{st=JSON.parse(localStorage.getItem("ns-app")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("ns-app",JSON.stringify(st))}catch(e){}};
+let cur="card";
+function prog(){const n=D[cur].steps.length,d=document.querySelectorAll(".step.done").length;
+ $("bar").style.width=d/n*100+"%";$("pl").textContent=d===n?"全部完成，辛苦了！":`共 ${n} 步，已完成 ${d} 步`;$("pl").classList.toggle("yay",d===n)}
+function show(k){if(!D[k])k="card";cur=k;const x=D[k];
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+ $("h").textContent=x.h;$("sub").textContent=x.sub;
+ $("steps").innerHTML=x.steps.map((s,i)=>{const id=k+i;return`<div class="step${s.img?"":" noimg"}${st[id]?" done":""}" data-id="${id}">${s.img?`<div class="shot"><img src="img/${s.img}.jpg" alt="第 ${i+1} 步 App 畫面：${s.t}" loading="${i<2?"eager":"lazy"}">${(s.taps||[]).map((t,j,a)=>`<span class="tp ${t[2]?"sw":"n"+a.length}" style="left:${t[0]}%;top:${t[1]}%;--d:${j*2.4}s;--c:${a.length*2.4}s"></span>`).join("")}</div>`:""}<div class="body"><div class="num"><b>${i+1}</b><h3>${s.t}</h3></div>${s.b.startsWith("<ul")?s.b:`<p style="margin:0">${s.b}</p>`}${s.tip?`<div class="tip">${s.tip}</div>`:""}<button class="chk">${st[id]?"已完成 ✓":"這步做完了"}</button></div></div>`}).join("");
+ prog();reveal()}
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15}):null;
+function reveal(){document.querySelectorAll(".step").forEach(el=>io?io.observe(el):el.classList.add("in"))}
+$("steps").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;const s=b.closest(".step"),id=s.dataset.id;
+ st[id]=!st[id];if(!st[id])delete st[id];s.classList.toggle("done",!!st[id]);b.textContent=st[id]?"已完成 ✓":"這步做完了";save();prog()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.k;show(b.dataset.k)}));
+$("reset").addEventListener("click",()=>{Object.keys(st).filter(id=>id.startsWith(cur)).forEach(id=>delete st[id]);save();show(cur)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"card");
+}
+</script>
+</body>
+</html>
