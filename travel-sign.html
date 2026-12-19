@@ -431,13 +431,18 @@ function syncSel(){
 }
 $('selAll').onclick=()=>{unsel=new Set();syncSel()};
 $('selNone').onclick=()=>{unsel=new Set(activePages());syncSel()};
+function givenName(n){
+  if(!n||!/^[\u4e00-\u9fff]{2,5}$/.test(n)||ORG.test(n))return n||'';
+  const two=/^(歐陽|司馬|諸葛|上官|東方|皇甫|司徒|夏侯|公孫|慕容|長孫|宇文|令狐|張簡|范姜|周黃|徐辜|張廖|陳吳|劉張|江謝|簡李|廖簡)/;
+  const m=n.match(two);return n.length>2&&m?n.slice(m[0].length):n.length>=2?n.slice(1):n;
+}
 function defMsg(){
   if(LIFE)return lifeMsg();
   const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
   const legal=marks.some(m=>m.active&&m.kind==='legal');
   const by=whoList();
   const lines=by.length>1?'\n\n'+by.map(([w,c,pp])=>`・${w}：${c} 處（第 ${pp.join('、')} 頁）`).join('\n')+'\n\n不同人的簽名位置用不同顏色標示，再麻煩對照圖片上的名字簽名喔！':'';
-  return `您好，附件 PDF 是${curPH?`「${curPH}」的`:''}旅平險要保文件。\n\n再麻煩打開 PDF，依照圖片中圈起來的位置${marks.some(m=>m.active&&/蓋/.test(m.label))?'簽名或蓋章':'親筆簽名'}（共 ${n} 處，在第 ${ps.join('、')} 頁）${legal?'，小朋友的簽名欄請寫小朋友的名字，法定代理人欄由要保人簽名':''}。${lines}\n\n簽好後拍照或掃描回傳給我就可以了喔！\n\n有任何問題隨時問我，謝謝！`;
+  return `${givenName(curPH)||'您好'}，再麻煩打開 PDF，依照圖片中圈起來的位置${marks.some(m=>m.active&&/蓋/.test(m.label))?'簽名或蓋章':'親筆簽名'}（共 ${n} 處，在第 ${ps.join('、')} 頁）${legal?'，小朋友的簽名欄請寫小朋友的名字，法定代理人欄由要保人簽名':''}。${lines}\n\n簽好後拍照或掃描回傳給我就可以了喔！\n\n有任何問題隨時問我，謝謝！`;
 }
 function updateSummary(){
   const n=marks.filter(m=>m.active&&!m.ghost).length,ps=activePages();
