@@ -10,10 +10,10 @@
 <meta name="claude:search" content="保障卡製作工具。上傳保單或保單健檢檔案，自動整理保障額度，做成名片大小的保障卡；每個項目、額度與顏色都能手動修改，可決定份數，下載附裁切線的 A4 PDF。藍、綠、黃配色。Insurance coverage card maker, business-card size, print and cut sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1826);--ink:light-dark(#0f2436,#eaf3fa);--soft:light-dark(#4a6175,#a9bfd1);--line:light-dark(#d5e2ed,#2a4259);--field:light-dark(#fff,#132a40);--fill:light-dark(#eef5fb,#142c43);--band:light-dark(#0057a8,#00376b);--act:light-dark(#0057a8,#86c5f7);--warn:light-dark(#fff3b0,#4a3f08);--desk:light-dark(#dbe7f0,#06121d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1826);--ink:light-dark(#0f2436,#eaf3fa);--soft:light-dark(#4a6175,#a9bfd1);--line:light-dark(#d5e2ed,#2a4259);--field:light-dark(#fff,#132a40);--fill:light-dark(#eef5fb,#142c43);--band:light-dark(#0057a8,#00376b);--act:light-dark(#0057a8,#86c5f7);--warn:light-dark(#fff3b0,#4a3f08);--desk:light-dark(#dbe7f0,#06121d);--page:light-dark(#eaf2f9,#07111b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,44px);line-height:1.1;font-weight:900}h2{font-size:24px;line-height:1.2;font-weight:900}
 small{font-size:14px;color:var(--soft)}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -22,7 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:var(--fill);width:100%}
 :focus-visible{outline:3px solid #f5a800;outline-offset:2px}
 .go{background:#f5a800;border-color:#f5a800;color:#10243a;font-weight:700}
-.in{max-width:1240px;margin:auto;padding:28px 16px}
+.in{max-width:1280px;margin:auto;padding:28px 16px}
 .two{display:grid;gap:28px;align-items:start}
 @media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}.stick{position:sticky;top:16px}}
 canvas{display:block;width:100%;height:auto}
@@ -33,7 +33,7 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 <body>
 <style>
 .top{background:var(--band);color:#fff}.top::before{content:'';display:block;height:6px;background:linear-gradient(90deg,#35a7d6 0 33.3%,#00a651 0 66.6%,#f5a800 0)}.top small{color:#d6e8f7}
-.top .l{display:grid;gap:16px}
+.top .l{display:grid;gap:16px}@media(min-width:900px){.top .two{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,480px)}}
 #drop{border-radius:10px;outline-offset:8px}#drop.on{outline:2px dashed #fff}
 #pick{width:100%;font-size:20px;min-height:64px;margin-bottom:8px}
 #stat{background:#fff;color:#10243a;border-radius:8px;padding:12px 14px;display:grid;gap:8px;white-space:pre-line}
@@ -78,28 +78,57 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#005bab}.ck span{font-size:16px;color:inherit}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--act);font-weight:700}
 </style>
+<style>
+main.in{padding-top:20px;display:grid;gap:18px}
+.pan{background:var(--bg);border-radius:16px;padding:20px}
+.grid,.chk{display:grid;gap:18px;align-items:start}
+#view{display:flex;flex-direction:column;gap:10px;padding:14px;position:sticky;top:0;z-index:4;height:46vh;min-height:300px;box-shadow:0 8px 20px #00274d26}
+#scr{flex:1;overflow:auto;background:var(--desk);border-radius:10px;-webkit-overflow-scrolling:touch}
+#pg{position:relative;margin:auto}#pg canvas,#pg img{display:block;width:100%;height:auto;background:#fff}#pg[aria-busy]{opacity:.6}
+#pg pre,#pg p{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 inherit;background:var(--bg)}
+#pg table{border-collapse:collapse;background:var(--bg);font-size:13px}#pg td{border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+.hl{position:absolute;border:2px solid #e8590c;border-radius:4px;background:#ffd43b4d;pointer-events:none}
+.bar{display:flex;gap:6px;align-items:center}.bar button{padding:0 12px;flex:none}.bar .sq{width:44px;padding:0;font-size:20px}
+.bar input{width:52px;text-align:center;padding:8px 2px;appearance:textfield;-moz-appearance:textfield}.bar input::-webkit-inner-spin-button{display:none}.bar span{white-space:nowrap}.bar .sp{flex:1}
+#view.fold{height:auto;min-height:0}#view.fold>:not(:first-child),#view.fold #fs{display:none}
+#view.full{position:fixed;inset:0;height:auto;z-index:50;border-radius:0}
+.it.on{outline:2px solid #e8590c;border-radius:10px}.has .it input{scroll-margin-top:50vh}
+.hh{display:none}.has .hh{display:inline}
+.pr{display:grid;gap:8px 44px}
+@media(min-width:900px){.has .chk{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}main:not(.has) .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#fold{display:none}
+ #view{top:16px;height:calc(100vh - 32px);z-index:1;box-shadow:none}.has .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.has .it input{scroll-margin-top:0}}
+@media(max-width:600px){.pan{padding:16px 14px}main.in{padding-inline:10px}#view{padding:10px;border-radius:0 0 16px 16px}}
+</style>
 <main class="in">
- <div class="two">
- <section>
+ <p id="gone" class="pan" hidden>原始檔案沒有保存，重新整理後就看不到了。要核對的話，請重新上傳同一份檔案。</p>
+ <div class="grid">
+ <div class="chk">
+ <section id="view" class="pan" aria-label="原始檔案預覽" tabindex="-1" hidden>
+  <div class="bar"><select id="fsel" aria-label="檔案"></select><button id="fs">全螢幕</button><button id="fold">收起</button></div>
+  <div id="scr"><div id="pg"></div></div>
+  <div class="bar"><button id="prev" aria-label="上一頁">上一頁</button><input id="pno" type="number" min="1" aria-label="頁碼"><span id="ptot"></span><button id="next" aria-label="下一頁">下一頁</button><span class="sp"></span><button id="zo" class="sq" aria-label="縮小">−</button><button id="zi" class="sq" aria-label="放大">＋</button></div>
+ </section>
+ <section class="pan">
   <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>保障項目</h2><button id="undo">復原</button></div>
   <input id="name" aria-label="客戶姓名" placeholder="客戶姓名" autocomplete="off">
   <div id="sum" role="status"></div>
-  <p style="margin-top:10px"><small>按住左邊的 ☰ 上下拖曳，可以換順序。</small></p>
+  <p style="margin-top:10px"><small>按住 ☰ 拖曳換順序。<span class="hh">點一下項目，會標出它在原檔的位置。</span></small></p>
   <div id="items"></div>
   <h3 style="font-size:16px;margin:18px 0 8px">加項目</h3>
   <div id="add" class="row"></div>
   <button id="savet" class="go" style="margin-top:14px" hidden>以後都用這些項目</button>
  </section>
- <section class="stick">
-  <h2 style="margin-bottom:8px">份數</h2>
-  <div id="copies"></div>
+ </div>
+ <section class="pan pp">
+  <h2 style="margin-bottom:8px">份數與列印</h2>
+  <div class="pr"><div id="copies"></div><div>
   <p id="info" role="status" style="margin:12px 0"></p>
   <button class="go" id="dl" style="width:100%;font-size:18px">下載列印檔（A4 PDF）</button>
   <p style="margin-top:8px"><small>列印請選「實際大小」。頁尾的線量起來是 50 mm 就對了。</small></p>
-  <details style="margin-top:8px"><summary>看 A4 排版</summary><div id="sheet"></div></details>
+  <details style="margin-top:8px"><summary>看 A4 排版</summary><div id="sheet"></div></details></div></div>
  </section>
  </div>
- <details style="margin-top:20px;border-top:1px solid var(--line)"><summary>進階設定</summary>
+ <details class="pan" style="padding-block:8px"><summary>進階設定</summary>
   <div class="opts">
    <label><span>項目範本</span><select id="tpl"></select></label>
    <label><span>裁切後尺寸</span><select id="size"><option value="90x54">90 × 54 mm（標準名片）</option><option value="88x52">88 × 52 mm（略小，好黏）</option><option value="85.5x50">85.5 × 50 mm（原本大小）</option><option value="c">自訂</option></select></label>
@@ -243,7 +272,7 @@ function ui(){
  $('tpl').replaceChildren(...S.tpls().map((t,i)=>mk('option',{value:i,textContent:t.n})));$('tpl').value=st.tpl;
  for(const i of['size','pal','cw','ch','rules'])if($(i)!==document.activeElement)$(i).value=st[i];
  document.querySelectorAll('.cs').forEach(e=>e.hidden=st.size!='c');
- $('name').value=c.name;$('smp').hidden=!c.sample;tabs();sum();rows();adds();copies();paint();fonts().then(paint)}
+ $('name').value=c.name;$('smp').hidden=!c.sample;tabs();sum();rows();adds();copies();viewer();paint();fonts().then(paint)}
 function tabs(){$('cards').hidden=st.cards.length<2;$('cards').replaceChildren(...st.cards.map((x,i)=>{const b=mk('button',{textContent:(x.name||'未命名')+(flags(x)?` · ${flags(x)} 項待確認`:'')});b.setAttribute('aria-pressed',i==st.sel);b.onclick=()=>{st.sel=i;open='';all()};return b}))}
 function sum(){const c=cur(),q=flags(c),t=[];if(q)t.push(`黃底的 ${q} 項請核對。`);if(c.warn)t.push(c.warn);$('sum').textContent=t.join(' ');$('sum').hidden=!t.length}
 // 拖曳時只搬動旁邊的列，不搬手指按住的那一列，手機上才不會中斷
@@ -255,7 +284,7 @@ function grip(r,x,c){const h=mk('button',{className:'h'},mk('i'));h.setAttribute
  const step=d=>{const e=near(d);if(!e)return false;const b=$('items').querySelector('.sep.r');if(b)$('items').append(b);d<0?r.after(e):r.before(e);seps(c);return true};
  let on=0,y=0,raf=0,sc=0;
  const check=()=>{for(let i=0;i<40;i++){const u=near(-1),n=near(1),mid=e=>{const q=e.getBoundingClientRect();return q.top+q.height/2};if(u&&y<mid(u))step(-1);else if(n&&y>mid(n))step(1);else break}};
- const roll=()=>{if(!on)return;const v=y<90?-9:y>innerHeight-90?9:0;if(v){scrollBy(0,v);check()}raf=requestAnimationFrame(roll)};
+ const roll=()=>{if(!on)return;const top=innerWidth<900&&!$('view').hidden?Math.max(0,$('view').getBoundingClientRect().bottom):0,v=y<top+60?-9:y>innerHeight-90?9:0;if(v){scrollBy(0,v);check()}raf=requestAnimationFrame(roll)};
  h.onpointerdown=e=>{if(e.button)return;e.preventDefault();h.setPointerCapture(e.pointerId);on=1;y=e.clientY;r.classList.add('d');roll()};
  h.onpointermove=e=>{if(on){y=e.clientY;check()}};
  const end=()=>{if(!on)return;on=0;cancelAnimationFrame(raf);r.classList.remove('d');order(r,c);delete c.sample;all()};h.onpointerup=h.onpointercancel=end;
@@ -271,14 +300,14 @@ function rows(){const c=cur(),box=$('items'),E=show.edit;box.replaceChildren();
    L.onchange=V.onchange=()=>{commit();adds();fonts().then(paint)};
    let end;
    if(E){const sw=mk('button',{className:'sw',textContent:CAT[x.c],onclick(){const k=Object.keys(CAT);x.c=k[(k.indexOf(x.c)+1)%4];all()}});sw.style.cssText=`background:${p[0]};color:${p[1]};font-size:14px`;sw.setAttribute('aria-label',`${x.l} 顏色：${CAT[x.c]}，點一下更換`);r.append(sw);}
-   end=mk('button',{className:'x',textContent:'✕',onclick(){(c.f??={})[x.l]={v:x.v,n:x.n,q:x.q};a.splice(i,1);balance(c);delete c.sample;all()}});end.setAttribute('aria-label','刪除 '+x.l);
-   r.append(L,V,end);
+   end=mk('button',{className:'x',textContent:'✕',onclick(){(c.f??={})[x.l]={v:x.v,n:x.n,q:x.q,at:x.at};a.splice(i,1);balance(c);delete c.sample;all()}});end.setAttribute('aria-label','刪除 '+x.l);
+   r.append(L,V,end);r.onclick=e=>{if(!e.target.closest('button'))locate(x,r)};V.onfocus=()=>locate(x,r);
    if(x.n&&(x.q||show.src))r.append(mk('p',{textContent:x.n}));
    if(x.q){ok=mk('div',{className:'more'},mk('button',{textContent:'確認',onclick(){delete x.q;all()}}));r.append(ok)}
    box.append(r)})}}
 function adds(){const c=cur(),on=[...c.left,...c.right].map(x=>x.l),got=l=>c.f?.[l]||c.extra?.find(x=>x.l==l);
  const ls=[...new Set([...(c.extra||[]).map(x=>x.l),...ADD,...Object.keys(c.f||{}).filter(l=>!COL[l])])].filter(l=>l&&!on.includes(l)&&l!='重大傷病卡'&&!(l=='重大疾病險'&&on.includes('重大疾病'))&&!(l=='重大疾病'&&on.includes('重大疾病險')));
- const put=(l,f,u)=>{const s=c.left.length<=c.right.length?'left':'right';c[s].push({l,v:f?.v??'',c:COL[l]||'b',n:f?.n||'',...(f?.q?{q:1}:{}),...(u?{u:1}:{})});delete c.sample;all();if(u||!f){const e=$((u?'l':'v')+s+(c[s].length-1));e?.focus();e?.select()}};
+ const put=(l,f,u)=>{const s=c.left.length<=c.right.length?'left':'right';c[s].push({l,v:f?.v??'',c:COL[l]||'b',n:f?.n||'',at:f?.at,...(f?.q?{q:1}:{}),...(u?{u:1}:{})});delete c.sample;all();if(u||!f){const e=$((u?'l':'v')+s+(c[s].length-1));e?.focus();e?.select()}};
  $('add').replaceChildren(...ls.map(l=>{const f=got(l),v=f&&f.v&&f.v!='無';return mk('button',{className:v?'f':'',textContent:`＋ ${l}${v?' '+f.v:''}`,onclick:()=>put(l,f)})}),mk('button',{textContent:'＋ 自訂',onclick:()=>put('新項目',null,1)}));
  $('savet').hidden=isDef(c)}
 function copies(){$('copies').replaceChildren(...st.cards.map((c,i)=>{const set=n=>{c.copies=Math.max(0,Math.min(500,Math.round(n)||0));commit();copies();sheet()};
@@ -291,13 +320,40 @@ $('name').oninput=()=>{cur().name=$('name').value;delete cur().sample;$('smp').h
 $('newc').onclick=()=>{drop0();st.cards.push(blank(st.tpl));st.sel=st.cards.length-1;all();scrollTo({top:0});$('name').focus()};
 $('delc').onclick=()=>{st.cards.splice(st.sel,1);st.sel=Math.max(0,st.sel-1);all()};
 $('tpl').onchange=()=>{st.tpl=+$('tpl').value;const c=cur(),old=[...c.left,...c.right],b=blank(st.tpl);
- for(const x of old)(c.f??={})[x.l]??={v:x.v,n:x.n,q:x.q};
+ for(const x of old)(c.f??={})[x.l]??={v:x.v,n:x.n,q:x.q,at:x.at};
  for(const s of['left','right'])c[s]=b[s].map(x=>{const o=old.find(y=>y.l==x.l),f=c.f[x.l];return o?{...o,c:x.c}:f?{...x,...f}:x});open='';all()};
 $('savet').onclick=()=>{const c=cur(),f=a=>a.map(x=>({l:x.l,c:x.c}));st.mine={n:'我的預設',left:f(c.left),right:f(c.right)};st.tpl=TPL.length;all()};
 for(const i of['src','edit'])$(i).onchange=()=>{show[i]=$(i).checked;open='';rows()};
 for(const i of['size','pal'])$(i).onchange=()=>{st[i]=$(i).value;all()};
 for(const i of['cw','ch']){$(i).oninput=()=>{st[i]=$(i).value;paint()};$(i).onchange=all}
 $('rules').onchange=()=>{st.rules=$('rules').value;commit()};$('rrs').onclick=()=>{st.rules=$('rules').value=RULES;commit()};
+
+/* ---------- 原始檔案預覽 ---------- */
+const DOCS=new Map(),VW={key:'',f:0,p:1,z:1,hl:[],tok:0};
+function viewer(){const c=cur(),fs=(c.fs||[]).filter(i=>DOCS.has(i)),box=$('view');document.querySelector('main').classList.toggle('has',!!fs.length);
+ $('gone').hidden=!(c.fs?.length&&!fs.length);box.hidden=!fs.length;if(!fs.length){VW.key='';return}
+ const key=c.id+fs.join();if(key!=VW.key){Object.assign(VW,{key,f:0,p:c.pg||1,z:1,hl:[]});$('fsel').replaceChildren(...fs.map((i,n)=>mk('option',{value:n,textContent:DOCS.get(i).name})));$('fsel').disabled=fs.length<2;page()}}
+const vdoc=()=>DOCS.get((cur().fs||[]).filter(i=>DOCS.has(i))[VW.f]);
+async function page(){const d=vdoc();if(!d)return;const tok=++VW.tok,host=$('pg');VW.p=Math.max(1,Math.min(d.n,VW.p));
+ $('fsel').value=VW.f;$('pno').value=VW.p;$('ptot').textContent=`／${d.n}`;$('prev').disabled=VW.p<2;$('next').disabled=VW.p>=d.n;$('zo').disabled=VW.z<=1;$('zi').disabled=VW.z>=4;
+ host.style.width=VW.z*100+'%';host.setAttribute('aria-busy','true');
+ let r;try{r=await d.draw(VW.p,Math.min(2600,$('scr').clientWidth*VW.z*Math.min(2,devicePixelRatio||1)))}catch(e){console.error(e);r={el:mk('p',{textContent:'這一頁畫不出來，請翻下一頁或重新上傳。'})}}
+ if(tok!=VW.tok)return;host.removeAttribute('aria-busy');const hs=r.W?VW.hl.filter(h=>h[0]==VW.p).map(h=>{const m=mk('i',{className:'hl'});m.style.cssText=`left:${h[1]/r.W*100}%;top:${h[2]/r.H*100}%;width:${(h[3]-h[1])/r.W*100}%;height:${(h[4]-h[2])/r.H*100}%`;return m}):[];
+ host.replaceChildren(r.el,...hs);
+ const S=$('scr');if(hs.length){const a=hs[0];S.scrollTo({left:a.offsetLeft+a.offsetWidth/2-S.clientWidth/2,top:a.offsetTop+a.offsetHeight/2-S.clientHeight/2})}}
+function turn(n){VW.p=n;VW.hl=[];document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));$('scr').scrollTo(0,0);page()}
+function locate(x,r){const d=vdoc();if(!d||$('view').classList.contains('fold')||r.classList.contains('on'))return;document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));
+ const at=x.at||[],m=/第\s*(\d+)\s*頁/.exec(x.n||'');if(!at.length&&!m)return;r.classList.add('on');
+ if(at.length&&$('scr').clientWidth<560&&VW.z<2)VW.z=2;VW.hl=at;const p=at.length?at[0][0]:+m[1];if(p<=d.n)VW.p=p;page()}
+$('prev').onclick=()=>turn(VW.p-1);$('next').onclick=()=>turn(VW.p+1);$('pno').onchange=()=>turn(+$('pno').value||1);
+$('fsel').onchange=()=>{VW.f=+$('fsel').value;VW.p=1;VW.hl=[];page()};
+const zoom=k=>{const S=$('scr'),x=(S.scrollLeft+S.clientWidth/2)/S.scrollWidth,y=(S.scrollTop+S.clientHeight/2)/S.scrollHeight;VW.z=Math.max(1,Math.min(4,VW.z+k));page().then(()=>S.scrollTo(x*S.scrollWidth-S.clientWidth/2,y*S.scrollHeight-S.clientHeight/2))};
+$('zi').onclick=()=>zoom(.5);$('zo').onclick=()=>zoom(-.5);
+$('fold').onclick=()=>{const o=$('view').classList.toggle('fold');$('fold').textContent=o?'看原檔':'收起';if(!o)page()};
+const full=on=>{$('view').classList.toggle('full',on);VW.z=1;$('fold').hidden=on;document.body.style.overflow=on?'hidden':'';$('fs').textContent=on?'關閉':'全螢幕';page()};
+$('fs').onclick=()=>full(!$('view').classList.contains('full'));
+$('view').onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowLeft'&&VW.p>1)turn(VW.p-1);if(e.key=='ArrowRight'&&VW.p<vdoc().n)turn(VW.p+1);if(e.key=='Escape')full(false)};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('view').hidden)page()},250)});
 
 /* ---------- 讀檔 ---------- */
 const lib=(u,g)=>window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>{const s=mk('script',{src:u,onload:()=>ok(window[g]),onerror:()=>no({say:'讀檔元件載入失敗，請檢查網路後再試一次。'})});document.head.append(s)});
@@ -330,17 +386,20 @@ function lifeTable(it){const all=it.map(i=>i.s).join('');if(!/\(新台幣\)/.tes
 // 保單明細表：險種名稱與保額
 // 同一行相鄰的文字併起來（數字與單位常是不同字型、分成兩段）
 function join(it){const o=[];for(const i of[...it].sort((a,b)=>Math.abs(a.y-b.y)>3?a.y-b.y:a.x-b.x)){const l=o.at(-1);if(l&&Math.abs(l.y-i.y)<=3&&i.x>=l.x&&i.x-l.r<2.5){l.s+=i.s;l.r=i.r}else o.push({...i})}return o}
-function policies(it){it=join(it);if(!/保單明細表|險種代碼/.test(it.map(i=>i.s).join('')))return[];
- return it.filter(i=>i.x>270&&i.r<360&&/^[\d.,]+\s*(單位|萬元|百元|計劃|份|元|千元|萬美元|美元)/.test(i.s)).map(a=>({n:it.filter(i=>i.x>38&&i.x<245&&Math.abs(i.y-a.y)<12).sort((p,q)=>Math.abs(p.y-q.y)>4?p.y-q.y:p.x-q.x).map(i=>i.s).join('').replace(/\s+/g,' ').trim(),a:a.s.trim()}))}
+function policies(it,pg){it=join(it);if(!/保單明細表|險種代碼/.test(it.map(i=>i.s).join('')))return[];
+ return it.filter(i=>i.x>270&&i.r<360&&/^[\d.,]+\s*(單位|萬元|百元|計劃|份|元|千元|萬美元|美元)/.test(i.s)).map(a=>({n:it.filter(i=>i.x>38&&i.x<245&&Math.abs(i.y-a.y)<12).sort((p,q)=>Math.abs(p.y-q.y)>4?p.y-q.y:p.x-q.x).map(i=>i.s).join('').replace(/\s+/g,' ').trim(),a:a.s.trim(),at:[pg,38,a.y-13,a.r+16,a.y+13]}))}
 function weekly(it){const l=it.find(i=>i.s.includes('完全喪失工作能力'));if(!l||!it.some(i=>i.s.trim()=='合計'))return'';const v=it.filter(i=>i.x>l.r&&Math.abs(i.y-l.y)<5&&NUM.test(i.s)).sort((a,b)=>b.r-a.r)[0];return v?v.s:''}
 const pv=v=>{const a=String(v??'').replace(/[,\s元]/g,'').split('~').map(Number);return a.length&&a.every(x=>x>0)?a:null};
 const cutn=n=>n>=1e6?Math.floor(n/1e4):Math.floor(n/1e3+1e-9)/10; // 萬以下無條件捨去，不高報
 function amt(v,day){const a=pv(v);if(!a)return'';if(day)return a[0]+'元/日'; // 日額寫低的，不高報
 const[l,h]=[a[0],a[a.length-1]];
  if(a.length<2)return h>=1e4?cutn(h)+'萬':h+'元';return h<1e4?`${l}~${h}元`:l<1e4?`${l}~${cutn(h)}萬`:`${cutn(l)}~${cutn(h)}萬`}
-function fromTable(name,t,pol,wk){
- const c=blank(st.tpl,str(name,20)),F={},src=(k,u)=>t[k]?`保障表「${k}」${t[k]}${u||''}`:'',set=(l,v,n,q)=>{if(v)F[l]={v,n,q}};
- const S1=(l,k,day)=>set(l,amt(t[k],day),src(k));
+// 沒有額度時，標出報表上空白的那一格，方便確認真的是空的
+const BLANK={長期照護:['長期照顧一次保險金','長期照顧分期保險金(每年)'],精選傷病:['100%精選傷病保險金'],特定傷病:['特定(重大)傷病'],重大疾病:['重度重大疾病'],重大疾病險:['重度重大疾病'],重大傷病險:['重大傷病保險金'],失能險:['失能扶助金(每月)','失能扶助金','失能保險金'],癌症險:['首次罹患癌症(重度)'],實支實付:['醫療雜費限額'],住院手術:['住院手術醫療'],門診手術:['門診手術醫療'],一般病房:['疾病住院合計'],意外病房:['意外住院合計'],癌症病房:['癌症住院合計'],骨折脫臼:['意外骨折保險金'],意外收據:['意外傷害醫療限額'],薪資補償:['長期喪失工作能力(每月)','意外1~6級傷害失能補償(每月)'],壽險:['一般身故'],意外身故:['一般意外身故'],癌症身故:['癌症身故']};
+function fromTable(name,t,pol,wk,pg){
+ const c=blank(st.tpl,str(name,20)),F={},src=(k,u)=>t[k]?`保障表「${k}」${t[k]}${u||''}`:'',at=ks=>!pg?[]:ks.flatMap(k=>{if(typeof k!='string')return k?.at?[k.at]:[];const q=SLOT.find(q=>q[0]==k);return t[k]&&q?[[pg,q[1]-(/~/.test(t[k])?86:58),q[2]-8.5,q[1]+4,q[2]+7]]:[]}),
+  set=(l,v,n,q,ks=[])=>{if(v)F[l]={v,n,q,at:at(ks)}};
+ const S1=(l,k,day)=>set(l,amt(t[k],day),src(k),0,[k]);
  S1('壽險','一般身故');S1('意外身故','一般意外身故');S1('意外險','一般意外身故');S1('癌症身故','癌症身故');
  S1('一般病房','疾病住院合計',1);S1('意外病房','意外住院合計',1);S1('癌症病房','癌症住院合計',1);S1('癌症住院','癌症住院合計',1);
  S1('住院手術','住院手術醫療');S1('手術','住院手術醫療');S1('門診手術','門診手術醫療');
@@ -349,17 +408,17 @@ function fromTable(name,t,pol,wk){
  S1('精選傷病','100%精選傷病保險金');S1('特定傷病','特定(重大)傷病');S1('重大疾病','重度重大疾病');S1('重大疾病險','重度重大疾病');S1('重大傷病險','重大傷病保險金');
  if(F.實支實付1&&pv(t['醫療雜費限額']).length>1){F.實支實付1.q=1;F.實支實付2={v:'待確認',n:'保障表只列合併的範圍，沒有分張額度',q:1}}
  const ca=pol.filter(x=>/癌/.test(x.n)&&/單位/.test(x.a)),cu=ca.reduce((n,x)=>n+parseFloat(x.a),0);
- for(const l of['癌症險','癌險'])if(cu)set(l,num(cu)+'單位',ca.map(x=>`${x.n} ${x.a}`).join(' ＋ '));else if(t['首次罹患癌症(重度)'])set(l,amt(t['首次罹患癌症(重度)']),src('首次罹患癌症(重度)')+'，檔案沒有單位數',1);
+ for(const l of['癌症險','癌險'])if(cu)set(l,num(cu)+'單位',ca.map(x=>`${x.n} ${x.a}`).join(' ＋ '),0,ca);else if(t['首次罹患癌症(重度)'])set(l,amt(t['首次罹患癌症(重度)']),src('首次罹患癌症(重度)')+'，檔案沒有單位數',1,['首次罹患癌症(重度)']);
  if(F.重大傷病險)F.重大傷病卡=F.重大傷病險; // 以保障表為準
- const y=amt(t['長期照顧分期保險金(每年)']),o=amt(t['長期照顧一次保險金']);set('長期照護',y?y+'/年':o,[src('長期照顧分期保險金(每年)'),src('長期照顧一次保險金')].filter(Boolean).join('、'));
- const dm=amt(t['失能扶助金(每月)']);set('失能險',dm?dm+'/月':amt(t['失能扶助金'])||amt(t['失能保險金']),[src('失能扶助金(每月)'),src('失能扶助金'),src('失能保險金')].filter(Boolean).join('、'));
+ const y=amt(t['長期照顧分期保險金(每年)']),o=amt(t['長期照顧一次保險金']);set('長期照護',y?y+'/年':o,[src('長期照顧分期保險金(每年)'),src('長期照顧一次保險金')].filter(Boolean).join('、'),0,['長期照顧分期保險金(每年)','長期照顧一次保險金']);
+ const dm=amt(t['失能扶助金(每月)']);set('失能險',dm?dm+'/月':amt(t['失能扶助金'])||amt(t['失能保險金']),[src('失能扶助金(每月)'),src('失能扶助金'),src('失能保險金')].filter(Boolean).join('、'),0,['失能扶助金(每月)','失能扶助金','失能保險金']);
  const w=pv(wk)?.[0],lo=t['長期喪失工作能力(每月)'],inj=t['意外1~6級傷害失能補償(每月)'];
  const ai=pol.find(x=>/^(NAI|AI)(?![A-Z])/.test(x.n.trim())&&/萬元/.test(x.a)&&parseFloat(x.a.replace(/,/g,''))>=100);
- if(ai)set('薪資補償','3萬/月',`${ai.n} 保額 ${ai.a}，100 萬以上寫 3萬/月`);
+ if(ai)set('薪資補償','3萬/月',`${ai.n} 保額 ${ai.a}，100 萬以上寫 3萬/月`,0,[ai]);
  else if(w)set('薪資補償',cutn(w*4)+'萬/月',`完全喪失工作能力每週 ${wk} × 4 週${lo?`；另有長期喪失工作能力每月 ${lo}`:''}${inj?`、1~6 級失能補償每月 ${inj}`:''}`,1);
- else if(lo||inj)set('薪資補償',amt(lo||inj)+'/月',[src('長期喪失工作能力(每月)'),src('意外1~6級傷害失能補償(每月)')].filter(Boolean).join('、'),1);
+ else if(lo||inj)set('薪資補償',amt(lo||inj)+'/月',[src('長期喪失工作能力(每月)'),src('意外1~6級傷害失能補償(每月)')].filter(Boolean).join('、'),1,['長期喪失工作能力(每月)','意外1~6級傷害失能補償(每月)']);
  const main=[...c.left,...c.right],has=l=>main.some(x=>x.l==l);
- for(const x of main){const f=F[x.l];if(f){x.v=f.v;x.n=f.n;if(f.q)x.q=1}else if(COL[x.l]){x.v='無';x.z=1}else{x.v='待確認';x.n='這是你自訂的項目，報表沒有對應的欄位';x.q=1}}
+ for(const x of main){const f=F[x.l];if(f){x.v=f.v;x.n=f.n;x.at=f.at;if(f.q)x.q=1}else if(COL[x.l]){x.v='無';x.z=1;const k=BLANK[x.l];if(k&&pg)x.at=SLOT.filter(q=>k.includes(q[0])).map(q=>[pg,q[1]-70,q[2]-8.5,q[1]+4,q[2]+7])}else{x.v='待確認';x.n='這是你自訂的項目，報表沒有對應的欄位';x.q=1}}
  c.extra=['特定傷病','重大傷病險','失能險'].filter(l=>F[l]&&!has(l)&&!(l=='重大傷病險'&&has('重大傷病卡'))).map(l=>({l,v:F[l].v,n:F[l].n}));c.f=F;return c}
 async function pdf(f,out){
  const P=await lib(CDN+'pdf.js/3.11.174/pdf.min.js','pdfjsLib');P.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
@@ -370,17 +429,18 @@ async function pdf(f,out){
  task.onPassword=(cb,why)=>{say(`「${f.name}」${why==2?'密碼不對，請再試一次。':'需要密碼才能打開。'}`,1);$('pwf').hidden=false;$('pw').value='';$('pw').focus();
   $('pwf').onsubmit=e=>{e.preventDefault();const v=$('pw').value;$('pw').value='';$('pwf').hidden=true;cb(v)}};
  let d;try{d=await task.promise}catch(e){live();throw{say:`「${f.name}」打不開，檔案可能損壞。`,why:e}}
+ const doc={id:nid(),name:f.name,n:d.numPages,async draw(n,w){const p=await d.getPage(n),v=p.getViewport({scale:1}),q=p.getViewport({scale:Math.min(4,w/v.width)}),c=mk('canvas',{width:q.width,height:q.height});await p.render({canvasContext:c.getContext('2d'),viewport:q}).promise;return{el:c,W:v.width,H:v.height}}};out.docs.push(doc);
  const own={text:[],pics:[]};let life=null,wk='';const pol=[];
  for(let n=1;n<=d.numPages;n++){live();say(`正在讀「${f.name}」第 ${n}／${d.numPages} 頁`,1);
   const p=await d.getPage(n),t=await p.getTextContent(),ls=[];
   const H=p.view[3],it=t.items.filter(i=>i.str.trim()).map(i=>({s:i.str.trim(),x:i.transform[4],r:i.transform[4]+i.width,y:H-i.transform[5]-i.height*.36}));
-  life=life||lifeTable(it);pol.push(...policies(it));wk=wk||weekly(it);
+  if(!life&&(life=lifeTable(it)))life.p=n;pol.push(...policies(it,n));wk=wk||weekly(it);
   for(const i of t.items){if(!i.str.trim())continue;const y=i.transform[5],x=i.transform[4];let l=ls.find(q=>Math.abs(q.y-y)<3);if(!l)ls.push(l={y,a:[]});l.a.push([x,i.str,i.width])}
   const s=ls.sort((a,b)=>b.y-a.y).map(l=>{let e=null;return l.a.sort((a,b)=>a[0]-b[0]).map(([x,s,w])=>{const g=e==null?'':x-e>12?' | ':x-e>1.5?' ':'';e=x+w;return g+s}).join('')}).join('\n');
   own.text.push(`【${f.name} 第${n}頁】\n${s}`);
   if(out.pics.length+own.pics.length<60)own.pics.push({n:`${f.name} 第${n}頁`,scan:s.replace(/\s/g,'').length<40,async make(){const v=p.getViewport({scale:1}),k=Math.min(4,1700/Math.max(v.width,v.height)),q=p.getViewport({scale:k}),c=mk('canvas',{width:q.width,height:q.height});await p.render({canvasContext:c.getContext('2d'),viewport:q}).promise;return c}});
   else out.over=1}
- if(life){out.life.push(fromTable(life.name,life.t,pol,wk));return}
+ if(life){const c=fromTable(life.name,life.t,pol,wk,life.p);c.fs=[doc.id];c.pg=life.p;out.life.push(c);return}
  out.text.push(...own.text);out.pics.push(...own.pics);
 }
 // 舊保障卡 Excel：標題「○○○ 保障卡」，下面四欄是項目、額度、項目、額度，直接照抄，不經過 Claude
@@ -391,14 +451,15 @@ function oldCards(g,out){let hit=0;const v=(r,c)=>String(g[r]?.[c]??'').trim(),t
    if(a[0])k.left.push({l:nb(a[0]),v:a[1],c:COL[nb(a[0])]||'b'});if(a[2])k.right.push({l:nb(a[2]),v:a[3],c:COL[nb(a[2])]||'b'})}
   if(!k.left.length)continue;hit++;const key=JSON.stringify([k.name,k.left,k.right]),o=out.cards.find(x=>x.key==key);if(o)o.k.copies++;else out.cards.push({key,k})}
  return hit}
+const plain=(f,t)=>({id:nid(),name:f.name,n:1,async draw(){return{el:mk('pre',{textContent:t.slice(0,200000)})}}});
 async function read(f,out){
  const e=f.name.split('.').pop().toLowerCase();
  if(e=='pdf'||f.type=='application/pdf')return pdf(f,out);
- if(/^xlsx?$/.test(e)){const X=await lib(CDN+'xlsx/0.18.5/xlsx.full.min.js','XLSX'),w=X.read(await f.arrayBuffer());for(const n of w.SheetNames)if(!oldCards(X.utils.sheet_to_json(w.Sheets[n],{header:1,raw:false,defval:''}),out)&&w.Sheets[n]['!ref'])out.text.push(`【${f.name} 工作表「${n}」】\n${X.utils.sheet_to_csv(w.Sheets[n],{blankrows:false})}`);return}
+ if(/^xlsx?$/.test(e)){const X=await lib(CDN+'xlsx/0.18.5/xlsx.full.min.js','XLSX'),w=X.read(await f.arrayBuffer());const doc={id:nid(),name:f.name,n:w.SheetNames.length,async draw(n){const t=mk('table');for(const r of X.utils.sheet_to_json(w.Sheets[w.SheetNames[n-1]],{header:1,raw:false,defval:''}).slice(0,300))t.append(mk('tr',{},...r.slice(0,30).map(v=>mk('td',{textContent:v}))));return{el:t}}};out.docs.push(doc);const had=out.cards.length;for(const n of w.SheetNames)if(!oldCards(X.utils.sheet_to_json(w.Sheets[n],{header:1,raw:false,defval:''}),out)&&w.Sheets[n]['!ref'])out.text.push(`【${f.name} 工作表「${n}」】\n${X.utils.sheet_to_csv(w.Sheets[n],{blankrows:false})}`);for(const o of out.cards.slice(had))o.k.fs=[doc.id];return}
  if(/^html?$/.test(e)){const d=new DOMParser().parseFromString(await f.text(),'text/html'),js=[...d.querySelectorAll('script:not([src])')].map(s=>s.textContent).join('\n').slice(0,20000);d.querySelectorAll('script,style').forEach(x=>x.remove());d.querySelectorAll('td,th').forEach(x=>x.append(' | '));d.querySelectorAll('tr,p,div,li,h1,h2,h3,h4').forEach(x=>x.append('\n'));
-  out.text.push(`【${f.name}】\n${d.body.textContent.replace(/[ \t]+/g,' ').replace(/(\s*\n)+/g,'\n')}\n（網頁內的資料程式碼）\n${js}`);return}
- if(/^(csv|txt|md)$/.test(e)){let s=await f.arrayBuffer();try{s=new TextDecoder('utf-8',{fatal:true}).decode(s)}catch{s=new TextDecoder('big5').decode(s)}out.text.push(`【${f.name}】\n${s}`);return}
- if(f.type.startsWith('image/')||/^(jpe?g|png|webp|heic)$/.test(e)){out.pics.push({n:f.name,scan:true,async make(){let b;try{b=await createImageBitmap(f)}catch{throw{say:`「${f.name}」這種圖片格式讀不了，請改用 JPG 或截圖。`}}const k=Math.min(1,2600/Math.min(b.width,b.height)/1.4,8000/Math.max(b.width,b.height)),c=mk('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return c}});return}
+  out.text.push(`【${f.name}】\n${d.body.textContent.replace(/[ \t]+/g,' ').replace(/(\s*\n)+/g,'\n')}\n（網頁內的資料程式碼）\n${js}`);out.docs.push(plain(f,d.body.textContent.replace(/[ \t]+/g,' ').replace(/(\s*\n)+/g,'\n')));return}
+ if(/^(csv|txt|md)$/.test(e)){let s=await f.arrayBuffer();try{s=new TextDecoder('utf-8',{fatal:true}).decode(s)}catch{s=new TextDecoder('big5').decode(s)}out.text.push(`【${f.name}】\n${s}`);out.docs.push(plain(f,s));return}
+ if(f.type.startsWith('image/')||/^(jpe?g|png|webp|heic)$/.test(e)){out.docs.push({id:nid(),name:f.name,n:1,async draw(){const i=mk('img',{src:URL.createObjectURL(f),alt:'上傳的圖片'});await i.decode();return{el:i}}});out.pics.push({n:f.name,scan:true,async make(){let b;try{b=await createImageBitmap(f)}catch{throw{say:`「${f.name}」這種圖片格式讀不了，請改用 JPG 或截圖。`}}const k=Math.min(1,2600/Math.min(b.width,b.height)/1.4,8000/Math.max(b.width,b.height)),c=mk('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return c}});return}
  throw{say:`「${f.name}」這種格式讀不了。請改用 PDF、圖片、Excel 或 HTML。`}}
 // 長圖切段，避免字太小
 function cut(c,n){if(n<2)return[c];const h=Math.ceil(c.height/n),o=Math.round(h*.06);return Array.from({length:n},(_,i)=>{const y=Math.max(0,i*h-o),hh=Math.min(c.height-y,h+2*o),v=mk('canvas',{width:c.width,height:hh});v.getContext('2d').drawImage(c,0,-y);return v})}
@@ -453,7 +514,8 @@ async function go(files,plain){
  files=[...files];if(!files.length||ctl)return;kept=files;ctl=new AbortController();$('pick').disabled=true;let stage='讀取檔案',sent=0;const warn=[];
  try{
   say('準備讀取檔案',1);const sample=window.claude?await claude.use('sample'):null;live();
-  const out={text:[],pics:[],cards:[],life:[]};for(const f of files){say(`正在讀「${f.name}」`,1);await read(f,out);live()}
+  const out={text:[],pics:[],cards:[],life:[],docs:[]};for(const f of files){say(`正在讀「${f.name}」`,1);await read(f,out);live()}
+  for(const d of out.docs)DOCS.set(d.id,d);
   if(out.cards.length){drop0();const at=st.cards.length,ks=out.cards.map(x=>x.k),dup=[...new Set(ks.map(k=>k.name).filter((n,i,a)=>a.indexOf(n)!=i))];st.cards.push(...ks);st.sel=at;open='';all();
    const t=`從舊的保障卡 Excel 匯入 ${ks.length} 張不同的卡，份數照原檔。${dup.length?`\n同名但內容不同，請確認姓名：${dup.join('、')}。`:''}`;
    if(!out.text.length&&!out.pics.length){say(t);return}warn.push(t)}
@@ -475,7 +537,7 @@ async function go(files,plain){
   stage='Claude 整理額度';sent=imgs.length;
   let r;try{r=await sample.json(prompt(labels,T(MORE).map(x=>x.l).filter(l=>!labels.includes(l)),text,names),{signal:ctl.signal,modelTier:plain?'default':'complex',cache:false,...(imgs.length?{images:imgs}:{})})}finally{clearInterval(tick)}
   const ps=Array.isArray(r?.people)?r.people.filter(p=>p&&typeof p=='object'):[];if(!ps.length)throw{say:'檔案裡找不到被保險人的保障資料，請確認是不是選對檔案。'};
-  drop0();const at=st.cards.length;for(const p of ps){const tb=p.table&&typeof p.table=='object'&&Object.keys(p.table).length,c=tb?fromTable(p.name,p.table,(Array.isArray(p.policies)?p.policies:[]).map(x=>({n:str(x?.n,60),a:str(x?.a,20)})),''):toCard(p);if(tb){c.warn='這是從圖片讀的，請和原表對一次數字。有 PDF 的話直接上傳 PDF 更準。';if(p.warning)c.warn+=str(p.warning)}if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');st.cards.push(c)}st.sel=at;open='';all();
+  drop0();const at=st.cards.length;for(const p of ps){const tb=p.table&&typeof p.table=='object'&&Object.keys(p.table).length,c=tb?fromTable(p.name,p.table,(Array.isArray(p.policies)?p.policies:[]).map(x=>({n:str(x?.n,60),a:str(x?.a,20)})),''):toCard(p);if(tb){c.warn='這是從圖片讀的，請和原表對一次數字。有 PDF 的話直接上傳 PDF 更準。';if(p.warning)c.warn+=str(p.warning)}c.fs=out.docs.map(d=>d.id);if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');st.cards.push(c)}st.sel=at;open='';all();
   say(`做好 ${ps.length} 張卡：${ps.map(p=>str(p.name,20)||'未命名').join('、')}。請核對額度。${warn.length?'\n'+warn.join('\n'):''}`);
  }catch(e){if(e?.code=='cancelled'||ctl.signal.aborted)say('已停止。');else{console.error(e);const w=e?.why||e,d=[w?.code,w?.name,w?.message].filter(x=>typeof x=='string'&&x).join('：').slice(0,200);
    const t=e?.say||ERR[e?.code]||(/NotReadable|NotFound/.test(e?.name)?'手機拿不到這個檔案的內容，可能還在 iCloud 沒下載完。請先在「檔案」App 點開一次再上傳。':/password/i.test(e?.message)?'這份 Excel 有密碼，請先另存成沒有密碼的檔案。':`在「${stage}」這一步中斷了。${sent?'再試一次會改用比較快的方式。等待時請讓畫面停在這一頁。':'請再試一次。等待時請讓畫面停在這一頁。'}`);
