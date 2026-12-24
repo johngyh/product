@@ -165,9 +165,7 @@ const PAL={
  // 以下各款的 m 是版型；項目色一樣是 [底色, 項目字, 額度字, 色點]
  pill:{m:'pill',bg:'#eaf3fb',head:'#0057a8',edge:'#0057a8',none:'#8c9cab',y:['#f5a800','#33240a','#12304a','#f5a800'],r:['#0057a8','#fff','#12304a','#0057a8'],b:['#1b7fb0','#fff','#12304a','#35a7d6'],g:['#00823c','#fff','#12304a','#00a651']},
  line:{m:'line',bg:'#fff',head:'#0057a8',edge:'#b9cbdb',line:'#d8e3ec',none:'#8c9cab',y:['#fff','#7d5600','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0d6f9c','#12304a','#35a7d6'],g:['#fff','#007a36','#12304a','#00a651']},
- night:{m:'night',bg:'#0c2747',head:'#071a33',edge:'#d9b25f',line:'#234569',none:'#8ba0b8',y:['#0c2747','#efcf8a','#fff','#efcf8a'],r:['#0c2747','#a9d3f5','#fff','#6db4ec'],b:['#0c2747','#a6e0ee','#fff','#52c0dc'],g:['#0c2747','#aee3bf','#fff','#4fc47c']},
  zebra:{m:'zebra',bg:'#fff',alt:'#e4f0fa',head:'#0057a8',edge:'#0057a8',line:'#8fb8da',none:'#8c9cab',y:['#fff','#0057a8','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0057a8','#12304a','#35a7d6'],g:['#fff','#0057a8','#12304a','#00a651']},
- green:{m:'zebra',bg:'#fff',alt:'#e6f4ea',head:'#007a3d',edge:'#007a3d',line:'#95c9a8',none:'#8a9a90',y:['#fff','#00642f','#17342a','#f5a800'],r:['#fff','#00642f','#17342a','#0057a8'],b:['#fff','#00642f','#17342a','#35a7d6'],g:['#fff','#00642f','#17342a','#00a651']},
  deep:{head:'#005bab',line:'#0b3d6b',y:['#f5a800','#10243a','#7a5b00'],r:['#0b3d6b','#fff','#0b3d6b'],b:['#1f86d1','#fff','#0b3d6b'],g:['#3f9a35','#fff','#26701e']},
  old:{head:'#366092',line:'#000',y:['#ff0','#f00','#c98a00'],r:['#f00','#fff','#f00'],b:['#538dd5','#fff','#17375d'],g:['#5fd35f','#fff','#00933f']}};
 const T=s=>s.split(' ').map(x=>({l:x.slice(1),v:'無',c:x[0]}));
@@ -223,11 +221,9 @@ const CC={y:['#f5a800','#33240a','#12304a','#f5a800'],r:['#0057a8','#fff','#1230
 Object.assign(PAL,{
  pure:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#5d7488',lab:'#48627a',val:'#0a4f93',none:'#9aa9b6',edge:'#c9d6e2',rule:['#f5a800','#8fbf21','#0068b7'],row:'line',line:'#dde6ed',...CC},
  frame:{m:'mod',bg:['#0b4f97','#0068b7','#1585c9'],name:'#fff',sub:'#cfe5f7',lab:'#33506a',val:'#0b2f52',none:'#9aa9b6',card:'#fff',row:'bar',...CC},
- leaf:{m:'mod',bg:['#00602f','#00843d','#55a630'],name:'#fff',sub:'#d3efdc',lab:'#35574a',val:'#0d3b2a',none:'#97a79f',card:'#fff',row:'bar',...CC},
  gold:{m:'mod',bg:['#0a1c36','#12305a'],name:'#f0d08a',sub:'#c9b27c',lab:'#4b4a42',val:'#13294a',none:'#a3a094',card:'#fffdf7',cedge:'#d9b25f',row:'line',line:'#eadfc4',...CC},
  split:{m:'mod',bg:['#fff'],name:'#0a4f93',sub:'#5d7488',lab:'#33506a',val:'#0b2f52',none:'#9aa9b6',edge:'#c9d6e2',pan:['#e3f0fa','#e8f5e4'],row:'plain',...CC},
- ribbon:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#5d7488',lab:'#48627a',val:'#12304a',none:'#9aa9b6',edge:'#c9d6e2',rib:['#f5a800','#5cb531','#0068b7'],row:'zebra',alt:'#eff5fa',...CC},
- warm:{m:'mod',bg:['#fdf6e6'],name:'#5a3d0c',sub:'#957a45',lab:'#6b5a3a',val:'#0a4170',none:'#b3a68a',edge:'#e3cf9f',rule:['#e0a526','#e0a526'],row:'line',line:'#ecdfc0',...CC}});
+ ribbon:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#5d7488',lab:'#48627a',val:'#12304a',none:'#9aa9b6',edge:'#c9d6e2',rib:['#f5a800','#5cb531','#0068b7'],row:'zebra',alt:'#eff5fa',...CC}});
 const LOGO=new Image;LOGO.src='data:image/png;base64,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';LOGO.onload=()=>{if(st.logo)paint()};
 function round(g,x,y,w,h,r,col){g.fillStyle=col;g.beginPath();r=Math.min(r,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
 const grad=(g,x0,y0,x1,y1,cs)=>{if(cs.length<2)return cs[0];const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
@@ -255,7 +251,7 @@ function drawMod(g,c,P,W,H,n){
   let u=vz;F(700,u);const vm=w-o-m-1.2,k=g.measureText(v).width;if(k>vm)u*=vm/k;const no=v=='無';T(v,xx+w,by+u*.36,no?500:700,u,no?P.none:P.val,'right')}));
  if(P.edge){g.strokeStyle=P.edge;g.lineWidth=.2;g.strokeRect(.1,.1,W-.2,H-.2)}
 }
-const LOOK={pure:'典雅白',frame:'藍框卡',leaf:'綠框卡',gold:'墨藍金框',split:'雙欄',ribbon:'彩帶',warm:'暖米金',ns:'柔和',pill:'膠囊',line:'簡約白',night:'深藍金',zebra:'藍橫紋',green:'綠橫紋',deep:'濃色',old:'原本配色'};
+const LOOK={pure:'典雅白',frame:'藍框卡',gold:'墨藍金框',split:'雙欄',ribbon:'彩帶',ns:'柔和',pill:'膠囊',line:'簡約白',zebra:'藍橫紋',deep:'濃色',old:'原本配色'};
 const FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 function draw(cv,c,k,look){
  const[W,H]=dim(),P=PAL[look||st.pal]||PAL.ns,n=Math.max(c.left.length,c.right.length,1);
@@ -270,7 +266,7 @@ function draw(cv,c,k,look){
   if(just&&/^[\u4e00-\u9fff]{2,3}$/.test(s)){const span=Math.min(f*4,w-1.6),q=[...s],st=(span-f)/(q.length-1);g.textAlign='center';q.forEach((ch,i)=>g.fillText(ch,x+w/2-span/2+f/2+i*st,by))}
   else{g.textAlign='center';g.fillText(s,x+w/2,by)}};
  const lone=Math.abs(c.left.length-c.right.length)==1,title=(c.name||'未命名')+' 保障卡';
- const head=(col,plate)=>{if(!st.logo)return txt(title,0,0,W,rh,col,4);const w=P.m=='night'?putLogo(g,W-2.4,rh*.53,rh*.39,plate):putLogo(g,W-2,rh*.48,rh*.46,plate);let f=Math.min(4,rh*.66);g.font=`700 ${f}px ${FF}`;const m=g.measureText(title).width,a=W-w-6.5;if(m>a)f*=a/m;g.font=`700 ${f}px ${FF}`;g.fillStyle=col;g.textAlign='left';g.fillText(title,2.6,rh/2+f*.36)};
+ const head=(col,plate)=>{if(!st.logo)return txt(title,0,0,W,rh,col,4);const w=putLogo(g,W-2,rh*.48,rh*.46,plate);let f=Math.min(4,rh*.66);g.font=`700 ${f}px ${FF}`;const m=g.measureText(title).width,a=W-w-6.5;if(m>a)f*=a/m;g.font=`700 ${f}px ${FF}`;g.fillStyle=col;g.textAlign='left';g.fillText(title,2.6,rh/2+f*.36)};
  if(P.m){
   const m=P.m,cell=(f)=>[c.left,c.right].forEach((a,s)=>a.forEach((it,i)=>{const one=lone&&i==n-1;f(it,one?0:s*hw,rh*(i+1),one?W:hw,i,P[it.c]||P.b)})),box=(x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();r=Math.min(r,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()},
    val=(it,x,y,w,p)=>txt(it.v,x,y,w,rh,it.v=='無'?P.none:p[2],3.7),tri=(y,h)=>['#35a7d6','#00a651','#f5a800'].forEach((q,i)=>{g.fillStyle=q;g.fillRect(W/3*i,y,W/3+.05,h)}),
@@ -281,14 +277,10 @@ function draw(cv,c,k,look){
   else if(m=='line'){head(P.head,false);tri(rh-.5,.7);
    for(let i=2;i<=n;i++)rule(2,rh*i,W-2,rh*i,P.line,.16);rule(hw,rh+1.2,hw,rh*(n+(lone?0:1))-1.2,P.line,.16);
    cell((it,x,y,w,i,p)=>{g.fillStyle=p[3];g.beginPath();g.arc(x+2.7,y+rh/2,.75,0,7);g.fill();txt(it.l,x+3.6,y,lw-2.4,rh,p[1],3.5,1);val(it,x+lw+1,y,w-lw-1.4,p)})}
-  else if(m=='night'){g.fillStyle=P.head;g.fillRect(0,0,W,rh);head('#efcf8a',true);
-   for(let i=2;i<=n;i++)rule(2.2,rh*i,W-2.2,rh*i,P.line,.16);rule(hw,rh+1,hw,rh*(n+(lone?0:1))-1.4,P.line,.16);
-   cell((it,x,y,w,i,p)=>{txt(it.l,x+1.4,y,lw,rh,p[1],3.5,1);val(it,x+lw+1.2,y,w-lw-2.4,p)});
-   rule(.6,rh,W-.6,rh,P.edge,.35);g.strokeStyle=P.edge;g.lineWidth=.3;g.strokeRect(.6,.6,W-1.2,H-1.2)}
   else{for(let i=0;i<n;i++)if(i%2==0){g.fillStyle=P.alt;g.fillRect(0,rh*(i+1),W,rh)}
    g.fillStyle=P.head;g.fillRect(0,0,W,rh);head('#fff',true);rule(hw,rh,hw,rh*(n+(lone?0:1)),P.line,.22);
    cell((it,x,y,w,i,p)=>{txt(it.l,x+.8,y,lw,rh,p[1],3.5,1);val(it,x+lw+.8,y,w-lw-1.4,p)})}
-  if(m!='night'){g.strokeStyle=P.edge;g.lineWidth=m=='line'?.2:.4;g.strokeRect(g.lineWidth/2,g.lineWidth/2,W-g.lineWidth,H-g.lineWidth)}
+  {g.strokeStyle=P.edge;g.lineWidth=m=='line'?.2:.4;g.strokeRect(g.lineWidth/2,g.lineWidth/2,W-g.lineWidth,H-g.lineWidth)}
   return}
  g.fillStyle=P.head;g.fillRect(0,0,W,rh);head('#fff',true);
  [c.left,c.right].forEach((a,s)=>{for(let i=0;i<n;i++){const it=a[i],one=lone&&i==n-1,x=one?0:s*hw,y=rh*(i+1);if(!it)continue;const p=P[it.c]||P.b;
@@ -725,7 +717,8 @@ function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}
  if(s&&!s.m4){if(s.rules){const now=RULES.split('\n');s.rules=s.rules.split('\n').map(l=>/^(一般病房：住院日額合計，包含住院醫療險與可轉換日額；加護病房不算。|薪資補償：失能或住院的薪資補償)/.test(l)?now.find(x=>x.startsWith(l.slice(0,5))):l).join('\n')}s.m4=1}
  if(s&&!s.m6){if(s.rules&&!s.rules.includes('癌症一次金：'))s.rules+='\n'+RULES.split('\n').find(l=>l.startsWith('癌症一次金：'));s.m6=1}
  if(s&&!s.m5){for(const c of s.cards||[])c.copies=0;s.m5=1} // 份數改從 0 開始
- if(s?.cards?.length)st={...st,...s};else st.cards=[sample()];last=JSON.stringify(st);ui()}
+ if(s?.cards?.length)st={...st,...s};else st.cards=[sample()];if(!LOOK[st.pal])st.pal='pure'; // 款式已移除時改用典雅白
+ last=JSON.stringify(st);ui()}
 window.claude?.hot?.snapshot?.(()=>({st}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
