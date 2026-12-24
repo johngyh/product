@@ -131,6 +131,42 @@ table.cmp td.sumc{background:#fbf3e3}
 .clm input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:16px "DM Mono",monospace;color:var(--navy);background:var(--blue-soft)}
 .clm input:focus,.search:focus{outline:2px solid var(--gold-hi);outline-offset:1px}
 
+/* 比較卡 */
+.cmpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pc{border-radius:18px;border:1px solid #e3e9f2;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(11,46,92,.06);display:flex;flex-direction:column}
+.pc .hd{padding:14px 16px 12px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy-2));position:relative;overflow:hidden}
+.pc .hd::after{content:'';position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(227,166,53,.35),transparent 70%)}
+.pc.r .hd{background:linear-gradient(135deg,#155c3a,var(--green-2))}
+.pc.r .hd::after{background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+.pc.sum .hd{background:linear-gradient(135deg,var(--gold-deep),var(--gold-hi))}
+.pc .hd b{display:block;font:500 16px "DM Mono",monospace;letter-spacing:.02em;position:relative}
+.pc .hd small{font-size:12px;color:rgba(255,255,255,.78);position:relative}
+.pc .hero{padding:16px 16px 12px;border-bottom:1px dashed var(--line)}
+.pc .hero .l{font-size:12px;color:var(--muted)}
+.pc .hero .n{font:500 clamp(22px,2.6vw,26px)/1.2 "DM Mono",monospace;color:var(--navy);margin:3px 0}
+.pc .hero .n small{font-size:13px;color:var(--muted);margin-left:3px}
+.pc .hero .s{font-size:12.5px;color:var(--ink-2);font-family:"DM Mono",monospace}
+.pc .meter{margin-top:10px}
+.pc .meter div{height:8px;border-radius:99px;background:#edf1f7;overflow:hidden}
+.pc .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-hi))}
+.pc .meter span{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:5px}
+.pc .meter span b{color:var(--gold-deep);font-family:"DM Mono",monospace;font-weight:500}
+.pc dl{margin:0;padding:6px 16px 12px;display:grid;grid-template-columns:auto 1fr;flex:1}
+.pc dt,.pc dd{padding:9px 0;border-bottom:1px solid #f0f3f8;font-size:13px}
+.pc dd{white-space:nowrap;padding-left:8px}
+.pc dt{color:var(--ink-2)}
+.pc dd{margin:0;text-align:right;font-family:"DM Mono",monospace;color:var(--ink)}
+.pc dd.hi{color:var(--gold-deep);font-weight:500}
+.pc dd.no{color:#b0bacb;font-family:"Noto Sans TC"}
+.pc dt:nth-last-of-type(1),.pc dd:nth-last-of-type(1){border-bottom:none}
+.cbars{margin-top:18px;padding:16px;border-radius:16px;background:#f7f9fc;border:1px solid #e8edf5}
+.cbars h3{margin:0 0 12px;font:700 13.5px "Noto Sans TC";color:var(--navy)}
+.cb{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:10px;margin-bottom:10px}
+.cb:last-child{margin-bottom:0}
+.cb span{font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.cb div{position:relative;height:28px;border-radius:8px;background:#e9eef6}
+.cb i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.cb em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 12.5px "DM Mono",monospace;font-style:normal;color:var(--navy)}
 /* ── 有去有回 ── */
 .back{display:grid;gap:16px}
 .bk h3{font:700 14px "Noto Sans TC";color:var(--navy);margin:0 0 8px;display:flex;align-items:center;gap:8px}
@@ -266,7 +302,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 20px
       <input type="number" id="clm" inputmode="numeric" min="0" step="10000" value="0" placeholder="0">
       <div class="hint">沒有理賠就填 0。理賠金依主約、附約單位數比例分攤。</div>
     </div>
-    <div class="scroll"><table class="cmp" id="cmp"></table></div>
+    <div class="cmpg" id="cmp"></div>
+    <div class="cbars" id="cbars"></div>
     <div class="hint" id="cmpN"></div>
   </section>
 
@@ -403,27 +440,28 @@ function render(){
 }
 
 function renderCmp(C){
-  const {a,k,rider,disc}=C, u1=S.u1,u2=S.u2;
+  const {a,k,rider}=C, u1=S.u1,u2=S.u2;
   const tu=C.units, cap=tu*1500000, clm=Math.min(S.clm,cap);
-  const cols=C.hp.map(h=>{const c={name:`HPSI3<br>${h.t} 年期`,u:u1,p:h.p,t:h.t,to:'100 歲',lim:u1*1500000,wv:'1～6 級'};c.tot=c.p*c.t;c.clm=Math.round(clm*u1/tu);c.back=Math.max(0,h.g*h.t*k-c.clm);return c});
+  const cols=C.hp.map(h=>{const c={b:`HPSI3 · ${h.t} 年期`,sub:`手護溢百 · ${u1} 單位`,p:h.p,t:h.t,to:'100 歲',lim:u1*1500000,wv:'1～6 級'};c.tot=c.p*c.t;c.clm=Math.round(clm*u1/tu);c.back=Math.max(0,h.g*h.t*k-c.clm);return c});
   let r2=null;
-  if(rider){r2={name:'TSIR5<br>附約',u:u2,p:C.tp,t:86-a,to:'85 歲',lim:u2*1500000,wv:'無',back:null,cls:'r'};r2.tot=r2.p*r2.t;r2.clm=clm-Math.round(clm*u1/tu);cols.push(r2)}
-  // 只選一個年期且有附約時，加「合計」欄
-  const sum=(rider&&C.hp.length==1)?{name:'合計',sum:1,u:tu,p:cols[0].p+r2.p,tot:cols[0].tot+r2.tot,clm:clm,back:cols[0].back}:null;
+  if(rider){r2={b:'TSIR5 · 附約',sub:`手護醫靠 · ${u2} 單位`,p:C.tp,t:86-a,to:'85 歲',lim:u2*1500000,wv:null,back:null,cls:'r'};r2.tot=r2.p*r2.t;r2.clm=clm-Math.round(clm*u1/tu);cols.push(r2)}
+  const sum=(rider&&C.hp.length==1)?{b:'合計',sub:`主約＋附約 · ${tu} 單位`,cls:'sum',sum:1,p:cols[0].p+r2.p,tot:cols[0].tot+r2.tot,clm,back:cols[0].back,lim:cap}:null;
   const all=sum?[...cols,sum]:cols;
-  const rows=[
-    ['投保單位',c=>c.u+' 單位'],
-    ['年繳保費',c=>f(c.p)],
-    ['繳費年數',c=>c.sum?'—':c.t+' 年'],
-    ['總繳保費',c=>f(c.tot),'key'],
-    ['已領理賠金',c=>f(c.clm)],
-    ['到期／身故領回',c=>c.back==null?'無':f(c.back),'key'],
-    ['保障到',c=>c.sum?'—':c.to],
-    ['理賠上限',c=>w(c.sum?cap:c.lim)],
-    ['失能豁免',c=>c.sum?'—':c.wv]];
   $('clmV').textContent=f(clm)+' 元'+(S.clm>cap?'（已達上限）':'');
-  $('cmp').innerHTML=`<thead><tr><th>單位：元</th>${all.map(c=>`<th class="${c.sum?'sum':(c.cls||'')}">${c.name}</th>`).join('')}</tr></thead><tbody>`+
-    rows.map(([l,fn,cls])=>`<tr class="${cls||''}"><td>${l}</td>${all.map(c=>`<td class="${c.sum?'sumc':''}">${fn(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('cmp').innerHTML=all.map(c=>{
+    const pct=c.back?Math.min(100,c.back/c.tot*100):0;
+    const meter=c.back!=null?`<div class="meter"><div><i style="width:${pct.toFixed(1)}%"></i></div><span>可領回比例<b>${(c.back/c.tot*100).toFixed(1)}%</b></span></div>`:'';
+    const rows=[['已領理賠',f(c.clm)],['到期／身故領回',c.back==null?'無':f(c.back),c.back==null?'no':'hi']];
+    if(!c.sum)rows.push(['保障到',c.to],['失能豁免',c.wv||'無',c.wv?'':'no']);
+    rows.push(['理賠上限',w(c.lim)]);
+    return `<div class="pc ${c.cls||''}"><div class="hd"><b>${c.b}</b><small>${c.sub}</small></div>
+      <div class="hero"><div class="l">總繳保費</div><div class="n">${f(c.tot)}<small>元</small></div>
+      <div class="s">${c.sum?`年繳 ${f(c.p)} 元`:`年繳 ${f(c.p)} × ${c.t} 年`}</div>${meter}</div>
+      <dl>${rows.map(([l,v,cl])=>`<dt>${l}</dt><dd class="${cl||''}">${v}</dd>`).join('')}</dl></div>`}).join('');
+  const bars=cols.length>1?cols:[];
+  const mx=Math.max(...cols.map(c=>c.tot));
+  $('cbars').style.display=bars.length?'':'none';
+  $('cbars').innerHTML='<h3>總繳保費一覽</h3>'+bars.map(c=>`<div class="cb"><span>${c.b.replace(' · ','<br>')}</span><div><i style="width:${(c.tot/mx*100).toFixed(1)}%;background:${c.cls=='r'?'linear-gradient(90deg,#bfe2cd,#8fd0ac)':'linear-gradient(90deg,#c9d9ef,#9dbbe4)'}"></i><em>${f(c.tot)}</em></div></div>`).join('');
   $('cmpN').innerHTML=`HPSI3 到期／身故領回＝年繳保費總和${k>1?'×1.05':''}－已領理賠（保費總和以未扣折扣的費率計算）。TSIR5 為可調整費率，繳費年數以繳至 85 歲估算，無保費領回。${C.hp.length>1&&rider?'兩個年期都選時，各方案合計請看上方「保費試算」。':''}`;
 }
 
