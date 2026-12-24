@@ -173,11 +173,12 @@
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
+<link rel="stylesheet" href="./assets/v2.css">
 </head>
-<body>
+<body class="v2">
 <a class="jg-home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a>
 
-<header>
+<header class="v2-hero">
   <div class="eyebrow">Nan Shan Life &nbsp;·&nbsp; 順可通訊處</div>
   <h1>TED35 ＋ TED<br>精選傷病雙商品組合試算</h1>
   <div class="item-badge">🛡️ 保障 10 大類 41 項精選傷病</div>
@@ -1215,5 +1216,6 @@ bindClauses('categoryList', n => TED5.includes(n) ? '5% 精選傷病保險金＝
   TED10.includes(n) ? '10% 精選傷病保險金＝保額×10%×健康促進係數' :
   '100% 精選傷病保險金＝MAX(保額, 年繳保險費總和×1.06)×健康促進係數');
 </script>
+<script src="./assets/v2.js"></script>
 </body>
 </html>

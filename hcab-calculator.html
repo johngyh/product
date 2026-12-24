@@ -240,10 +240,11 @@ select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
+<link rel="stylesheet" href="./assets/v2.css">
 </head>
-<body>
+<body class="v2">
 <a class="jg-home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a>
-<header class="site-header">
+<header class="site-header v2-hero">
   <div class="brand-tag">NAN SHAN LIFE · 順可通訊處</div>
   <div class="site-title">療程型癌症險 試算</div>
   <div class="site-sub">滿溢久久2 HCAB2 主約 ＋ HCAR2 附約 ＋ 癌症精準治療附加條款</div>
@@ -520,5 +521,6 @@ $('u1').addEventListener('change', calc);
 document.querySelectorAll('input[name=gender],input[name=health],input[name=disc],input[name=rider2]').forEach(i => i.addEventListener('change', calc));
 calc();
 </script>
+<script src="./assets/v2.js"></script>
 </body>
 </html>
