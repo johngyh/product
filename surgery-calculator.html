@@ -117,6 +117,16 @@ td .tag.p{background:var(--green-soft);color:var(--green)}
 td .cond{display:block;font-size:11.5px;color:var(--red);margin-top:3px}
 td mark{background:#fdeac2;color:inherit;border-radius:3px;padding:0 1px}
 .more{width:100%;margin-top:10px;padding:11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);font:500 14px "Noto Sans TC";cursor:pointer;min-height:44px}
+.grp{margin-bottom:12px}
+.gl{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:7px}
+.chips{margin:0}
+.chips button.on{background:var(--gold-hi);border:1px solid var(--gold);color:#3a2600;font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.cats button{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);font:500 13px "Noto Sans TC";cursor:pointer;min-height:40px;text-align:left}
+.cats button i{flex:none;font:500 11px "DM Mono",monospace;font-style:normal;width:20px;height:20px;border-radius:6px;background:var(--blue-soft);color:var(--navy-2);display:grid;place-items:center}
+.cats button small{margin-left:auto;font:11px "DM Mono",monospace;color:var(--muted)}
+.cats button.on{background:var(--navy);border-color:var(--navy);color:var(--gold-hi)}
+.cats button.on i{background:var(--gold-hi);color:var(--navy)}.cats button.on small{color:#9fb2ce}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
@@ -205,11 +215,8 @@ td mark{background:#fdeac2;color:inherit;border-radius:3px;padding:0 1px}
   <div class="card" id="lookup">
     <h2>🔎 這個手術會不會賠？</h2>
     <input class="search" id="q" type="search" placeholder="輸入手術名稱，例如：白內障、膽結石、換膝蓋" autocomplete="off">
-    <div class="chips" id="chips"></div>
-    <div class="tabs" id="cat">
-      <button class="on" data-v="all">全部</button><button data-v="t1">手術 1,610 項</button><button data-v="t2">特定處置 105 項</button><button data-v="t3">創傷縫合</button>
-    </div>
-    <select id="sec" class="sel"><option value="">所有部位</option></select>
+    <div class="grp"><div class="gl">🔥 常見手術</div><div class="chips" id="chips"></div></div>
+    <div class="grp"><div class="gl">📂 依類別瀏覽</div><div class="cats" id="cats"></div></div>
     <div id="verdict"></div>
     <table>
       <thead><tr><th>條款項目（每單位給付）</th><th class="r">你的給付</th></tr></thead>
@@ -250,24 +257,27 @@ const T2=[[1,"內視鏡喉頭異物取出術",5000],[2,"上消化道內視鏡息
 const WOUND=[['一般創傷／臉部創傷縫合：傷口小於 5 公分（不含）',1000],['一般創傷／臉部創傷縫合：5 至 10 公分（不含）',2000],['一般創傷／臉部創傷縫合：大於 10 公分（含）',3000]];
 
 const $=id=>document.getElementById(id);
-const S={sex:'m',age:35,term:20,u1:5,rOn:true,u2:3,pay:1,body:1,cat:'all',q:'',sec:'',lim:40};
+const S={sex:'m',age:35,term:20,u1:5,rOn:true,u2:3,pay:1,body:1,cat:'',q:'',lim:40};
 const f=n=>Math.round(n).toLocaleString('zh-TW');
 const w=n=>n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬':f(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function tg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=num?+b.dataset.v:b.dataset.v;render()})}
-tg('sex','sex');tg('term','term',1);tg('pay','pay',1);tg('body','body',1);tg('cat','cat');
-$('cat').addEventListener('click',()=>{S.lim=40;renderList()});
+tg('sex','sex');tg('term','term',1);tg('pay','pay',1);tg('body','body',1);
 $('age').addEventListener('input',e=>{S.age=+e.target.value;render()});
 $('u1').addEventListener('input',e=>{S.u1=+e.target.value;render()});
 $('u2').addEventListener('input',e=>{S.u2=+e.target.value;render()});
 $('rOn').addEventListener('change',e=>{S.rOn=e.target.checked;render()});
-$('q').addEventListener('input',e=>{S.q=e.target.value;S.lim=40;renderList()});
-$('sec').addEventListener('change',e=>{S.sec=e.target.value;S.lim=40;renderList()});
+const HOT=['白內障','膽結石','痔瘡','疝氣','盲腸','換膝蓋','椎間盤','子宮肌瘤','大腸息肉','心導管','甲狀腺','腎結石','板機指','十字韌帶'];
+const CATS=[...SEC.map((x,i)=>({v:String(i),l:x.split(' ')[1],n:T1.filter(r=>r[1]==i).length,c:x[0]})),{v:'t2',l:'特定處置',n:T2.length,c:'處'},{v:'t3',l:'創傷縫合',n:3,c:'縫'}];
+// 三種入口互斥：打字／點常見手術 → 清除類別；點類別 → 清除搜尋
+function pick(o){Object.assign(S,{q:'',cat:'',lim:40},o);$('q').value=S.q;renderList()}
+$('q').addEventListener('input',e=>pick({q:e.target.value}));
 $('more').addEventListener('click',()=>{S.lim+=60;renderList()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.textContent;S.q=b.textContent;S.lim=40;renderList()});
-$('sec').innerHTML+=SEC.map((x,i)=>`<option value="${i}">${esc(x.replace(' ','、'))}</option>`).join('');
-$('chips').innerHTML=['白內障','膽結石','痔瘡','疝氣','盲腸','換膝蓋','椎間盤','子宮肌瘤','大腸息肉','心導管','甲狀腺','腎結石','板機指','十字韌帶'].map(x=>`<button type="button">${x}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(S.q==b.dataset.v?{}:{q:b.dataset.v})});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(S.cat==b.dataset.v?{}:{cat:b.dataset.v})});
+$('chips').innerHTML=HOT.map(x=>`<button type="button" data-v="${x}">${x}</button>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<button type="button" data-v="${c.v}"><i>${c.c}</i>${esc(c.l)}<small>${c.n}</small></button>`).join('');
 
 function setTg(id,v){for(const b of $(id).children)b.classList.toggle('on',b.dataset.v==String(v))}
 
@@ -280,7 +290,7 @@ function render(){
   $('riderBox').classList.toggle('off',!rider);
   if(a<16&&S.body!=1)S.body=1;
   $('bodyF').style.display=a<16?'none':'';
-  setTg('sex',S.sex);setTg('term',S.term);setTg('pay',S.pay);setTg('body',S.body);setTg('cat',S.cat);
+  setTg('sex',S.sex);setTg('term',S.term);setTg('pay',S.pay);setTg('body',S.body);
   $('ageV').textContent=a;$('u1V').textContent=S.u1;$('u2V').textContent=S.u2;
   const disc=S.pay?0.99:1;
   const g1=R1[S.term][S.sex][a]*S.u1, p1=Math.round(g1*disc);
@@ -361,11 +371,14 @@ function cond(name){const c=[];const m=name.match(/註[：:]\s*(.+)$/);if(m)c.pu
 function renderList(){
   const units=S.u1+((S.age<=65&&S.rOn)?S.u2:0);
   const q=S.q.trim(), groups=q?terms(q):[];
-  $('sec').style.display=(S.cat=='all'||S.cat=='t1')?'':'none';
-  let rows=[];
-  if(S.cat=='all'||S.cat=='t1')for(const r of T1){if(S.sec!==''&&r[1]!=S.sec)continue;if(!q&&S.sec==='')break;if(q&&!hit(r[2],groups))continue;rows.push({k:'t1',no:r[0],sec:SEC[r[1]],name:r[2],amt:r[3]*1000})}
-  if((S.cat=='all'&&q)||S.cat=='t2')for(const r of T2){if(q&&!hit(r[1],groups))continue;rows.push({k:'t2',no:r[0],name:r[1],amt:r[2]})}
-  if(S.cat=='t3'||(S.cat=='all'&&q&&/縫|傷口|撕裂|割傷/.test(q)))rows.unshift(...WOUND.map(r=>({k:'t3',no:'',name:r[0],amt:r[1]})));
+  for(const b of $('chips').children)b.classList.toggle('on',b.dataset.v==q);
+  for(const b of $('cats').children)b.classList.toggle('on',b.dataset.v==S.cat);
+  let rows=[];const C=S.cat;
+  const t1=r=>({k:'t1',no:r[0],sec:SEC[r[1]],name:r[2],amt:r[3]*1000}), t2=r=>({k:'t2',no:r[0],name:r[1],amt:r[2]}), t3=r=>({k:'t3',no:'',name:r[0],amt:r[1]});
+  if(q){rows=[...T1.filter(r=>hit(r[2],groups)).map(t1),...T2.filter(r=>hit(r[1],groups)).map(t2)];if(/縫|傷口|撕裂|割傷/.test(q))rows.unshift(...WOUND.map(t3))}
+  else if(C=='t2')rows=T2.map(t2);
+  else if(C=='t3')rows=WOUND.map(t3);
+  else if(C!=='')rows=T1.filter(r=>r[1]==C).map(t1);
   if(q){const sc=n=>{const x=norm(n);return groups.reduce((t,g)=>{const i=g.findIndex(k=>x.includes(norm(k)));return t+(i<0?9:i)},0)};rows.forEach((r,i)=>{r.s=r.k=='t3'?-1:sc(r.name);r.i=i});rows.sort((x,y)=>x.s-y.s||x.i-y.i)}
   // verdict
   let v='';const ex=EXC.find(([re])=>re.test(q));
@@ -373,7 +386,8 @@ function renderList(){
   if(q&&rows.length){const lo=Math.min(...rows.map(r=>r.amt)),hi=Math.max(...rows.map(r=>r.amt));
     v+=`<div class="verdict yes"><b>✅ 條款表列有 ${rows.length} 項相符</b><br>依你目前 ${units} 單位，每次約可領 <b>${lo==hi?w(lo*units):w(lo*units)+'～'+w(hi*units)}</b> 元（依實際手術項目）</div>`}
   else if(q&&!rows.length)v+=`<div class="verdict no"><b>表列查無「${esc(q)}」</b>，可換個說法再搜（例如用部位或術式）。若確定不在表內：<ul><li><b>住院手術</b>：由南山與被保險人協議，比照附表內程度相當的手術給付。</li><li><b>門診手術</b>：須屬健保支付標準第二部第二章第七節或開刀房手術，才能比照給付。</li><li>注射、穿刺、縫合等處置及除外責任事項不賠。</li></ul></div>`;
-  else if(!q&&S.cat!='t3'&&!(S.cat=='t1'&&S.sec!==''))v='<div class="hint" style="margin:0 0 10px">輸入關鍵字，或點上方常見手術；也可以選部位瀏覽整類項目。</div>';
+  else if(C!==''){const c=CATS.find(x=>x.v==C);const lo=Math.min(...rows.map(r=>r.amt)),hi=Math.max(...rows.map(r=>r.amt));v=`<div class="verdict yes"><b>📂 ${esc(c.l)}：共 ${rows.length} 項</b><br>依你目前 ${units} 單位，每項約 ${w(lo*units)}～${w(hi*units)}（再點一次類別可取消）</div>`}
+  else v='<div class="hint" style="margin:0 0 10px">輸入關鍵字、點常見手術，或選一個類別瀏覽整類項目。三種方式擇一，切換時會自動清除另一種。</div>';
   $('verdict').innerHTML=v;
   const show=rows.slice(0,S.lim);
   const lab={t1:r=>`<span class="tag">附表一 #${r.no}</span><span class="tag">${esc(r.sec.split(' ')[1])}</span>`,t2:r=>`<span class="tag p">特定處置 #${r.no}</span>`,t3:()=>'<span class="tag p">創傷縫合</span>'};
