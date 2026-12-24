@@ -88,6 +88,21 @@ td .stage{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;
 .note .red{color:var(--red)}
 .src{font-size:11.5px;color:var(--muted);margin-top:10px}
 .warn{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:12.5px;color:#6b4a07;line-height:1.6;margin-top:10px}
+.scroll{overflow-x:auto}
+table.cmp{font-size:13px;min-width:300px}
+table.cmp th,table.cmp td{text-align:right;padding:9px 4px;white-space:nowrap}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left;color:var(--ink-2);white-space:nowrap;padding-left:8px}
+table.cmp thead th{line-height:1.3}
+table.cmp thead th{font-size:12.5px;color:#fff;background:var(--navy);border:none}
+table.cmp thead th:first-child{border-radius:8px 0 0 8px;color:#9fb2ce}
+table.cmp thead th:last-child{border-radius:0 8px 8px 0;background:var(--green)}
+table.cmp thead th.cur{color:var(--gold-hi)}
+table.cmp td{font-family:"DM Mono",monospace}
+table.cmp td:first-child{font-family:"Noto Sans TC",sans-serif}
+table.cmp tr.key td{font-weight:500;color:var(--navy);background:var(--gold-soft)}
+table.cmp tr.key td:first-child{color:var(--gold-deep);font-weight:700}
+table.cmp td.na{color:#b8c2d3}
+table.cmp td.good{color:var(--green);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
@@ -159,6 +174,12 @@ td .stage{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;
       <div class="stat g"><div class="l">TSIR5 附約年繳</div><div class="n" id="p2">—</div><div class="s" id="p2S"></div></div>
     </div>
     <div class="mult"><b id="mx">8</b><span>每次手術、處置都依「每單位給付金額 × <span id="mx2">8</span>」理賠<br>主約、附約累計上限各為每單位 150 萬</span></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 總保費比較</h2>
+    <div class="scroll"><table class="cmp" id="cmp"></table></div>
+    <div class="hint" id="cmpN"></div>
   </div>
 
   <div class="card">
@@ -258,7 +279,33 @@ function render(){
   const row=(t,v,c)=>`<div class="bar"><i style="width:${(v/max*100).toFixed(1)}%;background:${c}"></i><em>${t}<b>${f(v)} 元</b></em></div>`;
   $('back').innerHTML=row(`HPSI3 實繳總保費（${S.term} 年）`,paidDisc,'#c9d9ef')+row(`100 歲祝壽／身故可領回${a>=16&&S.body>1?'（S 級 ×1.05）':''}`,ret,'#f3d9a4')+
     `<div class="hint">${S.pay?'實繳已扣 1% 折扣，領回以未扣折扣的年繳保費總和計算，所以領回比實繳多。':''}手術理賠與領回不衝突：先用手術給付，剩下的保費總和到期或身故時領回。</div>`;
+  renderCmp(a,disc,rider,riderOk);
   renderList();
+}
+
+function renderCmp(a,disc,rider,riderOk){
+  const u1=S.u1,u2=S.u2,k=a>=16?S.body:1;
+  const col=t=>{if(t==20&&a>65)return null;const g=R1[t][S.sex][a]*u1,p=Math.round(g*disc),tot=p*t,back=g*t*k;return{p,t,tot,back,net:tot-back}};
+  const c10=col(10),c20=col(20);
+  const c2=riderOk?(()=>{const p=Math.round(R2[S.sex][a]*u2*disc),y=86-a;return{p,t:y,tot:p*y}})():null;
+  const cell=(c,fn,cls='')=>c?`<td class="${cls}">${fn(c)}</td>`:'<td class="na">不可投保</td>';
+  const rows=[
+    ['投保單位',c=>c.u],
+    ['年繳保費',c=>f(c.p)],
+    ['繳費年數',c=>c.t+' 年'],
+    ['總繳保費',c=>w(c.tot),'key'],
+    ['到期／身故領回',c=>c.back!=null?w(c.back):'無'],
+    ['淨成本',c=>c.back!=null?(c.net<=0?'全額領回':w(c.net)):w(c.tot),'key'],
+    ['保障到',c=>c.to],
+    ['理賠上限',c=>c.cap],
+    ['失能豁免',c=>c.wv]];
+  if(c10)Object.assign(c10,{u:u1+' 單位',to:'100 歲',cap:w(u1*1500000),wv:'1～6 級'});
+  if(c20)Object.assign(c20,{u:u1+' 單位',to:'100 歲',cap:w(u1*1500000),wv:'1～6 級'});
+  if(c2)Object.assign(c2,{u:u2+' 單位',to:'85 歲',cap:w(u2*1500000),wv:'無',back:null});
+  const cur=t=>S.term==t?' class="cur"':'';
+  $('cmp').innerHTML=`<thead><tr><th>項目</th><th${cur(10)}>HPSI3<br>10年</th><th${cur(20)}>HPSI3<br>20年</th><th>TSIR5<br>附約</th></tr></thead><tbody>`+
+    rows.map(([l,fn,cls])=>`<tr class="${cls||''}"><td>${l}</td>${cell(c10,fn)}${cell(c20,fn)}${cell(c2,fn)}</tr>`).join('')+'</tbody>';
+  $('cmpN').innerHTML=`依目前條件：${S.sex=='m'?'男性':'女性'} ${a} 歲${S.pay?'，已含 1% 轉帳折扣':''}${a>=16&&S.body>1?'，S 級體位':''}。HPSI3 領回以未扣折扣的年繳保費總和計算，並須扣除已理賠的手術、處置保險金；TSIR5 為可調整費率，繳費年數以繳至 85 歲估算，無保費領回。${riderOk&&!S.rOn?'（TSIR5 未勾選加購，此欄僅供比較）':''}`;
 }
 
 function renderList(){
