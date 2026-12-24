@@ -72,7 +72,9 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 #add button{border-style:dashed;border-radius:22px}#add button.f{border-style:solid;border-color:transparent;background:var(--fill);color:var(--act)}
 #sheet{background:var(--desk);padding:16px;border-radius:8px;display:grid;gap:12px;max-height:70vh;overflow-y:auto}
 #sheet canvas{max-width:420px;margin:auto;background:#fff}
-.cp{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.cp .x{border-color:transparent;background:none;font-size:20px;color:var(--soft)}
+#stat>div:not(:has(button:not([hidden]))){display:none}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 44px 40px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .cp button{padding:0}.cp input{text-align:center;padding:8px 2px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#005bab}.ck span{font-size:16px;color:inherit}
@@ -121,7 +123,7 @@ main.in{padding-top:20px;display:grid;gap:18px}
  </div>
  <section class="pan pp">
   <h2 style="margin-bottom:8px">份數與列印</h2>
-  <div class="pr"><div id="copies"></div><div>
+  <div class="pr"><div><div id="copies"></div><button id="only" style="margin-top:10px" hidden></button></div><div>
   <p id="info" role="status" style="margin:12px 0"></p>
   <button class="go" id="dl" style="width:100%;font-size:18px">下載列印檔（A4 PDF）</button>
   <p style="margin-top:8px"><small>列印請選「實際大小」。頁尾的線量起來是 50 mm 就對了。</small></p>
@@ -313,10 +315,16 @@ function adds(){const c=cur(),on=[...c.left,...c.right].map(x=>x.l),got=l=>c.f?.
 function copies(){$('copies').replaceChildren(...st.cards.map((c,i)=>{const set=n=>{c.copies=Math.max(0,Math.min(500,Math.round(n)||0));commit();copies();sheet()};
  const inp=mk('input',{id:'n'+i,type:'number',min:0,max:500,value:c.copies,onchange(){set(+inp.value)}});inp.setAttribute('aria-label',(c.name||'未命名')+' 份數');
  const a=mk('button',{textContent:'−',onclick:()=>set(c.copies-1)}),b=mk('button',{textContent:'＋',onclick:()=>set(c.copies+1)});a.setAttribute('aria-label','減少一份');b.setAttribute('aria-label','增加一份');
- return mk('div',{className:'cp'},mk('span',{textContent:c.name||'未命名'}),a,inp,b)}))}
+ const x=mk('button',{className:'x',textContent:'✕',onclick(){const k=cur();st.cards.splice(i,1);st.sel=Math.max(0,st.cards.indexOf(k));all()}});x.setAttribute('aria-label',`刪除 ${c.name||'未命名'} 的卡`);
+ return mk('div',{className:'cp'},mk('span',{textContent:c.name||'未命名'}),a,inp,b,x)}));
+ $('only').hidden=st.cards.length<2;$('only').textContent=`只留${cur().name||'目前這張'}，清掉其他客戶`}
+// 同一位客戶重新上傳：新卡取代舊卡，份數沿用
+function place(cs){drop0();const nm=new Set(cs.map(c=>c.name).filter(Boolean)),old=st.cards.filter(c=>nm.has(c.name));for(const c of cs){const o=old.findLast?.(x=>x.name==c.name)||old.find(x=>x.name==c.name);if(o)c.copies=o.copies}
+ st.cards=st.cards.filter(c=>!old.includes(c));st.sel=st.cards.length;st.cards.push(...cs);return old.length?'已取代之前同名的卡。':''}
 function drop0(){st.cards=st.cards.filter(c=>!c.sample)}
 
 $('name').oninput=()=>{cur().name=$('name').value;delete cur().sample;$('smp').hidden=true;tabs();paint()};$('name').onchange=()=>{commit();copies();fonts().then(paint)};
+$('only').onclick=()=>{st.cards=[cur()];st.sel=0;all()};
 $('newc').onclick=()=>{drop0();st.cards.push(blank(st.tpl));st.sel=st.cards.length-1;all();scrollTo({top:0});$('name').focus()};
 $('delc').onclick=()=>{st.cards.splice(st.sel,1);st.sel=Math.max(0,st.sel-1);all()};
 $('tpl').onchange=()=>{st.tpl=+$('tpl').value;const c=cur(),old=[...c.left,...c.right],b=blank(st.tpl);
@@ -519,8 +527,8 @@ async function go(files,plain){
   if(out.cards.length){drop0();const at=st.cards.length,ks=out.cards.map(x=>x.k),dup=[...new Set(ks.map(k=>k.name).filter((n,i,a)=>a.indexOf(n)!=i))];st.cards.push(...ks);st.sel=at;open='';all();
    const t=`從舊的保障卡 Excel 匯入 ${ks.length} 張不同的卡，份數照原檔。${dup.length?`\n同名但內容不同，請確認姓名：${dup.join('、')}。`:''}`;
    if(!out.text.length&&!out.pics.length){say(t);return}warn.push(t)}
-  if(out.life.length){drop0();const at=st.cards.length;st.cards.push(...out.life);st.sel=at;open='';all();
-   const t=`從南山保單健診報表做好 ${out.life.length} 張卡：${out.life.map(c=>c.name||'未命名').join('、')}。請和報表核對一次。`;
+  if(out.life.length){const rep=place(out.life);open='';all();
+   const t=`從南山保單健診報表做好 ${out.life.length} 張卡：${out.life.map(c=>c.name||'未命名').join('、')}。請和報表核對一次。${rep}`;
    if(!out.text.length&&!out.pics.length){say([...warn,t].join('\n'));return}warn.push(t+'其他檔案會另外做卡，同一位客戶請自行合併。')}
   if(!sample)throw{say:window.claude?'自動抓額度要在 Claude 裡開啟這個頁面並登入才能用。現在可以先手動填寫。':'這份檔案不是南山保單健診 PDF，也不是保障卡 Excel。請改用 Claude 裡的版本，或先手動填寫。'};
   if(out.over)warn.push('頁數很多，60 頁以後只讀文字，沒看圖。');
@@ -537,8 +545,8 @@ async function go(files,plain){
   stage='Claude 整理額度';sent=imgs.length;
   let r;try{r=await sample.json(prompt(labels,T(MORE).map(x=>x.l).filter(l=>!labels.includes(l)),text,names),{signal:ctl.signal,modelTier:plain?'default':'complex',cache:false,...(imgs.length?{images:imgs}:{})})}finally{clearInterval(tick)}
   const ps=Array.isArray(r?.people)?r.people.filter(p=>p&&typeof p=='object'):[];if(!ps.length)throw{say:'檔案裡找不到被保險人的保障資料，請確認是不是選對檔案。'};
-  drop0();const at=st.cards.length;for(const p of ps){const tb=p.table&&typeof p.table=='object'&&Object.keys(p.table).length,c=tb?fromTable(p.name,p.table,(Array.isArray(p.policies)?p.policies:[]).map(x=>({n:str(x?.n,60),a:str(x?.a,20)})),''):toCard(p);if(tb){c.warn='這是從圖片讀的，請和原表對一次數字。有 PDF 的話直接上傳 PDF 更準。';if(p.warning)c.warn+=str(p.warning)}c.fs=out.docs.map(d=>d.id);if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');st.cards.push(c)}st.sel=at;open='';all();
-  say(`做好 ${ps.length} 張卡：${ps.map(p=>str(p.name,20)||'未命名').join('、')}。請核對額度。${warn.length?'\n'+warn.join('\n'):''}`);
+  const made=[];for(const p of ps){const tb=p.table&&typeof p.table=='object'&&Object.keys(p.table).length,c=tb?fromTable(p.name,p.table,(Array.isArray(p.policies)?p.policies:[]).map(x=>({n:str(x?.n,60),a:str(x?.a,20)})),''):toCard(p);if(tb){c.warn='這是從圖片讀的，請和原表對一次數字。有 PDF 的話直接上傳 PDF 更準。';if(p.warning)c.warn+=str(p.warning)}c.fs=out.docs.map(d=>d.id);if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');made.push(c)}const rep=place(made);open='';all();
+  say(`做好 ${ps.length} 張卡：${ps.map(p=>str(p.name,20)||'未命名').join('、')}。請核對額度。${rep}${warn.length?'\n'+warn.join('\n'):''}`);
  }catch(e){if(e?.code=='cancelled'||ctl.signal.aborted)say('已停止。');else{console.error(e);const w=e?.why||e,d=[w?.code,w?.name,w?.message].filter(x=>typeof x=='string'&&x).join('：').slice(0,200);
    const t=e?.say||ERR[e?.code]||(/NotReadable|NotFound/.test(e?.name)?'手機拿不到這個檔案的內容，可能還在 iCloud 沒下載完。請先在「檔案」App 點開一次再上傳。':/password/i.test(e?.message)?'這份 Excel 有密碼，請先另存成沒有密碼的檔案。':`在「${stage}」這一步中斷了。${sent?'再試一次會改用比較快的方式。等待時請讓畫面停在這一頁。':'請再試一次。等待時請讓畫面停在這一頁。'}`);
    say(t+(d?`\n（錯誤資訊：${d}）`:''));$('again').hidden=false;$('again').onclick=()=>go(kept,sent>0)}}
