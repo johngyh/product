@@ -344,14 +344,13 @@ function renderCmp(a,disc,rider,riderOk){
     ['總繳保費',c=>money(c.tot),'key'],
     ['已領理賠金',c=>money(c.clm)],
     ['到期／身故領回',c=>c.back==null?'無':money(c.back)],
-    ['淨成本',c=>c.net<0?`<span class="neg">賺 ${money(-c.net)}</span>`:money(c.net),'key'],
     ['保障到',c=>c.sum?'—':c.to],
     ['理賠上限',c=>w(c.sum?cap:c.lim)],
     ['失能豁免',c=>c.sum?'—':c.wv]];
   $('clmV').textContent=money(clm)+' 元'+(S.clm>cap?'（已達上限）':'');
   $('cmp').innerHTML=`<thead><tr><th>單位：元</th>${all.map(c=>`<th class="${c.sum?'sum':(c.cls?'':'cur')}">${c.name}</th>`).join('')}</tr></thead><tbody>`+
     rows.map(([l,fn,cls])=>`<tr class="${cls||''}"><td>${l}</td>${all.map(c=>`<td class="${c.sum?'sumc':''}">${fn(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
-  $('cmpN').innerHTML=`淨成本＝總繳保費－已領理賠金－到期／身故領回（HPSI3 領回＝年繳保費總和×健康促進係數－已領理賠）；出現「賺」代表理賠加領回比繳的保費還多。依目前條件：${S.sex=='m'?'男性':'女性'} ${a} 歲${S.pay?'，已含 1% 轉帳折扣':''}${a>=16&&S.body>1?'，S 級體位':''}。HPSI3 年繳保費總和以未扣折扣的費率計算${k>1?'，並×1.05':''}；TSIR5 為可調整費率，繳費年數以繳至 85 歲估算，無保費領回。`;
+  $('cmpN').innerHTML=`HPSI3 到期／身故領回＝年繳保費總和×健康促進係數－已領理賠。依目前條件：${S.sex=='m'?'男性':'女性'} ${a} 歲${S.pay?'，已含 1% 轉帳折扣':''}${a>=16&&S.body>1?'，S 級體位':''}。HPSI3 年繳保費總和以未扣折扣的費率計算${k>1?'，並×1.05':''}；TSIR5 為可調整費率，繳費年數以繳至 85 歲估算，無保費領回。`;
 }
 
 // 口語 → 條款用詞
