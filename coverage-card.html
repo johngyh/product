@@ -10,18 +10,18 @@
 <meta name="claude:search" content="保障卡製作工具。上傳保單或保單健檢檔案，自動整理保障額度，做成名片大小的保障卡；每個項目、額度與顏色都能手動修改，可決定份數，下載附裁切線的 A4 PDF。藍、綠、黃配色。Insurance coverage card maker, business-card size, print and cut sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1a29);--ink:light-dark(#0f2436,#eaf3fa);--soft:light-dark(#4a6175,#a9bfd1);--line:light-dark(#c4d3df,#2f4960);--field:light-dark(#fff,#11283c);--band:light-dark(#005bab,#003f7a);--act:light-dark(#005bab,#7fc0f5);--warn:light-dark(#fff3b0,#4a3f08);--desk:light-dark(#dbe7f0,#06121d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1826);--ink:light-dark(#0f2436,#eaf3fa);--soft:light-dark(#4a6175,#a9bfd1);--line:light-dark(#d5e2ed,#2a4259);--field:light-dark(#fff,#132a40);--fill:light-dark(#eef5fb,#142c43);--band:light-dark(#0057a8,#00376b);--act:light-dark(#0057a8,#86c5f7);--warn:light-dark(#fff3b0,#4a3f08);--desk:light-dark(#dbe7f0,#06121d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,44px);line-height:1.1;font-weight:900}h2{font-size:24px;line-height:1.2;font-weight:900}
 small{font-size:14px;color:var(--soft)}
 button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:500}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;font-weight:500}
 button:disabled{opacity:.45;cursor:default}
-input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);width:100%}
-:focus-visible{outline:3px solid #f7c600;outline-offset:2px}
-.go{background:#f7c600;border-color:#f7c600;color:#10243a;font-weight:700}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:var(--fill);width:100%}
+:focus-visible{outline:3px solid #f5a800;outline-offset:2px}
+.go{background:#f5a800;border-color:#f5a800;color:#10243a;font-weight:700}
 .in{max-width:1240px;margin:auto;padding:28px 16px}
 .two{display:grid;gap:28px;align-items:start}
 @media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}.stick{position:sticky;top:16px}}
@@ -32,16 +32,16 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 </head>
 <body>
 <style>
-.top{background:var(--band);color:#fff}.top small{color:#d6e8f7}
+.top{background:var(--band);color:#fff}.top::before{content:'';display:block;height:6px;background:linear-gradient(90deg,#35a7d6 0 33.3%,#00a651 0 66.6%,#f5a800 0)}.top small{color:#d6e8f7}
 .top .l{display:grid;gap:16px}
 #drop{border-radius:10px;outline-offset:8px}#drop.on{outline:2px dashed #fff}
 #pick{width:100%;font-size:20px;min-height:64px;margin-bottom:8px}
 #stat{background:#fff;color:#10243a;border-radius:8px;padding:12px 14px;display:grid;gap:8px;white-space:pre-line}
-#stat button{background:#fff;border-color:#005bab;color:#005bab}#stat input{background:#fff;color:#10243a;border-color:#005bab}
+#stat button{background:#fff;border-color:#0057a8;color:#005bab}#stat input{background:#fff;color:#10243a;border-color:#005bab}
 #cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #cards button{background:transparent;border-color:#8fc3ec;color:#fff}
-#cards button[aria-pressed=true]{background:#fff;color:#005bab;border-color:#fff;font-weight:700}
-#big{box-shadow:0 10px 24px #00274d80}
+#cards button[aria-pressed=true]{background:#fff;color:#0057a8;border-color:#fff;font-weight:700}
+#big{box-shadow:0 12px 28px #00203f73;border:4px solid #fff;border-radius:6px}
 </style>
 <header class="top"><div class="in two">
  <div class="l">
@@ -58,13 +58,18 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 <style>
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #sum{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--warn)}
-.it{display:grid;grid-template-columns:7em minmax(0,1fr) 44px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
-.it.e{grid-template-columns:44px minmax(0,6.6em) minmax(0,1fr) 44px}
+.it{display:grid;grid-template-columns:34px 6.4em minmax(0,1fr) 40px;gap:6px;align-items:center;padding:4px 0;background:var(--bg)}
+.it.e{grid-template-columns:34px 44px minmax(0,6em) minmax(0,1fr) 40px}
+.it .h{border:0;background:none;color:var(--soft);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;display:grid;place-items:center}
+.it .h i{width:16px;height:12px;border-block:2px solid;position:relative}.it .h i::after{content:'';position:absolute;inset:3px 0 auto;border-top:2px solid}
+.it b::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-inline-end:8px}
+.it.d{position:relative;z-index:1;border-radius:10px;box-shadow:0 6px 18px #00274d55;outline:2px solid #f5a800}
+.sep{font-size:14px;color:var(--soft);padding:12px 0 2px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .it b{font-weight:500}.it button{padding:0}.it .x{border-color:transparent;background:transparent;font-size:20px;color:var(--soft)}.sw{border:0;font-weight:700}
 .it.q{background:var(--warn);margin-inline:-8px;padding-inline:8px;border-radius:6px}
 .it p,.it .more{grid-column:1/-1;font-size:14px;line-height:1.5}.it p{color:var(--soft);overflow-wrap:anywhere}
 .it .more{display:flex;flex-wrap:wrap;gap:6px}.it .more button{padding:0 14px}
-#add button{border-style:dashed}#add button.f{border-style:solid;border-color:var(--act);color:var(--act)}
+#add button{border-style:dashed;border-radius:22px}#add button.f{border-style:solid;border-color:transparent;background:var(--fill);color:var(--act)}
 #sheet{background:var(--desk);padding:16px;border-radius:8px;display:grid;gap:12px;max-height:70vh;overflow-y:auto}
 #sheet canvas{max-width:420px;margin:auto;background:#fff}
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -79,7 +84,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
   <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>保障項目</h2><button id="undo">復原</button></div>
   <input id="name" aria-label="客戶姓名" placeholder="客戶姓名" autocomplete="off">
   <div id="sum" role="status"></div>
-  <div id="items" style="margin-top:8px"></div>
+  <p style="margin-top:10px"><small>按住左邊的 ☰ 上下拖曳，可以換順序。</small></p>
+  <div id="items"></div>
   <h3 style="font-size:16px;margin:18px 0 8px">加項目</h3>
   <div id="add" class="row"></div>
   <button id="savet" class="go" style="margin-top:14px" hidden>以後都用這些項目</button>
@@ -97,12 +103,12 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
   <div class="opts">
    <label><span>項目範本</span><select id="tpl"></select></label>
    <label><span>裁切後尺寸</span><select id="size"><option value="90x54">90 × 54 mm（標準名片）</option><option value="88x52">88 × 52 mm（略小，好黏）</option><option value="85.5x50">85.5 × 50 mm（原本大小）</option><option value="c">自訂</option></select></label>
-   <label><span>配色</span><select id="pal"><option value="ns">南山藍綠黃</option><option value="old">原本的紅黃藍綠</option></select></label>
+   <label><span>配色</span><select id="pal"><option value="ns">南山柔和</option><option value="deep">南山濃色</option><option value="old">原本的紅黃藍綠</option></select></label>
    <label class="cs"><span>寬（mm）</span><input id="cw" type="number" min="40" max="190" step="0.5"></label>
    <label class="cs"><span>高（mm）</span><input id="ch" type="number" min="25" max="270" step="0.5"></label>
   </div>
   <label class="ck"><input type="checkbox" id="src"><span>顯示每個數字的來源</span></label>
-  <label class="ck"><input type="checkbox" id="edit"><span>調整項目名稱、順序和顏色</span></label>
+  <label class="ck"><input type="checkbox" id="edit"><span>調整項目名稱和顏色</span></label>
   <div class="row" style="margin:8px 0"><button id="newc">新增空白卡</button><button id="delc">刪除目前這張卡</button></div>
   <details id="rulebox"><summary>截圖和其他檔案的抓取規則</summary>
    <textarea id="rules" aria-label="抓取規則" rows="14"></textarea><button id="rrs" style="margin-top:8px">還原預設規則</button></details>
@@ -118,7 +124,9 @@ const mk=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 // 顏色分類：y 身故、r 醫療、b 日額與照護、g 意外
 const CAT={y:'身故',r:'醫療',b:'照護',g:'意外'};
 const PAL={
- ns:{head:'#005bab',line:'#0b3d6b',y:['#f7c600','#10243a','#7a5b00'],r:['#0b3d6b','#fff','#0b3d6b'],b:['#1f86d1','#fff','#0b3d6b'],g:['#3f9a35','#fff','#26701e']},
+ // 柔和版：[底色, 項目字, 額度字, 色條]
+ ns:{soft:1,head:'#0057a8',gold:'#f5a800',line:'#c3d3e2',none:'#8c9cab',y:['#fff1cc','#5e4200','#12304a','#f5a800'],r:['#d9e8f6','#003f7d','#12304a','#0057a8'],b:['#dff2fa','#0a526f','#12304a','#35a7d6'],g:['#dcf2e4','#005a34','#12304a','#00a651']},
+ deep:{head:'#005bab',line:'#0b3d6b',y:['#f5a800','#10243a','#7a5b00'],r:['#0b3d6b','#fff','#0b3d6b'],b:['#1f86d1','#fff','#0b3d6b'],g:['#3f9a35','#fff','#26701e']},
  old:{head:'#366092',line:'#000',y:['#ff0','#f00','#c98a00'],r:['#f00','#fff','#f00'],b:['#538dd5','#fff','#17375d'],g:['#5fd35f','#fff','#00933f']}};
 const T=s=>s.split(' ').map(x=>({l:x.slice(1),v:'無',c:x[0]}));
 const R='r住院手術 r門診手術 b一般病房 b意外病房 b癌症病房 g骨折脫臼 g意外收據 g薪資補償';
@@ -183,10 +191,11 @@ function draw(cv,c,k){
  g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt((c.name||'未命名')+' 保障卡',0,0,W,rh,'#fff',4);
  const lone=Math.abs(c.left.length-c.right.length)==1;
  [c.left,c.right].forEach((a,s)=>{for(let i=0;i<n;i++){const it=a[i],one=lone&&i==n-1,x=one?0:s*hw,y=rh*(i+1);if(!it)continue;const p=P[it.c]||P.b;
-  g.fillStyle=p[0];g.fillRect(x,y,lw,rh);txt(it.l,x,y,lw,rh,p[1],3.5,1);txt(it.v,x+lw,y,(one?W:hw)-lw,rh,p[2],3.7)}});
+  g.fillStyle=p[0];g.fillRect(x,y,lw,rh);const b=P.soft?1.1:0;if(b){g.fillStyle=p[3];g.fillRect(x,y,b,rh)}txt(it.l,x+b,y,lw-b,rh,p[1],3.5,1);txt(it.v,x+lw,y,(one?W:hw)-lw,rh,P.none&&it.v=='無'?P.none:p[2],3.7)}});
  g.strokeStyle=P.line;g.lineWidth=.18;g.beginPath();
  for(let i=1;i<=n;i++){g.moveTo(0,rh*i);g.lineTo(W,rh*i)}
  for(const x of[lw,hw,hw+lw]){g.moveTo(x,rh);g.lineTo(x,rh*(n+(lone&&x!=lw?0:1)))}g.stroke();
+ if(P.gold){g.fillStyle=P.gold;g.fillRect(0,rh-.35,W,.7);g.strokeStyle=P.head}
  g.lineWidth=.4;g.strokeRect(.2,.2,W-.4,H-.4);
 }
 const fonts=()=>{const s=[...new Set(st.cards.map(c=>c.name+[...c.left,...c.right].map(x=>x.l+x.v).join('')).join('')+'保障卡未命名無')].join('');return document.fonts.load('700 40px "Noto Sans TC"',s).catch(()=>0)};
@@ -237,24 +246,35 @@ function ui(){
  $('name').value=c.name;$('smp').hidden=!c.sample;tabs();sum();rows();adds();copies();paint();fonts().then(paint)}
 function tabs(){$('cards').hidden=st.cards.length<2;$('cards').replaceChildren(...st.cards.map((x,i)=>{const b=mk('button',{textContent:(x.name||'未命名')+(flags(x)?` · ${flags(x)} 項待確認`:'')});b.setAttribute('aria-pressed',i==st.sel);b.onclick=()=>{st.sel=i;open='';all()};return b}))}
 function sum(){const c=cur(),q=flags(c),t=[];if(q)t.push(`黃底的 ${q} 項請核對。`);if(c.warn)t.push(c.warn);$('sum').textContent=t.join(' ');$('sum').hidden=!t.length}
+// 拖曳時只搬動旁邊的列，不搬手指按住的那一列，手機上才不會中斷
+function order(r,c){const xs=[...$('items').querySelectorAll('.it')].map(e=>e.x),k=c.left.length;c.left=xs.slice(0,k);c.right=xs.slice(k)}
+function seps(c){const box=$('items'),q=[...box.querySelectorAll('.it')],b=box.querySelector('.sep.r');if(b&&q[c.left.length])box.insertBefore(b,q[c.left.length]);else if(b)box.append(b)}
+function grip(r,x,c){const h=mk('button',{className:'h'},mk('i'));h.setAttribute('aria-label',`移動 ${x.l}，可用上下方向鍵`);
+ const near=d=>{let e=r;do e=d<0?e.previousElementSibling:e.nextElementSibling;while(e&&!e.x);return e};
+ // 換位時直接搬動相鄰列；左右欄標題若剛好夾在中間，先移開再排回去
+ const step=d=>{const e=near(d);if(!e)return false;const b=$('items').querySelector('.sep.r');if(b)$('items').append(b);d<0?r.after(e):r.before(e);seps(c);return true};
+ let on=0,y=0,raf=0,sc=0;
+ const check=()=>{for(let i=0;i<40;i++){const u=near(-1),n=near(1),mid=e=>{const q=e.getBoundingClientRect();return q.top+q.height/2};if(u&&y<mid(u))step(-1);else if(n&&y>mid(n))step(1);else break}};
+ const roll=()=>{if(!on)return;const v=y<90?-9:y>innerHeight-90?9:0;if(v){scrollBy(0,v);check()}raf=requestAnimationFrame(roll)};
+ h.onpointerdown=e=>{if(e.button)return;e.preventDefault();h.setPointerCapture(e.pointerId);on=1;y=e.clientY;r.classList.add('d');roll()};
+ h.onpointermove=e=>{if(on){y=e.clientY;check()}};
+ const end=()=>{if(!on)return;on=0;cancelAnimationFrame(raf);r.classList.remove('d');order(r,c);delete c.sample;all()};h.onpointerup=h.onpointercancel=end;
+ h.onkeydown=e=>{const d=e.key=='ArrowUp'?-1:e.key=='ArrowDown'?1:0;if(!d)return;e.preventDefault();if(step(d)){order(r,c);delete c.sample;all();[...$('items').querySelectorAll('.it')].find(q=>q.x==x)?.querySelector('.h').focus()}};
+ return h}
 function rows(){const c=cur(),box=$('items'),E=show.edit;box.replaceChildren();
- for(const s of['left','right']){const a=c[s];
-  a.forEach((x,i)=>{const id=s+i,p=PAL[st.pal][x.c],r=mk('div',{className:'it'+(E?' e':'')+(x.q?' q':'')});let ok;
+ for(const s of['left','right']){const a=c[s];box.append(mk('div',{className:'sep '+s[0],textContent:s=='left'?'卡片左欄':'卡片右欄'}));
+  a.forEach((x,i)=>{const id=s+i,p=PAL[st.pal][x.c],r=mk('div',{className:'it'+(E?' e':'')+(x.q?' q':'')});r.x=x;r.style.setProperty('--k',p[3]||p[0]);r.append(grip(r,x,c));let ok;
    const live=()=>{delete c.sample;$('smp').hidden=true;paint()};
    const V=mk('input',{id:'v'+id,value:x.v,autocomplete:'off'});V.setAttribute('aria-label',x.l+' 額度');
    V.oninput=()=>{x.v=V.value;delete x.z;if(x.q){delete x.q;r.classList.remove('q');ok?.remove();sum();tabs()}live()};
    let L;if(E||x.u){L=mk('input',{id:'l'+id,value:x.l,autocomplete:'off'});L.setAttribute('aria-label','項目名稱');L.oninput=()=>{x.l=L.value;live()}}else L=mk('b',{textContent:x.l});
    L.onchange=V.onchange=()=>{commit();adds();fonts().then(paint)};
    let end;
-   if(E){const sw=mk('button',{className:'sw',textContent:CAT[x.c],onclick(){const k=Object.keys(CAT);x.c=k[(k.indexOf(x.c)+1)%4];all()}});sw.style.cssText=`background:${p[0]};color:${p[1]};font-size:14px`;sw.setAttribute('aria-label',`${x.l} 顏色：${CAT[x.c]}，點一下更換`);r.append(sw);
-    end=mk('button',{textContent:'⋯',onclick(){open=open==id?'':id;rows()}});end.setAttribute('aria-label',x.l+' 移動');end.setAttribute('aria-expanded',open==id)}
-   else{end=mk('button',{className:'x',textContent:'✕',onclick(){(c.f??={})[x.l]={v:x.v,n:x.n,q:x.q};a.splice(i,1);balance(c);delete c.sample;all()}});end.setAttribute('aria-label','刪除 '+x.l)}
+   if(E){const sw=mk('button',{className:'sw',textContent:CAT[x.c],onclick(){const k=Object.keys(CAT);x.c=k[(k.indexOf(x.c)+1)%4];all()}});sw.style.cssText=`background:${p[0]};color:${p[1]};font-size:14px`;sw.setAttribute('aria-label',`${x.l} 顏色：${CAT[x.c]}，點一下更換`);r.append(sw);}
+   end=mk('button',{className:'x',textContent:'✕',onclick(){(c.f??={})[x.l]={v:x.v,n:x.n,q:x.q};a.splice(i,1);balance(c);delete c.sample;all()}});end.setAttribute('aria-label','刪除 '+x.l);
    r.append(L,V,end);
    if(x.n&&(x.q||show.src))r.append(mk('p',{textContent:x.n}));
    if(x.q){ok=mk('div',{className:'more'},mk('button',{textContent:'確認',onclick(){delete x.q;all()}}));r.append(ok)}
-   if(E&&open==id){const o=s=='left'?'right':'left',mv=j=>{a.splice(i,1);a.splice(j,0,x);open=s+j;all()};
-    r.append(mk('div',{className:'more'},mk('button',{textContent:'上移',disabled:!i,onclick:()=>mv(i-1)}),mk('button',{textContent:'下移',disabled:i==a.length-1,onclick:()=>mv(i+1)}),
-     mk('button',{textContent:s=='left'?'移到右欄':'移到左欄',onclick(){a.splice(i,1);c[o].push(x);open=o+(c[o].length-1);all()}})))}
    box.append(r)})}}
 function adds(){const c=cur(),on=[...c.left,...c.right].map(x=>x.l),got=l=>c.f?.[l]||c.extra?.find(x=>x.l==l);
  const ls=[...new Set([...(c.extra||[]).map(x=>x.l),...ADD,...Object.keys(c.f||{}).filter(l=>!COL[l])])].filter(l=>l&&!on.includes(l)&&l!='重大傷病卡'&&!(l=='重大疾病險'&&on.includes('重大疾病'))&&!(l=='重大疾病'&&on.includes('重大疾病險')));
