@@ -181,6 +181,32 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
   .detail-cols.cols-2,.detail-cols.cols-3,.detail-cols.cols-4{grid-template-columns:1fr}
   .ltc-cost-grid{grid-template-columns:1fr 1fr}
 }
+
+/* ── 組合件 ── */
+.combo-btn{width:100%;margin:6px 0 4px;padding:14px;border-radius:12px;border:2px dashed var(--blue3);background:var(--navy3);color:var(--navy);font:700 16px var(--sans);cursor:pointer;letter-spacing:1px}
+.combo-btn.on{border-style:solid;background:var(--navy);color:var(--gold2)}
+.combo-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 12px 30px -22px rgba(11,46,92,.3)}
+.combo-hint{font-size:13px;color:var(--text2);margin-bottom:10px}
+.crow{display:grid;grid-template-columns:auto 1fr 92px 86px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef2f8}
+.crow:first-child{border-top:none}
+.crow input[type=checkbox]{width:22px;height:22px;accent-color:var(--navy)}
+.crow .cn b{display:block;font-size:14px;letter-spacing:1px;color:var(--pc)}
+.crow .cn small{font-size:12.5px;color:var(--text2)}
+.crow .cn em{display:block;font-style:normal;font-size:12px;color:var(--red)}
+.crow label{font-size:11px;color:var(--text2);display:block;margin-bottom:2px}
+.crow input[type=number],.crow select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:15px var(--sans);color:var(--navy);background:var(--navy3)}
+.crow.off{opacity:.45}
+.ckpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ckpi div{border-radius:14px;padding:14px;background:linear-gradient(160deg,var(--navy),var(--blue2));color:#fff}
+.ckpi div.g{background:linear-gradient(160deg,#a8710c,var(--gold2))}
+.ckpi small{font-size:12px;color:#c9d9ef;display:block}
+.ckpi div.g small{color:#fff3d6}
+.ckpi b{font:700 22px var(--sans);display:block;margin-top:2px}
+.ckpi span{font-size:12px;opacity:.8}
+.cmix{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text2);margin-bottom:14px}
+.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ctable td.tot,.ctable th.tot{background:#fbf3e3;color:var(--gold);font-weight:700}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
@@ -301,6 +327,17 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
   <div class="section-label">保障金額比較（依輸入保額試算）</div>
   <div class="summary-table-wrap">
     <table class="summary-table" id="benefit-table"></table>
+  </div>
+
+  <button class="combo-btn" id="combo-btn" onclick="toggleCombo()">🧩 合併為組合件（保費＋保障加總）</button>
+  <div id="combo" class="combo" hidden>
+    <div class="section-label">組合件設定</div>
+    <div class="combo-card">
+      <div class="combo-hint">勾選要放進組合的商品，各自可設定保額與年期，下方即時加總。</div>
+      <div id="combo-rows"></div>
+    </div>
+    <div class="section-label">組合件合計</div>
+    <div id="combo-out"></div>
   </div>
 
   <div class="section-label">各險種給付明細</div>
@@ -716,10 +753,78 @@ function calculate(){
     cols.appendChild(card);
   });
 
+  LAST={age,gender,period,healthLevel,discountRate,amount,prods:okProds};COMBO=null;
+  if(!document.getElementById('combo').hidden)renderComboRows();
+  document.getElementById('combo-btn').style.display=okProds.length>1?'':'none';
   document.getElementById('results').style.display='block';
   setTimeout(()=>document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
-document.addEventListener('keydown',e=>{if(e.key==='Enter')calculate()});
+
+// ── 組合件：合併保費與保障 ──
+let LAST=null,COMBO=null;
+function toggleCombo(){
+  const el=document.getElementById('combo'),btn=document.getElementById('combo-btn');
+  el.hidden=!el.hidden;btn.classList.toggle('on',!el.hidden);
+  btn.textContent=el.hidden?'🧩 合併為組合件（保費＋保障加總）':'✕ 關閉組合件';
+  if(!el.hidden){renderComboRows();setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+function validPeriods(pk,age){const c=PROD_CONFIG[pk];return c.periods.filter(p=>age>=c.minAge&&age<=(c.maxAge[p]||0))}
+function renderComboRows(){
+  if(!LAST)return;
+  if(!COMBO){COMBO={};LAST.prods.forEach(pk=>{const c=PROD_CONFIG[pk],ps=validPeriods(pk,LAST.age);
+    COMBO[pk]={on:true,amt:c.maxAmount?Math.min(LAST.amount,c.maxAmount):LAST.amount,period:ps.includes(LAST.period)?LAST.period:ps[0]}})}
+  document.getElementById('combo-rows').innerHTML=LAST.prods.map(pk=>{const c=PROD_CONFIG[pk],o=COMBO[pk],ps=validPeriods(pk,LAST.age);
+    return `<div class="crow ${o.on?'':'off'}" style="--pc:${c.color}">
+      <input type="checkbox" ${o.on?'checked':''} onchange="COMBO['${pk}'].on=this.checked;renderComboRows()" aria-label="納入 ${pk}">
+      <div class="cn"><b>${pk}</b><small>${c.name}</small><em id="ce-${pk}"></em></div>
+      <div><label>保額（萬）</label><input type="number" min="12" ${c.maxAmount?`max="${c.maxAmount}"`:''} value="${o.amt}" inputmode="numeric" oninput="COMBO['${pk}'].amt=parseFloat(this.value)||0;renderCombo()"></div>
+      <div><label>年期</label><select onchange="COMBO['${pk}'].period=+this.value;renderCombo()">${ps.map(p=>`<option value="${p}" ${p==o.period?'selected':''}>${p} 年</option>`).join('')}</select></div>
+    </div>`}).join('');
+  renderCombo();
+}
+function renderCombo(){
+  const L=LAST,parts=[];
+  for(const pk of L.prods){const o=COMBO[pk];const e=document.getElementById('ce-'+pk);if(e)e.textContent='';
+    if(!o.on)continue;
+    if(o.amt<12){if(e)e.textContent='最低 12 萬';continue}
+    const r=calcProd(pk,L.age,L.gender,o.amt,o.period,L.healthLevel,L.discountRate);
+    if(!r.ok){if(e)e.textContent=r.reason;continue}
+    r.period=o.period;r.amt=o.amt;r.total=r.instTotal+r.respTotal+(r.equip||0)+(r.once||0);parts.push(r)}
+  const out=document.getElementById('combo-out');
+  if(!parts.length){out.innerHTML='<div class="combo-card combo-hint">請至少勾選一個可投保的商品。</div>';return}
+  const sum=k=>parts.reduce((a,r)=>a+(r[k]||0),0);
+  const ann=sum('annualDisc'),tp=sum('totalPrem'),tot=sum('total'),once=sum('once'),death=sum('deathBase');
+  const inst1=parts.reduce((a,r)=>a+r.inst[0].pay+(r.inst[0].resp||0),0);
+  const mix=parts.map(r=>`<i style="width:${(r.annualDisc/ann*100).toFixed(1)}%;background:${r.cfg.color}"></i>`).join('');
+  const leg=parts.map(r=>`<span><i style="background:${r.cfg.color}"></i>${r.prodKey} ${(r.annualDisc/ann*100).toFixed(0)}%</span>`).join('');
+  const head=`<tr><th>項目</th>${parts.map(r=>`<th class="prod-header" style="color:${r.cfg.color};border-color:${r.cfg.color}">${r.prodKey}<br><span style="font-size:12px;font-weight:400;color:var(--text2)">${r.amt}萬・${r.period}年</span></th>`).join('')}<th class="tot">合計</th></tr>`;
+  const na='<span class="na">✕</span>';
+  const rows=[
+    ['年繳保費（折後）',r=>fmt(r.annualDisc),fmt(ann)],
+    ['繳費總額',r=>fmt(r.totalPrem),fmt(tp)],
+    ['保障至',r=>r.cfg.coverageAge,'—'],
+    ['一次給付金',r=>r.once?fmt(r.once):na,once?fmt(once):'—'],
+    ['分期保險金（首次）',r=>fmt(r.inst[0].pay+(r.inst[0].resp||0)),fmt(inst1)],
+    ['分期累計（15 次）',r=>fmt(r.instTotal+r.respTotal),fmt(sum('instTotal')+sum('respTotal'))],
+    ['身故／祝壽保險金',r=>r.deathBase?fmt(r.deathBase):na,death?fmt(death):'—'],
+    ['總給付上限估算',r=>fmt(r.total),fmt(tot)]];
+  // 合併的每期給付
+  let instRows='';
+  for(let i=0;i<15;i++){const v=parts.reduce((a,r)=>a+r.inst[i].pay+(r.inst[i].resp||0)+(i==0?(r.once||0)+(r.equip||0):0),0);
+    instRows+=`<tr class="${i==0?'first-tr':''}"><td>${i==0?'1★':i+1}</td>${parts.map(r=>`<td>${fmt(r.inst[i].pay+(r.inst[i].resp||0)+(i==0?(r.once||0)+(r.equip||0):0))}</td>`).join('')}<td class="amt tot">${fmt(v)}</td></tr>`}
+  out.innerHTML=`<div class="ckpi">
+      <div class="g"><small>組合年繳保費（折後）</small><b>${fmt(ann)}</b><span>月繳約 ${fmt(ann/12)}</span></div>
+      <div><small>首次符合長照可領</small><b>${fmt(inst1+once+sum('equip'))}</b><span>含一次金 ${once?fmt(once):'0'}</span></div>
+      <div><small>繳費總額</small><b>${fmt(tp)}</b><span>${[...new Set(parts.map(r=>r.period))].join('／')} 年期</span></div>
+      <div><small>總給付上限估算</small><b>${fmt(tot)}</b><span>${parts.length} 張保單合計</span></div>
+    </div>
+    <div class="cmix">${mix}</div><div class="cleg">${leg}<span>（年繳保費占比）</span></div>
+    <div class="summary-table-wrap"><table class="summary-table ctable">${head}${rows.map(([l,fn,t])=>`<tr><td class="row-label">${l}</td>${parts.map(r=>`<td>${fn(r)}</td>`).join('')}<td class="tot">${t}</td></tr>`).join('')}</table></div>
+    <div class="section-label">組合件每期給付（達長照狀態）</div>
+    <div class="summary-table-wrap"><table class="summary-table ctable"><tr><th>次</th>${parts.map(r=>`<th class="prod-header" style="color:${r.cfg.color};border-color:${r.cfg.color}">${r.prodKey}</th>`).join('')}<th class="tot">合計</th></tr>${instRows}</table></div>
+    <div class="combo-hint">第 1 期含一次金、輔具補助金；各商品給付條件與次數上限以條款為準。</div>`;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('#combo'))calculate()});
 </script>
 </body>
 </html>
