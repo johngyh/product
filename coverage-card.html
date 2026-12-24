@@ -196,9 +196,9 @@ const items=s=>T(s);
 const MORE='b重大疾病險 b重大傷病險 b失能險 r終身實支實付';
 const fill=(a,v)=>a.map((x,i)=>({...x,v:v[i]??'無'}));
 const nid=()=>Math.random().toString(36).slice(2,9);
-function blank(t,name=''){t=S.tpls()[t]||TPL[0];const cp=a=>typeof a=='string'?items(a):a.map(x=>({l:x.l,c:x.c,v:'無'}));return{id:nid(),name,left:cp(t.left),right:cp(t.right),copies:10}}
+function blank(t,name=''){t=S.tpls()[t]||TPL[0];const cp=a=>typeof a=='string'?items(a):a.map(x=>({l:x.l,c:x.c,v:'無'}));return{id:nid(),name,left:cp(t.left),right:cp(t.right),copies:0}}
 const S={tpls:()=>st.mine?[...TPL,st.mine]:TPL};
-let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'ns',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1};
+let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'ns',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1};
 function sample(){const c=blank(0,'王小明');c.sample=true;
  c.left=fill(c.left,['200萬','500萬','300萬','2單位','24萬/年','70萬','10萬美金+30萬','20萬']);
  c.right=fill(c.right,['1000~10萬','1000~10萬','3000元/日','5000元/日','6000元/日','5000~35萬','5萬+5萬','3萬/月']);return c}
@@ -251,7 +251,7 @@ function sheet(){
   g.strokeStyle='#555';g.lineWidth=.2;g.beginPath();marks(L).forEach(a=>{g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3])});g.stroke();v.setAttribute('role','img');v.setAttribute('aria-label',`第 ${i+1} 頁預覽`)});
  box.hidden=!L.total;$('dl').disabled=!L.total;
  const q=st.cards.reduce((n,c)=>n+(c.copies?flags(c):0),0);
- $('info').textContent=L.total?`共 ${L.total} 張，A4 ${L.pages.length} 頁。${q?`還有 ${q} 項沒確認。`:''}`:'請先設定份數。'}
+ $('info').textContent=L.total?`共 ${L.total} 張，A4 ${L.pages.length} 頁。${q?`還有 ${q} 項沒確認。`:''}`:'還沒設定份數，按 ＋ 或直接輸入數字。'}
 const flags=c=>[...c.left,...c.right].filter(x=>x.q).length;
 
 /* ---------- 儲存與復原 ---------- */
@@ -454,10 +454,10 @@ async function pdf(f,out){
 // 舊保障卡 Excel：標題「○○○ 保障卡」，下面四欄是項目、額度、項目、額度，直接照抄，不經過 Claude
 const COL=Object.fromEntries(TPL.flatMap(t=>T(t.left+' '+t.right)).concat(T(MORE)).map(x=>[x.l,x.c]));
 function oldCards(g,out){let hit=0;const v=(r,c)=>String(g[r]?.[c]??'').trim(),ti=s=>/^(.*?)\s*保障卡$/.exec(s),nb=s=>s.replace(/\s+/g,'');
- for(let r=0;r<g.length;r++)for(let c=0;c<g[r].length;c++){const m=ti(v(r,c));if(!m)continue;const k={id:nid(),name:m[1].trim(),left:[],right:[],copies:1};
+ for(let r=0;r<g.length;r++)for(let c=0;c<g[r].length;c++){const m=ti(v(r,c));if(!m)continue;const k={id:nid(),name:m[1].trim(),left:[],right:[],copies:0};
   for(let y=r+1;y<g.length;y++){const a=[0,1,2,3].map(i=>v(y,c+i));if(ti(a[0])||!a[0]&&!a[2]||!a[1]&&!a[2])break;
    if(a[0])k.left.push({l:nb(a[0]),v:a[1],c:COL[nb(a[0])]||'b'});if(a[2])k.right.push({l:nb(a[2]),v:a[3],c:COL[nb(a[2])]||'b'})}
-  if(!k.left.length)continue;hit++;const key=JSON.stringify([k.name,k.left,k.right]),o=out.cards.find(x=>x.key==key);if(o)o.k.copies++;else out.cards.push({key,k})}
+  if(!k.left.length)continue;hit++;const key=JSON.stringify([k.name,k.left,k.right]),o=out.cards.find(x=>x.key==key);if(!o)out.cards.push({key,k})}
  return hit}
 const plain=(f,t)=>({id:nid(),name:f.name,n:1,async draw(){return{el:mk('pre',{textContent:t.slice(0,200000)})}}});
 async function read(f,out){
@@ -525,7 +525,7 @@ async function go(files,plain){
   const out={text:[],pics:[],cards:[],life:[],docs:[]};for(const f of files){say(`正在讀「${f.name}」`,1);await read(f,out);live()}
   for(const d of out.docs)DOCS.set(d.id,d);
   if(out.cards.length){drop0();const at=st.cards.length,ks=out.cards.map(x=>x.k),dup=[...new Set(ks.map(k=>k.name).filter((n,i,a)=>a.indexOf(n)!=i))];st.cards.push(...ks);st.sel=at;open='';all();
-   const t=`從舊的保障卡 Excel 匯入 ${ks.length} 張不同的卡，份數照原檔。${dup.length?`\n同名但內容不同，請確認姓名：${dup.join('、')}。`:''}`;
+   const t=`從舊的保障卡 Excel 匯入 ${ks.length} 張不同的卡。${dup.length?`\n同名但內容不同，請確認姓名：${dup.join('、')}。`:''}`;
    if(!out.text.length&&!out.pics.length){say(t);return}warn.push(t)}
   if(out.life.length){const rep=place(out.life);open='';all();
    const t=`從南山保單健診報表做好 ${out.life.length} 張卡：${out.life.map(c=>c.name||'未命名').join('、')}。請和報表核對一次。${rep}`;
@@ -592,6 +592,7 @@ function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}
   if(s.rules){const now=RULES.split('\n');s.rules=s.rules.split('\n').map(l=>/^(長期照護|重大疾病|實支實付)：/.test(l)&&now.find(x=>x.startsWith(l))||l).join('\n');
    for(const x of T(MORE)){const k=x.l+'：';if(!s.rules.split('\n').some(l=>l.startsWith(k)))s.rules+='\n'+now.find(l=>l.startsWith(k))}}s.m3=1}
  if(s&&!s.m4){if(s.rules){const now=RULES.split('\n');s.rules=s.rules.split('\n').map(l=>/^(一般病房：住院日額合計，包含住院醫療險與可轉換日額；加護病房不算。|薪資補償：失能或住院的薪資補償)/.test(l)?now.find(x=>x.startsWith(l.slice(0,5))):l).join('\n')}s.m4=1}
+ if(s&&!s.m5){for(const c of s.cards||[])c.copies=0;s.m5=1} // 份數改從 0 開始
  if(s?.cards?.length)st={...st,...s};else st.cards=[sample()];last=JSON.stringify(st);ui()}
 window.claude?.hot?.snapshot?.(()=>({st}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
