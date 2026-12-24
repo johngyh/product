@@ -41,6 +41,9 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 #cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #cards button{background:transparent;border-color:#8fc3ec;color:#fff}
 #cards button[aria-pressed=true]{background:#fff;color:#0057a8;border-color:#fff;font-weight:700}
+#looks{display:flex;gap:10px;overflow-x:auto;margin-top:16px;padding:4px 4px 8px;scroll-snap-type:x proximity}
+#looks button{flex:none;width:122px;padding:5px;min-height:0;background:transparent;border:2px solid transparent;border-radius:10px;color:#fff;font-size:14px;scroll-snap-align:start}
+#looks button[aria-pressed=true]{border-color:#f5a800;background:#ffffff1f;font-weight:700}#looks canvas{border-radius:3px;margin-bottom:4px}
 #big{box-shadow:0 12px 28px #00203f73;border:4px solid #fff;border-radius:6px}
 </style>
 <header class="top"><div class="in two">
@@ -53,7 +56,8 @@ label>span{display:block;font-size:14px;color:var(--soft)}
    <div><button id="stop" hidden>停止</button><button id="again" hidden>再試一次</button></div></div>
  </div>
  <div><div id="cards" aria-label="客戶"></div><canvas id="big" role="img" aria-label="保障卡預覽"></canvas>
-  <small id="smp" style="display:block;margin-top:10px">虛構範例，上傳後會自動移除。</small></div>
+  <small id="smp" style="display:block;margin-top:10px">虛構範例，上傳後會自動移除。</small>
+  <div id="looks" role="group" aria-label="卡片款式"></div></div>
 </div></header>
 <style>
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -135,7 +139,6 @@ main.in{padding-top:20px;display:grid;gap:18px}
   <div class="opts">
    <label><span>項目範本</span><select id="tpl"></select></label>
    <label><span>裁切後尺寸</span><select id="size"><option value="90x54">90 × 54 mm（標準名片）</option><option value="88x52">88 × 52 mm（略小，好黏）</option><option value="85.5x50">85.5 × 50 mm（原本大小）</option><option value="c">自訂</option></select></label>
-   <label><span>配色</span><select id="pal"><option value="ns">南山柔和</option><option value="deep">南山濃色</option><option value="old">原本的紅黃藍綠</option></select></label>
    <label class="cs"><span>寬（mm）</span><input id="cw" type="number" min="40" max="190" step="0.5"></label>
    <label class="cs"><span>高（mm）</span><input id="ch" type="number" min="25" max="270" step="0.5"></label>
   </div>
@@ -158,6 +161,12 @@ const CAT={y:'身故',r:'醫療',b:'照護',g:'意外'};
 const PAL={
  // 柔和版：[底色, 項目字, 額度字, 色條]
  ns:{soft:1,head:'#0057a8',gold:'#f5a800',line:'#c3d3e2',none:'#8c9cab',y:['#fff1cc','#5e4200','#12304a','#f5a800'],r:['#d9e8f6','#003f7d','#12304a','#0057a8'],b:['#dff2fa','#0a526f','#12304a','#35a7d6'],g:['#dcf2e4','#005a34','#12304a','#00a651']},
+ // 以下各款的 m 是版型；項目色一樣是 [底色, 項目字, 額度字, 色點]
+ pill:{m:'pill',bg:'#eaf3fb',head:'#0057a8',edge:'#0057a8',none:'#8c9cab',y:['#f5a800','#33240a','#12304a','#f5a800'],r:['#0057a8','#fff','#12304a','#0057a8'],b:['#1b7fb0','#fff','#12304a','#35a7d6'],g:['#00823c','#fff','#12304a','#00a651']},
+ line:{m:'line',bg:'#fff',head:'#0057a8',edge:'#b9cbdb',line:'#d8e3ec',none:'#8c9cab',y:['#fff','#7d5600','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0d6f9c','#12304a','#35a7d6'],g:['#fff','#007a36','#12304a','#00a651']},
+ night:{m:'night',bg:'#0c2747',head:'#071a33',edge:'#d9b25f',line:'#234569',none:'#8ba0b8',y:['#0c2747','#efcf8a','#fff','#efcf8a'],r:['#0c2747','#a9d3f5','#fff','#6db4ec'],b:['#0c2747','#a6e0ee','#fff','#52c0dc'],g:['#0c2747','#aee3bf','#fff','#4fc47c']},
+ zebra:{m:'zebra',bg:'#fff',alt:'#e4f0fa',head:'#0057a8',edge:'#0057a8',line:'#8fb8da',none:'#8c9cab',y:['#fff','#0057a8','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0057a8','#12304a','#35a7d6'],g:['#fff','#0057a8','#12304a','#00a651']},
+ green:{m:'zebra',bg:'#fff',alt:'#e6f4ea',head:'#007a3d',edge:'#007a3d',line:'#95c9a8',none:'#8a9a90',y:['#fff','#00642f','#17342a','#f5a800'],r:['#fff','#00642f','#17342a','#0057a8'],b:['#fff','#00642f','#17342a','#35a7d6'],g:['#fff','#00642f','#17342a','#00a651']},
  deep:{head:'#005bab',line:'#0b3d6b',y:['#f5a800','#10243a','#7a5b00'],r:['#0b3d6b','#fff','#0b3d6b'],b:['#1f86d1','#fff','#0b3d6b'],g:['#3f9a35','#fff','#26701e']},
  old:{head:'#366092',line:'#000',y:['#ff0','#f00','#c98a00'],r:['#f00','#fff','#f00'],b:['#538dd5','#fff','#17375d'],g:['#5fd35f','#fff','#00933f']}};
 const T=s=>s.split(' ').map(x=>({l:x.slice(1),v:'無',c:x[0]}));
@@ -207,9 +216,10 @@ const cur=()=>st.cards[st.sel];
 const dim=()=>{const c=st.size=='c';const[a,b]=c?[+st.cw,+st.ch]:st.size.split('x').map(Number);const k=(v,l,h,d)=>v>=l&&v<=h?v:d;return[k(a,40,190,90),k(b,25,270,54)]};
 
 /* ---------- 畫卡片 ---------- */
+const LOOK={ns:'柔和',pill:'膠囊',line:'簡約白',night:'深藍金',zebra:'藍橫紋',green:'綠橫紋',deep:'濃色',old:'原本配色'};
 const FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-function draw(cv,c,k){
- const[W,H]=dim(),P=PAL[st.pal],n=Math.max(c.left.length,c.right.length,1);
+function draw(cv,c,k,look){
+ const[W,H]=dim(),P=PAL[look||st.pal]||PAL.ns,n=Math.max(c.left.length,c.right.length,1);
  cv.width=Math.round(W*k);cv.height=Math.round(H*k);
  const g=cv.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.scale(cv.width/W,cv.height/H);
  g.textBaseline='alphabetic';
@@ -220,8 +230,27 @@ function draw(cv,c,k){
   const by=y+h/2+f*.36;
   if(just&&/^[\u4e00-\u9fff]{2,3}$/.test(s)){const span=Math.min(f*4,w-1.6),q=[...s],st=(span-f)/(q.length-1);g.textAlign='center';q.forEach((ch,i)=>g.fillText(ch,x+w/2-span/2+f/2+i*st,by))}
   else{g.textAlign='center';g.fillText(s,x+w/2,by)}};
- g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt((c.name||'未命名')+' 保障卡',0,0,W,rh,'#fff',4);
- const lone=Math.abs(c.left.length-c.right.length)==1;
+ const lone=Math.abs(c.left.length-c.right.length)==1,title=(c.name||'未命名')+' 保障卡';
+ if(P.m){
+  const m=P.m,cell=(f)=>[c.left,c.right].forEach((a,s)=>a.forEach((it,i)=>{const one=lone&&i==n-1;f(it,one?0:s*hw,rh*(i+1),one?W:hw,i,P[it.c]||P.b)})),box=(x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();r=Math.min(r,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()},
+   val=(it,x,y,w,p)=>txt(it.v,x,y,w,rh,it.v=='無'?P.none:p[2],3.7),tri=(y,h)=>['#35a7d6','#00a651','#f5a800'].forEach((q,i)=>{g.fillStyle=q;g.fillRect(W/3*i,y,W/3+.05,h)}),
+   rule=(x0,y0,x1,y1,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()};
+  g.fillStyle=P.bg;g.fillRect(0,0,W,H);
+  if(m=='pill'){g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt(title,0,0,W,rh,'#fff',4);const q=rh*.09;
+   cell((it,x,y,w,i,p)=>{box(x+1,y+q,w-2,rh-2*q,rh,'#fff');box(x+1,y+q,lw+.4,rh-2*q,rh,p[0]);txt(it.l,x+1.4,y,lw-.4,rh,p[1],3.4,1);val(it,x+lw+1.4,y,w-lw-2.6,p)})}
+  else if(m=='line'){txt(title,0,0,W,rh,P.head,4);tri(rh-.5,.7);
+   for(let i=2;i<=n;i++)rule(2,rh*i,W-2,rh*i,P.line,.16);rule(hw,rh+1.2,hw,rh*(n+(lone?0:1))-1.2,P.line,.16);
+   cell((it,x,y,w,i,p)=>{g.fillStyle=p[3];g.beginPath();g.arc(x+2.7,y+rh/2,.75,0,7);g.fill();txt(it.l,x+3.6,y,lw-2.4,rh,p[1],3.5,1);val(it,x+lw+1,y,w-lw-1.4,p)})}
+  else if(m=='night'){g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt(title,0,0,W,rh,'#efcf8a',4);
+   for(let i=2;i<=n;i++)rule(2.2,rh*i,W-2.2,rh*i,P.line,.16);rule(hw,rh+1,hw,rh*(n+(lone?0:1))-1.4,P.line,.16);
+   cell((it,x,y,w,i,p)=>{txt(it.l,x+1.4,y,lw,rh,p[1],3.5,1);val(it,x+lw+1.2,y,w-lw-2.4,p)});
+   rule(.6,rh,W-.6,rh,P.edge,.35);g.strokeStyle=P.edge;g.lineWidth=.3;g.strokeRect(.6,.6,W-1.2,H-1.2)}
+  else{for(let i=0;i<n;i++)if(i%2==0){g.fillStyle=P.alt;g.fillRect(0,rh*(i+1),W,rh)}
+   g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt(title,0,0,W,rh,'#fff',4);rule(hw,rh,hw,rh*(n+(lone?0:1)),P.line,.22);
+   cell((it,x,y,w,i,p)=>{txt(it.l,x+.8,y,lw,rh,p[1],3.5,1);val(it,x+lw+.8,y,w-lw-1.4,p)})}
+  if(m!='night'){g.strokeStyle=P.edge;g.lineWidth=m=='line'?.2:.4;g.strokeRect(g.lineWidth/2,g.lineWidth/2,W-g.lineWidth,H-g.lineWidth)}
+  return}
+ g.fillStyle=P.head;g.fillRect(0,0,W,rh);txt(title,0,0,W,rh,'#fff',4);
  [c.left,c.right].forEach((a,s)=>{for(let i=0;i<n;i++){const it=a[i],one=lone&&i==n-1,x=one?0:s*hw,y=rh*(i+1);if(!it)continue;const p=P[it.c]||P.b;
   g.fillStyle=p[0];g.fillRect(x,y,lw,rh);const b=P.soft?1.1:0;if(b){g.fillStyle=p[3];g.fillRect(x,y,b,rh)}txt(it.l,x+b,y,lw-b,rh,p[1],3.5,1);txt(it.v,x+lw,y,(one?W:hw)-lw,rh,P.none&&it.v=='無'?P.none:p[2],3.7)}});
  g.strokeStyle=P.line;g.lineWidth=.18;g.beginPath();
@@ -241,7 +270,9 @@ function marks(L){const a=[],{w,h,nx,ny,x0,y0}=L,x1=x0+nx*w,y1=y0+ny*h; // 裁�
  for(let i=0;i<=nx;i++){const x=x0+i*w;a.push([x,Math.max(2,y0-6),x,y0-1.5],[x,y1+1.5,x,Math.min(295,y1+6)])}
  for(let j=0;j<=ny;j++){const y=y0+j*h;a.push([Math.max(2,x0-6),y,x0-1.5,y],[x1+1.5,y,Math.min(208,x1+6),y])}return a}
 let tm;
-function paint(){draw($('big'),cur(),14);clearTimeout(tm);tm=setTimeout(sheet,120)}
+function paint(){draw($('big'),cur(),14);clearTimeout(tm);tm=setTimeout(()=>{sheet();looks()},120)}
+function looks(){const box=$('looks');if(!box.children.length)for(const k in LOOK){const b=mk('button',{onclick(){st.pal=k;all()}},mk('canvas'),mk('span',{textContent:LOOK[k]}));b.k=k;box.append(b)}
+ for(const b of box.children){draw(b.firstChild,cur(),3.2,b.k);b.setAttribute('aria-pressed',b.k==st.pal)}}
 function sheet(){
  const L=layout(),K=4,m=new Map();
  for(const c of st.cards)if(c.copies){const v=document.createElement('canvas');draw(v,c,8);m.set(c,v)}
@@ -273,7 +304,7 @@ function ui(){
  if(!st.cards.length)st.cards.push(blank(st.tpl));st.sel=Math.min(st.sel,st.cards.length-1);const c=cur();
  $('undo').disabled=!hist.length;
  $('tpl').replaceChildren(...S.tpls().map((t,i)=>mk('option',{value:i,textContent:t.n})));$('tpl').value=st.tpl;
- for(const i of['size','pal','cw','ch','rules'])if($(i)!==document.activeElement)$(i).value=st[i];
+ for(const i of['size','cw','ch','rules'])if($(i)!==document.activeElement)$(i).value=st[i];
  document.querySelectorAll('.cs').forEach(e=>e.hidden=st.size!='c');
  $('name').value=c.name;$('smp').hidden=!c.sample;tabs();sum();rows();adds();copies();viewer();paint();fonts().then(paint)}
 function tabs(){$('cards').hidden=st.cards.length<2;$('cards').replaceChildren(...st.cards.map((x,i)=>{const b=mk('button',{textContent:(x.name||'未命名')+(flags(x)?` · ${flags(x)} 項待確認`:'')});b.setAttribute('aria-pressed',i==st.sel);b.onclick=()=>{st.sel=i;open='';all()};return b}))}
@@ -335,7 +366,7 @@ $('tpl').onchange=()=>{st.tpl=+$('tpl').value;const c=cur(),old=[...c.left,...c.
  for(const s of['left','right'])c[s]=b[s].map(x=>{const o=old.find(y=>y.l==x.l),f=c.f[x.l];return o?{...o,c:x.c}:f?{...x,...f}:x});open='';all()};
 $('savet').onclick=()=>{const c=cur(),f=a=>a.map(x=>({l:x.l,c:x.c}));st.mine={n:'我的預設',left:f(c.left),right:f(c.right)};st.tpl=TPL.length;all()};
 for(const i of['src','edit'])$(i).onchange=()=>{show[i]=$(i).checked;open='';rows()};
-for(const i of['size','pal'])$(i).onchange=()=>{st[i]=$(i).value;all()};
+for(const i of['size'])$(i).onchange=()=>{st[i]=$(i).value;all()};
 for(const i of['cw','ch']){$(i).oninput=()=>{st[i]=$(i).value;paint()};$(i).onchange=all}
 $('rules').onchange=()=>{st.rules=$('rules').value;commit()};$('rrs').onclick=()=>{st.rules=$('rules').value=RULES;commit()};
 
