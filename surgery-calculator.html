@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南山人壽 手護溢百 HPSI3＋手護醫靠 TSIR5 手術險試算系統</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="吳約翰｜保險實戰工具箱">
+<meta property="og:title" content="南山人壽 手護溢百 HPSI3＋手護醫靠 TSIR5 手術險試算系統">
+<meta property="og:description" content="手術醫療終身保險 HPSI3＋定期附約 TSIR5：保費、手術給付、保費有去有回試算">
+<meta property="og:url" content="https://johngyh.github.io/product/surgery-calculator.html">
+<meta property="og:image" content="https://johngyh.github.io/product/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="手術醫療終身保險 HPSI3＋定期附約 TSIR5：保費、手術給付、保費有去有回試算">
+<meta name="theme-color" content="#0b2e5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2e5c;--navy-2:#134a8c;--navy-3:#1c63b3;--gold:#c9860f;--gold-hi:#e3a635;--gold-deep:#a8710c;--gold-soft:#fdf1dc;--green:#1f7a4d;--green-2:#3f9e6d;--green-soft:#e6f6ee;--cream:#f3f6fb;--paper:#fff;--ink:#101826;--ink-2:#3d4a5f;--muted:#71809a;--line:#d8e0ec;--blue-soft:#e7f0fb;--red:#c23b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-3));color:var(--gold-hi);padding:44px 22px 30px;text-align:center;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(227,166,53,.32),transparent 70%)}
+header .eyebrow{font-family:"DM Mono",monospace;letter-spacing:.2em;font-size:12px;color:#a9bcd6;text-transform:uppercase}
+header h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,4.4vw,34px);margin:10px 0 6px;line-height:1.3;position:relative}
+header h1 small{display:block;font-size:.58em;color:#fff;font-weight:700;margin-top:4px}
+header p{color:#cdd7e6;font-size:13.5px;margin:6px 0 0;position:relative}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 16px 60px}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(11,31,58,.06);margin-bottom:20px}
+.card h2{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--navy);margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+.field{margin-bottom:18px}
+.field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.field .val{font-family:"DM Mono",monospace;color:var(--navy);font-weight:500;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.tg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.tg button{flex:1;padding:11px 6px;border:none;background:#fff;color:var(--navy);font:500 14px "Noto Sans TC",sans-serif;cursor:pointer;border-right:1px solid var(--line);min-height:44px}
+.tg button:last-child{border-right:none}
+.tg button.on{background:var(--navy);color:var(--gold-hi);font-weight:700}
+.tg button:disabled{color:#b8c2d3;background:#f5f7fb;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.pb{border-radius:12px;padding:14px 14px 2px;margin-bottom:16px}
+.pb.main{background:var(--blue-soft);border:1.5px solid #b9cfee}
+.pb.rider{background:var(--green-soft);border:1.5px solid #a9d8bf}
+.pb.off{opacity:.5}
+.pt{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pb.main .pt{color:var(--navy)}.pb.rider .pt{color:var(--green)}
+.sw{position:relative;display:inline-flex;align-items:center;gap:6px;font:500 12.5px "Noto Sans TC";color:var(--green);cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.stat{background:linear-gradient(160deg,var(--navy),var(--navy-2));border-radius:12px;padding:14px 16px;color:#e9eef6}
+.stat .l{font-size:12px;color:#9fb2ce;margin-bottom:5px}
+.stat .n{font-family:"DM Mono",monospace;font-size:21px;font-weight:500;color:var(--gold-hi)}
+.stat .s{font-size:11px;color:#8fa2bd;margin-top:4px;line-height:1.5}
+.stat.big{grid-column:1/-1;background:linear-gradient(160deg,var(--gold-deep),var(--gold))}
+.stat.big .l,.stat.big .s{color:#fff0d0}.stat.big .n{color:#fff;font-size:28px}
+.stat.g{background:linear-gradient(160deg,#155c3a,var(--green-2))}.stat.g .n{color:#e6f6ee}.stat.g .l,.stat.g .s{color:#c6ead6}
+.mult{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin:14px 0 4px}
+.mult b{font-family:"DM Mono",monospace;font-size:34px;color:var(--gold-hi);line-height:1}
+.mult span{font-size:13px;color:#cdd7e6;line-height:1.6}
+.back{display:grid;gap:10px}
+.bar{position:relative;height:34px;border-radius:8px;background:#edf1f7;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar em{position:relative;display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 12px;font:500 13px "Noto Sans TC";color:var(--ink);font-style:normal}
+.bar em b{font-family:"DM Mono",monospace;font-weight:500}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.tabs button{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:500 13.5px "Noto Sans TC";cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--navy);color:var(--gold-hi);border-color:var(--navy)}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:16px "Noto Sans TC";margin-bottom:12px;background:#fff}
+.search:focus{outline:2px solid var(--gold-hi)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:8px 6px;border-bottom:2px solid var(--line)}
+th.r,td.r{text-align:right}
+td{padding:10px 6px;border-bottom:1px solid #edf1f7;vertical-align:top}
+td.r{font-family:"DM Mono",monospace;white-space:nowrap}
+td.pay{color:var(--gold-deep);font-weight:500;font-size:15px;padding-left:12px}
+td .per{display:block;font-family:"DM Mono",monospace;font-size:12px;color:var(--muted);margin-top:3px}
+td .stage{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;background:var(--blue-soft);color:var(--navy-2);margin-right:6px}
+.empty{text-align:center;color:var(--muted);padding:18px}
+.note{font-size:12px;color:var(--ink-2);line-height:1.75}
+.note li{margin-bottom:4px}
+.note .red{color:var(--red)}
+.src{font-size:11.5px;color:var(--muted);margin-top:10px}
+.warn{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:12.5px;color:#6b4a07;line-height:1.6;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
+</head>
+<body>
+<a class="jg-home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a>
+<header>
+  <div class="eyebrow">Nan Shan Life · 順可通訊處</div>
+  <h1>手護溢百 HPSI3 ＋ 手護醫靠 TSIR5<small>手術醫療保險試算系統</small></h1>
+  <p>1,610 項門診／住院手術 · 105 項特定處置 · 每單位累計最高 150 萬</p>
+</header>
+
+<div class="wrap">
+<div class="grid">
+
+<div>
+  <div class="card">
+    <h2>投保條件</h2>
+    <div class="field">
+      <label>性別</label>
+      <div class="tg" id="sex"><button class="on" data-v="m">男性</button><button data-v="f">女性</button></div>
+    </div>
+    <div class="field">
+      <label>投保年齡（保險年齡）<span class="val"><span id="ageV">35</span> 歲</span></label>
+      <input type="range" id="age" min="0" max="70" value="35">
+      <div class="hint">HPSI3 10年期 0～70 歲、20年期 0～65 歲；TSIR5 0～65 歲</div>
+    </div>
+
+    <div class="pb main">
+      <div class="pt">🩺 主約｜手護溢百 HPSI3</div>
+      <div class="field">
+        <label>繳費年期</label>
+        <div class="tg" id="term"><button data-v="10">10 年期</button><button class="on" data-v="20">20 年期</button></div>
+      </div>
+      <div class="field">
+        <label>投保單位<span class="val"><span id="u1V">5</span> 單位</span></label>
+        <input type="range" id="u1" min="0.5" max="5" step="0.5" value="5">
+        <div class="hint">最低 0.5 單位，累計最高 5 單位（另受同類商品合計限額）</div>
+      </div>
+    </div>
+
+    <div class="pb rider" id="riderBox">
+      <div class="pt">🛡️ 附約｜手護醫靠 TSIR5 <label class="sw"><input type="checkbox" id="rOn" checked>加購</label></div>
+      <div class="field">
+        <label>投保單位<span class="val"><span id="u2V">3</span> 單位</span></label>
+        <input type="range" id="u2" min="1" max="3" step="1" value="3">
+        <div class="hint">最低 1 單位，累計最高 3 單位；保障至 85 歲保單年度末</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>繳費方式</label>
+      <div class="tg" id="pay"><button class="on" data-v="1">自動轉帳／聯名卡（1% 折扣）</button><button data-v="0">其他</button></div>
+    </div>
+    <div class="field" id="bodyF">
+      <label>體位類型（健康促進係數）</label>
+      <div class="tg" id="body"><button class="on" data-v="1">A 級 ×1</button><button data-v="1.05">S 級 ×1.05</button></div>
+      <div class="hint">S 級須 7 項體檢數值全部符合；僅投保時 16 歲以上適用，影響祝壽／身故給付金額</div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <h2>保費試算</h2>
+    <div class="stats">
+      <div class="stat big"><div class="l">首年年繳保費合計</div><div class="n" id="tot">—</div><div class="s" id="totS"></div></div>
+      <div class="stat"><div class="l">HPSI3 主約年繳</div><div class="n" id="p1">—</div><div class="s" id="p1S"></div></div>
+      <div class="stat g"><div class="l">TSIR5 附約年繳</div><div class="n" id="p2">—</div><div class="s" id="p2S"></div></div>
+    </div>
+    <div class="mult"><b id="mx">8</b><span>每次手術、處置都依「每單位給付金額 × <span id="mx2">8</span>」理賠<br>主約、附約累計上限各為每單位 150 萬</span></div>
+  </div>
+
+  <div class="card">
+    <h2>💰 保費有去有回（HPSI3）</h2>
+    <div class="back" id="back"></div>
+    <div class="warn">100 歲保單年度末仍生存給付祝壽保險金；期間身故給付身故保險金（未滿 15 足歲為所繳保費退還）。金額為「年繳保費總和 × 健康促進係數」，<b>再扣除已理賠的手術、處置保險金</b>，給付後契約終止。</div>
+  </div>
+
+  <div class="card">
+    <h2>🏥 手術給付試算</h2>
+    <div class="tabs" id="cat">
+      <button class="on" data-v="op">常見手術</button><button data-v="proc">特定處置</button><button data-v="wound">創傷縫合</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="搜尋手術名稱，例如：白內障、膽囊、膝關節">
+    <table>
+      <thead><tr><th>項目（每單位給付）</th><th class="r">你的給付</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <div class="hint">本表為商品簡介摘錄的常見項目；完整 1,610 項手術與 105 項特定處置以保單條款為準，非表列手術可協議給付。</div>
+  </div>
+
+  <div class="card">
+    <h2>注意事項</h2>
+    <ul class="note">
+      <li>疾病等待期間 30 日；本保險無解約金，不分紅。</li>
+      <li>TSIR5 採長期平準可調整費率，保費以投保年齡計算，日後可能依規定調整。</li>
+      <li>HPSI3 累計最高投保金額另須符合：TCHI＋10PCHI＋20PCHI＋NPSI＋PSI＋OLTC＋HPHI＋E1DH＋HPSI＋HPCHI＋HOLTC＋HPCHI2＋HPSI2＋HPSI3 ≦ 5,000 元（每單位以每仟元計）。</li>
+      <li>TSIR5 累計保額：累計壽險投保金額 200 萬以下 4,000 元、200 萬（含）以上 6,000 元。</li>
+      <li>HPSI3 提供 1～6 級失能豁免保險費。</li>
+      <li class="red">本試算僅供參考，實際內容以保單條款及南山人壽核保結果為準。</li>
+    </ul>
+    <div class="src">資料來源：南山人壽商品簡介 PA-01-482（2026 年 12 月版）</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+{
+const R1={10:{m:[14100,14322,14544,14766,14988,15210,15432,15654,15876,16098,16320,16601,16882,17163,17444,17725,18006,18287,18568,18849,19130,19500,19870,20240,20610,20980,21350,21720,22090,22460,22830,23229,23628,24027,24426,24825,25224,25623,26022,26421,26820,27300,27780,28260,28740,29220,29700,30180,30660,31140,31620,32378,33136,33894,34652,35410,36168,36926,37684,38442,39200,43683,48166,52649,57132,61615,66098,70581,75064,79547,84030],
+f:[14080,14302,14524,14746,14968,15190,15412,15634,15856,16078,16300,16580,16860,17140,17420,17700,17980,18260,18540,18820,19100,19364,19628,19892,20156,20420,20684,20948,21212,21476,21740,21985,22230,22475,22720,22965,23210,23455,23700,23945,24190,24547,24904,25261,25618,25975,26332,26689,27046,27403,27760,28472,29184,29896,30608,31320,32032,32744,33456,34168,34880,36343,37806,39269,40732,42195,43658,45121,46584,48047,49510]},
+20:{m:[7480,7591,7702,7813,7924,8035,8146,8257,8368,8479,8590,8738,8886,9034,9182,9330,9478,9626,9774,9922,10070,10271,10472,10673,10874,11075,11276,11477,11678,11879,12080,12299,12518,12737,12956,13175,13394,13613,13832,14051,14270,14620,14970,15320,15670,16020,16370,16720,17070,17420,17770,18587,19404,20221,21038,21855,22672,23489,24306,25123,25940,28660,31380,34100,36820,39540],
+f:[7470,7581,7692,7803,7914,8025,8136,8247,8358,8469,8580,8728,8876,9024,9172,9320,9468,9616,9764,9912,10060,10191,10322,10453,10584,10715,10846,10977,11108,11239,11370,11490,11610,11730,11850,11970,12090,12210,12330,12450,12570,12769,12968,13167,13366,13565,13764,13963,14162,14361,14560,15038,15516,15994,16472,16950,17428,17906,18384,18862,19340,20484,21628,22772,23916,25060]}};
+const R2={m:[2550,2612,2674,2736,2798,2860,2922,2984,3046,3108,3170,3239,3308,3377,3446,3515,3584,3653,3722,3791,3860,3979,4098,4217,4336,4455,4574,4693,4812,4931,5050,5175,5300,5425,5550,5675,5800,5925,6050,6175,6300,6450,6600,6750,6900,7050,7200,7350,7500,7650,7800,7980,8160,8340,8520,8700,8880,9060,9240,9420,9600,9716,9832,9948,10064,10180],
+f:[2500,2565,2630,2695,2760,2825,2890,2955,3020,3085,3150,3225,3300,3375,3450,3525,3600,3675,3750,3825,3900,4010,4120,4230,4340,4450,4560,4670,4780,4890,5000,5090,5180,5270,5360,5450,5540,5630,5720,5810,5900,6010,6120,6230,6340,6450,6560,6670,6780,6890,7000,7184,7369,7553,7738,7922,8107,8291,8476,8660,8845,8952,9059,9166,9273,9380]};
+const OP=[['少年','腹腔鏡鼠蹊疝氣修補術',20000],['少年','腹腔鏡闌尾切除術',20000],['少年','眼瞼外翻矯正手術',5000],['少年','顯微鏡下鼓膜切開術，併鼓室通氣管插入',10000],
+['青年','骨內固定物拔除術',3000,10000],['青年','粘膜下鼻甲切除術(SMT)-單側／雙側',5000,10000],['青年','十字韌帶重建術',12000],['青年','肌腱修補術',6000],['青年','咽扁桃切除術',10000],['青年','良性骨瘤刮除術及骨移植',10000],['青年','踝關節脫位開放性復位術',10000],['青年','腕關節脫位開放性復位術',10000],['青年','膝關節半月軟骨修補術',5000],['青年','大腳趾外翻',10000],
+['壯年','體外震波碎石術',5000],['壯年','椎間盤切除術-頸椎／腰椎',20000,30000],['壯年','輸尿管鏡取石術及碎石術',20000],['壯年','腹腔鏡膽囊切除術',30000],['壯年','胃全部切除術',50000],['壯年','腹腔鏡子宮肌瘤切除術',10000],['壯年','乳房腫瘤切除術',5000,10000],['壯年','一般全子宮切除術',30000],['壯年','子宮外孕手術',10000],['壯年','內外痔完全切除術',10000],['壯年','甲狀腺囊腫切除術',10000],['壯年','腹腔鏡胃縫合術(胃潰瘍穿孔及胃損傷縫合)',20000],
+['中年','下顎骨脫位復位術',5000],['中年','腎鹿角石取石術',20000],['中年','肛門瘻切除或切開術併痔瘡切除',10000],['中年','冠狀動脈繞道手術',30000,90000],['中年','懸雍顎咽成形術',25000],['中年','肝臟移植',100000],['中年','肝穿刺手術',10000],['中年','淋巴囊腫去除術',5000],['中年','口腔或口咽腫瘤切除',3000],['中年','經直腸大腸息肉切除術',5000],['中年','腹腔鏡腹腔內惡性腫瘤切除術',30000],['中年','膀胱取石術',10000],
+['老年','人工水晶體植入術',12000],['老年','主動脈瓣或二尖瓣或三尖瓣之置換手術',20000],['老年','膀胱攝護腺根除術',40000],['老年','開顱術摘除血管病變',60000],['老年','腎臟移植',60000],['老年','脊椎融合術',20000,40000],['老年','全股關節置換術',40000],['老年','全膝關節置換術',35000],['老年','肺動脈瓣氣球擴張術',40000],['老年','人工全髖關節再置換',40000]];
+const PROC=[['上消化道內視鏡息肉切除術',5000],['上消化道泛內視鏡異物摘除術',5000],['內視鏡喉頭異物取出術',5000],['大腸鏡息肉切除術',5000],['大腸金屬支架置放術',10000],['經皮穿肝膽管引流術 P.T.C.D.',10000],['肝腫瘤無線頻率電熱療法',10000,20000],['心導管檢查(一側、二側)',10000],['心導管合併氣球擴張術',20000],['心導管合併支架置放術',25000],['黃斑部雷射術',5000],['虹膜雷射術(青光眼)',5000],['網膜雷射術',5000],['椎間盤突出經皮導針X光導引燒灼術',10000],['冠狀動脈旋磨斑塊切除術',20000],['骨髓移植術，一次',20000],['周邊造血細胞移植，一次',20000],['三叉神經阻斷術',1000],['氣管切開造口術',10000],['趾甲部分摘除併母組織切除術',1000]];
+const WOUND=[['一般創傷／臉部創傷縫合：傷口小於 5 公分（不含）',1000],['一般創傷／臉部創傷縫合：5 至 10 公分（不含）',2000],['一般創傷／臉部創傷縫合：大於 10 公分（含）',3000]];
+
+const $=id=>document.getElementById(id);
+const S={sex:'m',age:35,term:20,u1:5,rOn:true,u2:3,pay:1,body:1,cat:'op',q:''};
+const f=n=>Math.round(n).toLocaleString('zh-TW');
+const w=n=>n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬':f(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=num?+b.dataset.v:b.dataset.v;render()})}
+tg('sex','sex');tg('term','term',1);tg('pay','pay',1);tg('body','body',1);tg('cat','cat');
+$('age').addEventListener('input',e=>{S.age=+e.target.value;render()});
+$('u1').addEventListener('input',e=>{S.u1=+e.target.value;render()});
+$('u2').addEventListener('input',e=>{S.u2=+e.target.value;render()});
+$('rOn').addEventListener('change',e=>{S.rOn=e.target.checked;render()});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();renderList()});
+
+function setTg(id,v){for(const b of $(id).children)b.classList.toggle('on',b.dataset.v==String(v))}
+
+function render(){
+  const a=S.age;
+  if(a>65&&S.term==20)S.term=10;
+  $('term').children[1].disabled=a>65;
+  const riderOk=a<=65, rider=riderOk&&S.rOn;
+  $('rOn').disabled=!riderOk;$('u2').disabled=!rider;
+  $('riderBox').classList.toggle('off',!rider);
+  if(a<16&&S.body!=1)S.body=1;
+  $('bodyF').style.display=a<16?'none':'';
+  setTg('sex',S.sex);setTg('term',S.term);setTg('pay',S.pay);setTg('body',S.body);setTg('cat',S.cat);
+  $('ageV').textContent=a;$('u1V').textContent=S.u1;$('u2V').textContent=S.u2;
+  const disc=S.pay?0.99:1;
+  const g1=R1[S.term][S.sex][a]*S.u1, p1=Math.round(g1*disc);
+  const g2=rider?R2[S.sex][a]*S.u2:0, p2=Math.round(g2*disc);
+  $('p1').textContent=f(p1)+' 元';
+  $('p1S').textContent=`${S.term} 年期 × ${S.u1} 單位 · 月均 ${f(p1/12)} 元`;
+  $('p2').textContent=rider?f(p2)+' 元':'未加購';
+  const yrs2=86-a;
+  $('p2S').textContent=rider?`${S.u2} 單位 · 繳至 85 歲，約 ${yrs2} 年`:(riderOk?'勾選「加購」即可試算':'投保年齡超過 65 歲不可加購');
+  $('tot').textContent=f(p1+p2)+' 元';
+  $('totS').textContent=(S.pay?'已含 1% 自動轉帳折扣 · ':'')+`平均每月約 ${f((p1+p2)/12)} 元`;
+  const units=S.u1+(rider?S.u2:0);
+  $('mx').textContent=units;$('mx2').textContent=units;
+  // 保費有去有回：以未扣折扣之費率計
+  const paid=R1[S.term][S.sex][a]*S.u1*S.term, ret=paid*(a>=16?S.body:1);
+  const paidDisc=p1*S.term, max=Math.max(ret,paidDisc);
+  const row=(t,v,c)=>`<div class="bar"><i style="width:${(v/max*100).toFixed(1)}%;background:${c}"></i><em>${t}<b>${f(v)} 元</b></em></div>`;
+  $('back').innerHTML=row(`HPSI3 實繳總保費（${S.term} 年）`,paidDisc,'#c9d9ef')+row(`100 歲祝壽／身故可領回${a>=16&&S.body>1?'（S 級 ×1.05）':''}`,ret,'#f3d9a4')+
+    `<div class="hint">${S.pay?'實繳已扣 1% 折扣，領回以未扣折扣的年繳保費總和計算，所以領回比實繳多。':''}手術理賠與領回不衝突：先用手術給付，剩下的保費總和到期或身故時領回。</div>`;
+  renderList();
+}
+
+function renderList(){
+  const units=S.u1+((S.age<=65&&S.rOn)?S.u2:0);
+  const src=S.cat=='op'?OP:S.cat=='proc'?PROC.map(r=>['',...r]):WOUND.map(r=>['',...r]);
+  const q=S.q;
+  const rows=src.filter(r=>!q||r[1].includes(q)||r[0].includes(q));
+  const amt=(r,m)=>r[3]?`${w(r[2]*m)}～${w(r[3]*m)}`:w(r[2]*m);
+  $('list').innerHTML=rows.length?rows.map(r=>`<tr><td>${r[0]?`<span class="stage">${esc(r[0])}</span>`:''}${esc(r[1])}<small class="per">每單位 ${r[3]?f(r[2])+'～'+f(r[3]):f(r[2])} 元</small></td><td class="r pay">${amt(r,units)}</td></tr>`).join(''):`<tr><td colspan="2" class="empty">這一類找不到「${esc(q)}」，試試其他分類或關鍵字</td></tr>`;
+}
+render();
+}
+</script>
+</body>
+</html>
