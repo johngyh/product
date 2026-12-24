@@ -189,6 +189,7 @@ const RULES=`壽險：一般身故保額，各張保單加總（主約、定期�
 重大傷病卡：重大傷病險一次金合計。
 特定傷病：特定傷病一次金合計。
 精選傷病：精選傷病一次金合計。
+癌症一次金：首次罹患癌症（重度）的一次金合計，初期、原位癌不算。
 癌症險、癌險：有單位數寫單位數；一次金型寫金額。
 癌症病房、癌症住院：罹癌住院一天合計，一般住院日額＋癌症住院日額。
 一般病房：住院日額合計，包含住院醫療險與可轉換日額；加護病房不算。有範圍時寫最低的，例如「6000元/日」。意外病房、癌症病房也一樣。
@@ -203,12 +204,12 @@ const RULES=`壽險：一般身故保額，各張保單加總（主約、定期�
 薪資補償：有南山 NAI 或 AI 傷害險、保額 100 萬以上，寫「3萬/月」；其他依檔案上的每月金額。`;
 const items=s=>T(s);
 // 可能項目：不在範本上，但檔案裡有就提醒可以加
-const MORE='b重大疾病險 b重大傷病險 b失能險 r終身實支實付';
+const MORE='b癌症一次金 b重大疾病險 b重大傷病險 b失能險 r終身實支實付';
 const fill=(a,v)=>a.map((x,i)=>({...x,v:v[i]??'無'}));
 const nid=()=>Math.random().toString(36).slice(2,9);
 function blank(t,name=''){t=S.tpls()[t]||TPL[0];const cp=a=>typeof a=='string'?items(a):a.map(x=>({l:x.l,c:x.c,v:'無'}));return{id:nid(),name,left:cp(t.left),right:cp(t.right),copies:0}}
 const S={tpls:()=>st.mine?[...TPL,st.mine]:TPL};
-let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'ns',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1};
+let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'ns',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1,m6:1};
 function sample(){const c=blank(0,'王小明');c.sample=true;
  c.left=fill(c.left,['200萬','500萬','300萬','2單位','24萬/年','70萬','10萬美金+30萬','20萬']);
  c.right=fill(c.right,['1000~10萬','1000~10萬','3000元/日','5000元/日','6000元/日','5000~35萬','5萬+5萬','3萬/月']);return c}
@@ -437,7 +438,7 @@ function amt(v,day){const a=pv(v);if(!a)return'';if(day)return a[0]+'元/日'; /
 const[l,h]=[a[0],a[a.length-1]];
  if(a.length<2)return h>=1e4?cutn(h)+'萬':h+'元';return h<1e4?`${l}~${h}元`:l<1e4?`${l}~${cutn(h)}萬`:`${cutn(l)}~${cutn(h)}萬`}
 // 沒有額度時，標出報表上空白的那一格，方便確認真的是空的
-const BLANK={長期照護:['長期照顧一次保險金','長期照顧分期保險金(每年)'],精選傷病:['100%精選傷病保險金'],特定傷病:['特定(重大)傷病'],重大疾病:['重度重大疾病'],重大疾病險:['重度重大疾病'],重大傷病險:['重大傷病保險金'],失能險:['失能扶助金(每月)','失能扶助金','失能保險金'],癌症險:['首次罹患癌症(重度)'],實支實付:['醫療雜費限額'],住院手術:['住院手術醫療'],門診手術:['門診手術醫療'],一般病房:['疾病住院合計'],意外病房:['意外住院合計'],癌症病房:['癌症住院合計'],骨折脫臼:['意外骨折保險金'],意外收據:['意外傷害醫療限額'],薪資補償:['長期喪失工作能力(每月)','意外1~6級傷害失能補償(每月)'],壽險:['一般身故'],意外身故:['一般意外身故'],癌症身故:['癌症身故']};
+const BLANK={癌症一次金:['首次罹患癌症(重度)'],長期照護:['長期照顧一次保險金','長期照顧分期保險金(每年)'],精選傷病:['100%精選傷病保險金'],特定傷病:['特定(重大)傷病'],重大疾病:['重度重大疾病'],重大疾病險:['重度重大疾病'],重大傷病險:['重大傷病保險金'],失能險:['失能扶助金(每月)','失能扶助金','失能保險金'],癌症險:['首次罹患癌症(重度)'],實支實付:['醫療雜費限額'],住院手術:['住院手術醫療'],門診手術:['門診手術醫療'],一般病房:['疾病住院合計'],意外病房:['意外住院合計'],癌症病房:['癌症住院合計'],骨折脫臼:['意外骨折保險金'],意外收據:['意外傷害醫療限額'],薪資補償:['長期喪失工作能力(每月)','意外1~6級傷害失能補償(每月)'],壽險:['一般身故'],意外身故:['一般意外身故'],癌症身故:['癌症身故']};
 function fromTable(name,t,pol,wk,pg,shot){
  const c=blank(st.tpl,str(name,20)),F={},src=(k,u)=>t[k]?`保障表「${k}」${t[k]}${u||''}`:'',at=ks=>!pg?[]:ks.flatMap(k=>{if(typeof k!='string')return k?.at?[k.at]:[];const q=SLOT.find(q=>q[0]==k);return t[k]&&q?[[pg,q[1]-(/~/.test(t[k])?86:58),q[2]-8.5,q[1]+4,q[2]+7]]:[]}),
   set=(l,v,n,q,ks=[])=>{if(v)F[l]={v,n,q,at:at(ks)}};
@@ -447,7 +448,7 @@ function fromTable(name,t,pol,wk,pg,shot){
  S1('住院手術','住院手術醫療');S1('手術','住院手術醫療');S1('門診手術','門診手術醫療');
  for(const l of['實支實付','住院收據','雜費','實支實付1'])S1(l,'醫療雜費限額');
  S1('意外收據','意外傷害醫療限額');S1('意外醫療','意外傷害醫療限額');S1('骨折脫臼','意外骨折保險金');S1('骨折手術','意外手術醫療');
- S1('精選傷病','100%精選傷病保險金');S1('特定傷病','特定(重大)傷病');S1('重大疾病','重度重大疾病');S1('重大疾病險','重度重大疾病');S1('重大傷病險','重大傷病保險金');
+ S1('精選傷病','100%精選傷病保險金');S1('特定傷病','特定(重大)傷病');S1('癌症一次金','首次罹患癌症(重度)');S1('重大疾病','重度重大疾病');S1('重大疾病險','重度重大疾病');S1('重大傷病險','重大傷病保險金');
  if(F.實支實付1&&pv(t['醫療雜費限額']).length>1){F.實支實付1.q=1;F.實支實付2={v:'待確認',n:'保障表只列合併的範圍，沒有分張額度',q:1}}
  const ca=pol.filter(x=>/癌/.test(x.n)&&/單位/.test(x.a)),cu=ca.reduce((n,x)=>n+parseFloat(x.a),0);
  for(const l of['癌症險','癌險'])if(cu)set(l,num(cu)+'單位',ca.map(x=>`${x.n} ${x.a}`).join(' ＋ '),0,ca);else if(t['首次罹患癌症(重度)'])set(l,amt(t['首次罹患癌症(重度)']),src('首次罹患癌症(重度)')+'，檔案沒有單位數',1,['首次罹患癌症(重度)']);
@@ -463,7 +464,7 @@ function fromTable(name,t,pol,wk,pg,shot){
  const main=[...c.left,...c.right],has=l=>main.some(x=>x.l==l);
  for(const x of main){const f=F[x.l];if(f){x.v=f.v;x.n=f.n;x.at=f.at;if(f.q)x.q=1}else if(COL[x.l]){x.v='無';x.z=1;const k=BLANK[x.l];if(k&&pg)x.at=SLOT.filter(q=>k.includes(q[0])).map(q=>[pg,q[1]-70,q[2]-8.5,q[1]+4,q[2]+7])}else{x.v='待確認';x.n='這是你自訂的項目，報表沒有對應的欄位';x.q=1}}
  if(shot)for(const x of main){const k=BLANK[x.l]||[];if(k.length&&k.every(q=>shot.off.includes(q))){Object.assign(x,{v:'待確認',q:1,n:'截圖沒有拍到這一格'});delete x.z}else if(k.some(q=>shot.low.includes(q))){x.q=1;x.n=(x.n?x.n+'。':'')+'這一格不夠清楚，請核對'}}
- c.extra=['特定傷病','重大傷病險','失能險'].filter(l=>F[l]&&!has(l)&&!(l=='重大傷病險'&&has('重大傷病卡'))).map(l=>({l,v:F[l].v,n:F[l].n}));c.f=F;return c}
+ c.extra=['癌症一次金','特定傷病','重大傷病險','失能險'].filter(l=>F[l]&&!has(l)&&!(l=='重大傷病險'&&has('重大傷病卡'))).map(l=>({l,v:F[l].v,n:F[l].n}));c.f=F;return c}
 /* ---------- 截圖辨識：對齊報表的綠框，再逐格讀數字（全部在這台裝置上做） ---------- */
 const FR=[45.39, 546.55, 193.81, 675.22, 426.26, 534.17]; // 綠框在報表上的位置（pt）：左、右、上、下、意外傷害上緣、癌症醫療上緣
 const GW=10,GH=14,DG=[["0", 0.639, "00;IOPL?100<RODCNT@04MK4004KP7?S=0000=UCIR700007SKNO400005POPM300003NQQM200003NPPN300004OMLQ500006QHDT<0000=S>7PJ4004JL40@TMA@LQ<001?MRQJ:00"], ["1", 0.573, "15<FMH4000FPTVXO6000EE=<PO60000005MO60000005MO60000005MO60000005MO60000005MO60000005MO60000005MO60000005MO60000006NP8000?EFJUVKFE?JSSSSSSSSK"], ["2", 0.609, "02?HNPLC404IRKDDKTL63>51001=UI00000004PP00000004PN0000000<SC0000009OJ4000008PO600000;QK700001>SK500002ESF300004GTE200000KWSIEEEED<KSSTTTTTSH"], ["3", 0.565, "3?JOQPK?209JF@?FQVE31100017PS<0000002IT?0000004LN800134;HO<105IQSVP<1002=BEJPN?30000027KUD0000000<VP0000000:UO5200003FUEKME?=DMSE4?KPRROJ<10"], ["4", 0.714, "000006NM4000001GWU700000>ROT700006PEDT70002HM4AT7000?Q:0AT7007PB10AT703JK300AT70DVC888HV?6NVSQQQVXTJ9<<<<=JVC9000000AT70000000AT70000000>P50"], ["5", 0.557, ">PSSSSSSM9CVRGEEEE@4CUF1000000CUF1000000CVG2000000CVRFC@:200;JMMPUWN<1011126CUS?0000001DVL0000000<TQ0000001AVM320001;RT@LOICDKTR@2@KOQPLC500"], ["6", 0.619, "001:FNPNC202BRNDADC30@UF3000005NL4000000AS>0010000KQ78AFD:20ORIOLKSVE2QWM9217JTAPT;00008QNLQ600002MRER:00004OO9QH3001BTC1BSJ>>GSI302>LQRNA30"], ["7", 0.652, "JSSSSSSSSKAHHHHHIOWI0000001CR:0000005NH1000001CS<0000007PL3000000CU@0000004OM5000000>T?0000003KL4000000=T?0000004LQ5000000?UE1000001DO900000"], ["8", 0.614, "02=JOQMB401CUNBALVJ38RL4003IU==TF1001DU?6OO7007MO70<QN=>NQ=000<RWWS=100;OTKMUP>1;QN;23=PS>LS;0000;SLQN400004OPKS<0001=SJ9OSF>=ERN807GPRQNC50"], ["9", 0.617, "02>JOPK>203FTKABNUB1BTD2004JQ:MP50000:SFQN300005PMMR700008RPAUI6116IWQ2EURKKOMTO02<FJG>:PK0000100:RD0000002GP8000002ASC14A?=@JRF404GQRQK=100"]];
@@ -682,6 +683,7 @@ function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}
   if(s.rules){const now=RULES.split('\n');s.rules=s.rules.split('\n').map(l=>/^(長期照護|重大疾病|實支實付)：/.test(l)&&now.find(x=>x.startsWith(l))||l).join('\n');
    for(const x of T(MORE)){const k=x.l+'：';if(!s.rules.split('\n').some(l=>l.startsWith(k)))s.rules+='\n'+now.find(l=>l.startsWith(k))}}s.m3=1}
  if(s&&!s.m4){if(s.rules){const now=RULES.split('\n');s.rules=s.rules.split('\n').map(l=>/^(一般病房：住院日額合計，包含住院醫療險與可轉換日額；加護病房不算。|薪資補償：失能或住院的薪資補償)/.test(l)?now.find(x=>x.startsWith(l.slice(0,5))):l).join('\n')}s.m4=1}
+ if(s&&!s.m6){if(s.rules&&!s.rules.includes('癌症一次金：'))s.rules+='\n'+RULES.split('\n').find(l=>l.startsWith('癌症一次金：'));s.m6=1}
  if(s&&!s.m5){for(const c of s.cards||[])c.copies=0;s.m5=1} // 份數改從 0 開始
  if(s?.cards?.length)st={...st,...s};else st.cards=[sample()];last=JSON.stringify(st);ui()}
 window.claude?.hot?.snapshot?.(()=>({st}));
