@@ -82,8 +82,10 @@ label>span{display:block;font-size:14px;color:var(--soft)}
 .it p,.it .more{grid-column:1/-1;font-size:14px;line-height:1.5}.it p{color:var(--soft);overflow-wrap:anywhere}
 .it .more{display:flex;flex-wrap:wrap;gap:6px}.it .more button{padding:0 14px}
 #add button{border-style:dashed;border-radius:22px}#add button.f{border-style:solid;border-color:transparent;background:var(--fill);color:var(--act)}
-#sheet{background:var(--desk);padding:16px;border-radius:8px;display:grid;gap:12px;max-height:70vh;overflow-y:auto}
-#sheet canvas{max-width:420px;margin:auto;background:#fff}
+#gaprow{display:flex;align-items:center;gap:8px;margin:18px 0 12px}#gaprow span{font-weight:500}#gaprow button{width:44px;padding:0}#gapv{min-width:66px;text-align:center;font-weight:700}
+#pvw{display:grid;gap:10px;grid-template-rows:auto minmax(0,1fr) auto}#sscr{background:var(--desk);border-radius:10px;padding:12px;overflow:auto;max-height:72vh}#sheet{margin:auto;background:#fff;box-shadow:0 2px 10px #00274d33}
+#pvw.full{position:fixed;inset:0;z-index:50;background:var(--bg);padding:12px}#pvw.full #sscr{max-height:none}
+@media(min-width:900px){#pvw:not(.full) #sscr{max-width:560px;width:100%;margin:auto}}
 .cp .x{border-color:transparent;background:none;font-size:20px;color:var(--soft)}
 #stat>div:not(:has(button:not([hidden]))){display:none}
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 44px 40px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -138,8 +140,11 @@ main.in{padding-top:20px;display:grid;gap:18px}
   <div class="pr"><div><div id="copies"></div><button id="only" style="margin-top:10px" hidden></button></div><div>
   <p id="info" role="status" style="margin:12px 0"></p>
   <button class="go" id="dl" style="width:100%;font-size:18px">下載列印檔（A4 PDF）</button>
-  <p style="margin-top:8px"><small>列印請選「實際大小」。頁尾的線量起來是 50 mm 就對了。</small></p>
-  <details style="margin-top:8px"><summary>看 A4 排版</summary><div id="sheet"></div></details></div></div>
+  <p style="margin-top:8px"><small>列印請選「實際大小」。<span id="rul">頁邊的線量起來是 50 mm 就對了。</span></small></p></div></div>
+  <div id="gaprow"><span>卡片間距</span><button id="gapm" aria-label="間距減少 0.5 mm">−</button><output id="gapv"></output><button id="gapp" aria-label="間距增加 0.5 mm">＋</button><small id="gaph"></small></div>
+  <div id="pvw"><div class="bar"><b>列印預覽</b><span class="sp"></span><button id="szo" class="sq" aria-label="縮小">−</button><button id="szi" class="sq" aria-label="放大">＋</button><button id="sfs">全螢幕</button></div>
+   <div id="sscr"><canvas id="sheet" role="img"></canvas></div>
+   <div class="bar" style="justify-content:center"><button id="sprev">上一頁</button><span id="spno"></span><button id="snext">下一頁</button></div></div>
  </section>
  </div>
  <details class="pan" style="padding-block:8px"><summary>進階設定</summary>
@@ -242,7 +247,7 @@ const fill=(a,v)=>a.map((x,i)=>({...x,v:v[i]??'無'}));
 const nid=()=>Math.random().toString(36).slice(2,9);
 function blank(t,name=''){t=S.tpls()[t]||TPL[0];const cp=a=>typeof a=='string'?items(a):a.map(x=>({l:x.l,c:x.c,v:'無'}));return{id:nid(),name,left:cp(t.left),right:cp(t.right),copies:0}}
 const S={tpls:()=>st.mine?[...TPL,st.mine]:TPL};
-let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,sty:'card',col:'blue',own:'#7a5cc0',logo:'',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1,m6:1};
+let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,gap:2,sty:'card',col:'blue',own:'#7a5cc0',logo:'',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1,m6:1};
 function sample(){const c=blank(0,'王小明');c.sample=true;
  c.left=fill(c.left,['200萬','500萬','300萬','2單位','24萬/年','70萬','10萬美金+30萬','20萬']);
  c.right=fill(c.right,['1000~10萬','1000~10萬','3000元/日','5000元/日','6000元/日','5000~35萬','5萬+5萬','3萬/月']);return c}
@@ -326,13 +331,17 @@ function draw(cv,c,k,LK){
 const fonts=()=>{const s=[...new Set(st.cards.map(c=>c.name+[...c.left,...c.right].map(x=>x.l+x.v).join('')).join('')+'保障卡未命名無')].join('');return Promise.all(['700','500'].map(w=>document.fonts.load(w+' 40px "Noto Sans TC"',s))).catch(()=>0)};
 
 /* ---------- A4 排版 ---------- */
-function layout(){const[w,h]=dim(),nx=Math.max(1,Math.floor((210-10)/w)),ny=Math.max(1,Math.floor((297-10)/h));
- const q=st.cards.flatMap(c=>Array(c.copies).fill(c)),per=nx*ny,pages=[];
+const gapOf=()=>{const v=+st.gap;return v>=0&&v<=10?v:2};
+function layout(){const[w,h]=dim(),gap=gapOf(),nx=Math.max(1,Math.floor((200+gap)/(w+gap)+1e-6)),ny=Math.max(1,Math.floor((287+gap)/(h+gap)+1e-6));
+ const q=st.cards.flatMap(c=>Array(c.copies).fill(c)),per=nx*ny,pages=[],gw=nx*w+(nx-1)*gap,gh=ny*h+(ny-1)*gap,x0=(210-gw)/2,y0=(297-gh)/2;
  for(let i=0;i<q.length;i+=per)pages.push(q.slice(i,i+per));
- return{w,h,nx,ny,per,pages,total:q.length,x0:(210-nx*w)/2,y0:(297-ny*h)/2}}
-function marks(L){const a=[],{w,h,nx,ny,x0,y0}=L,x1=x0+nx*w,y1=y0+ny*h; // 裁切標記
- for(let i=0;i<=nx;i++){const x=x0+i*w;a.push([x,Math.max(2,y0-6),x,y0-1.5],[x,y1+1.5,x,Math.min(295,y1+6)])}
- for(let j=0;j<=ny;j++){const y=y0+j*h;a.push([Math.max(2,x0-6),y,x0-1.5,y],[x1+1.5,y,Math.min(208,x1+6),y])}return a}
+ return{w,h,gap,nx,ny,per,pages,total:q.length,x0,y0,x1:x0+gw,y1:y0+gh,at:j=>[x0+j%nx*(w+gap),y0+Math.floor(j/nx)*(h+gap)]}}
+// 裁切標記：每張卡的四邊都標，縫隙兩側各一條
+function marks(L){const a=[],{w,h,gap,nx,ny,x0,y0,x1,y1}=L,ed=(o,s,n)=>[...new Set(Array.from({length:n},(_,i)=>[o+i*(s+gap),o+i*(s+gap)+s]).flat().map(v=>+v.toFixed(3)))];
+ for(const x of ed(x0,w,nx))a.push([x,Math.max(2,y0-6),x,y0-1.5],[x,y1+1.5,x,Math.min(295,y1+6)]);
+ for(const y of ed(y0,h,ny))a.push([Math.max(2,x0-6),y,x0-1.5,y],[x1+1.5,y,Math.min(208,x1+6),y]);return a}
+// 50 mm 比例尺：放頁尾，放不下就放左側空白
+function ruler(L){const y=L.y1+4;if(y<=292.5)return{l:[[35,y,85,y],[35,y-1,35,y+1],[85,y-1,85,y+1]],t:[87,y+.9]};const x=L.x0-9;if(x<4)return null;return{l:[[x,100,x,150],[x-1,100,x+1,100],[x-1,150,x+1,150]],t:[x-3,154]}}
 let tm;
 function paint(){draw($('big'),cur(),14);clearTimeout(tm);tm=setTimeout(()=>{sheet();looks()},120)}
 function looks(){const box=$('looks'),cs=$('cols');
@@ -340,15 +349,17 @@ function looks(){const box=$('looks'),cs=$('cols');
   for(const k in TH){const b=mk('button',{title:TH[k].n,onclick(){st.col=k;all()}});b.k=k;b.style.background=TH[k].g.length>1?`linear-gradient(120deg,${TH[k].g.join()})`:TH[k].g[0];if(k=='gold')b.style.background=`linear-gradient(120deg,#12305a 62%,#d9b25f 0)`;b.setAttribute('aria-label',TH[k].n);cs.insertBefore(b,$('ownb'))}}
  for(const b of box.children){draw(b.firstChild,cur(),3.2,look(b.k,st.col));b.setAttribute('aria-pressed',b.k==st.sty)}
  for(const b of cs.querySelectorAll('button'))b.setAttribute('aria-pressed',b.k==st.col);$('ownb').classList.toggle('on',st.col=='own');$('ownb').style.background=st.col=='own'?st.own:'';$('own').value=st.own;$('cname').textContent=theme(st.col).n}
+const SV={p:0,z:1};
 function sheet(){
- const L=layout(),K=4,m=new Map();
- for(const c of st.cards)if(c.copies){const v=document.createElement('canvas');draw(v,c,8);m.set(c,v)}
- const box=$('sheet'),list=L.pages.slice(0,6);
- while(box.children.length>list.length)box.lastChild.remove();while(box.children.length<list.length)box.append(mk('canvas'));
- list.forEach((pg,i)=>{const v=box.children[i];v.width=210*K;v.height=297*K;const g=v.getContext('2d');g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,210,297);
-  pg.forEach((c,j)=>g.drawImage(m.get(c),L.x0+j%L.nx*L.w,L.y0+Math.floor(j/L.nx)*L.h,L.w,L.h));
-  g.strokeStyle='#555';g.lineWidth=.2;g.beginPath();marks(L).forEach(a=>{g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3])});g.stroke();v.setAttribute('role','img');v.setAttribute('aria-label',`第 ${i+1} 頁預覽`)});
- box.hidden=!L.total;$('dl').disabled=!L.total;
+ const L=layout(),v=$('sheet'),n=L.pages.length;SV.p=Math.max(0,Math.min(n-1,SV.p));
+ const K=Math.min(10,Math.max(4,Math.min(1900,($('sscr').clientWidth||400)*SV.z*Math.min(2,devicePixelRatio||1))/210));
+ v.width=Math.round(210*K);v.height=Math.round(297*K);const g=v.getContext('2d');g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,210,297);g.imageSmoothingQuality='high';
+ const m=new Map();(L.pages[SV.p]||[]).forEach((c,j)=>{if(!m.has(c)){const q=document.createElement('canvas');draw(q,c,Math.max(8,K*1.2));m.set(c,q)}const[x,y]=L.at(j);g.drawImage(m.get(c),x,y,L.w,L.h)});for(const q of m.values())q.width=q.height=0;
+ g.strokeStyle='#b7c4cf';g.lineWidth=.2;g.setLineDash([1.2,1.2]);for(let j=(L.pages[SV.p]||[]).length;j<L.per;j++){const[x,y]=L.at(j);g.strokeRect(x,y,L.w,L.h)}g.setLineDash([]); // 空位用虛線表示，不會印出來
+ const r=ruler(L);g.strokeStyle='#555';g.beginPath();[...marks(L),...(r?r.l:[])].forEach(a=>{g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3])});g.stroke();if(r){g.fillStyle='#444';g.textAlign='left';g.font='2.5px sans-serif';g.fillText('50 mm',r.t[0],r.t[1])}
+ v.style.width=SV.z*100+'%';v.setAttribute('aria-label',n?`列印第 ${SV.p+1} 頁預覽`:'空白版面預覽');$('spno').textContent=n?`${SV.p+1}／${n} 頁`:'0 頁';$('sprev').disabled=SV.p<1;$('snext').disabled=SV.p>=n-1;$('szo').disabled=SV.z<=1;$('szi').disabled=SV.z>=4;
+ $('gapv').textContent=L.gap+' mm';$('gapm').disabled=L.gap<=0;$('gapp').disabled=L.gap>=10;$('gaph').textContent=`每頁 ${L.per} 張`;
+ $('rul').hidden=!r;$('dl').disabled=!L.total;
  const q=st.cards.reduce((n,c)=>n+(c.copies?flags(c):0),0);
  $('info').textContent=L.total?`共 ${L.total} 張，A4 ${L.pages.length} 頁。${q?`還有 ${q} 項沒確認。`:''}`:'還沒設定份數，按 ＋ 或直接輸入數字。'}
 const flags=c=>[...c.left,...c.right].filter(x=>x.q).length+(c.nq?1:0);
@@ -358,6 +369,10 @@ let hist=[],last='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}
 function commit(){const j=JSON.stringify(st);if(j===last)return;if(last)hist.push(last);if(hist.length>60)hist.shift();last=j;$('undo').disabled=!hist.length;save()}
 const all=()=>{commit();ui()};
+const gapBy=d=>{st.gap=Math.max(0,Math.min(10,gapOf()+d));commit();sheet()};$('gapm').onclick=()=>gapBy(-.5);$('gapp').onclick=()=>gapBy(.5);
+$('sprev').onclick=()=>{SV.p--;sheet()};$('snext').onclick=()=>{SV.p++;sheet()};
+const szoom=d=>{const S=$('sscr'),x=(S.scrollLeft+S.clientWidth/2)/S.scrollWidth,y=(S.scrollTop+S.clientHeight/2)/S.scrollHeight;SV.z=Math.max(1,Math.min(4,SV.z+d));sheet();S.scrollTo(x*S.scrollWidth-S.clientWidth/2,y*S.scrollHeight-S.clientHeight/2)};$('szi').onclick=()=>szoom(.5);$('szo').onclick=()=>szoom(-.5);
+const sfull=on=>{$('pvw').classList.toggle('full',on);SV.z=1;document.body.style.overflow=on?'hidden':'';$('sfs').textContent=on?'關閉':'全螢幕';sheet()};$('sfs').onclick=()=>sfull(!$('pvw').classList.contains('full'));$('pvw').onkeydown=e=>{if(e.key=='Escape')sfull(false)};
 $('undo').onclick=()=>{commit();if(!hist.length)return;last=hist.pop();st=JSON.parse(last);save();ui()};
 
 /* ---------- 介面 ---------- */
@@ -722,9 +737,9 @@ async function makePDF(){
  for(const c of used){draw(cv,c,600/25.4);const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,rgb=new Uint8Array(cv.width*cv.height*3);for(let i=0,j=0;i<d.length;i+=4){rgb[j++]=d[i];rgb[j++]=d[i+1];rgb[j++]=d[i+2]}
   im.set(c,n);obj(n++,`/Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode`,await z(rgb))}
  cv.width=cv.height=1;const f=v=>(v*mm).toFixed(3),Y=y=>297-y,kids=[];
- for(const pg of L.pages){let s='';pg.forEach((c,j)=>{const x=L.x0+j%L.nx*L.w,y=L.y0+Math.floor(j/L.nx)*L.h;s+=`q ${f(L.w)} 0 0 ${f(L.h)} ${f(x)} ${f(Y(y+L.h))} cm /I${im.get(c)} Do Q\n`});
+ for(const pg of L.pages){let s='';pg.forEach((c,j)=>{const[x,y]=L.at(j);s+=`q ${f(L.w)} 0 0 ${f(L.h)} ${f(x)} ${f(Y(y+L.h))} cm /I${im.get(c)} Do Q\n`});
   s+='0.3 G 0.4 w\n'+marks(L).map(a=>`${f(a[0])} ${f(Y(a[1]))} m ${f(a[2])} ${f(Y(a[3]))} l S`).join('\n');
-  const y=L.y0+L.ny*L.h+7;if(y<291)s+=`\n${f(80)} ${f(Y(y))} m ${f(130)} ${f(Y(y))} l S ${f(80)} ${f(Y(y-1))} m ${f(80)} ${f(Y(y+1))} l S ${f(130)} ${f(Y(y-1))} m ${f(130)} ${f(Y(y+1))} l S BT 0.3 g /F 7 Tf ${f(102)} ${f(Y(y+3))} Td (50 mm) Tj ET`;
+  const r=ruler(L);if(r)s+='\n'+r.l.map(a=>`${f(a[0])} ${f(Y(a[1]))} m ${f(a[2])} ${f(Y(a[3]))} l S`).join('\n')+`\nBT 0.3 g /F 7 Tf ${f(r.t[0])} ${f(Y(r.t[1]))} Td (50 mm) Tj ET`;
   obj(n,'',enc.encode(s));obj(n+1,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${f(210)} ${f(297)}]/Contents ${n} 0 R/Resources<</Font<</F 3 0 R>>/XObject<<${[...new Set(pg)].map(c=>`/I${im.get(c)} ${im.get(c)} 0 R`).join('')}>>>>>>`);kids.push(n+1);n+=2}
  obj(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>');obj(2,`<</Type/Pages/Count ${kids.length}/Kids[${kids.map(k=>k+' 0 R').join(' ')}]>>`);obj(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
  const x=pos;put(`xref\n0 ${n}\n0000000000 65535 f \n`+Array.from({length:n-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
