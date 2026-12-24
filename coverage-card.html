@@ -165,10 +165,7 @@ const PAL={
  ns:{soft:1,head:'#0057a8',gold:'#f5a800',line:'#c3d3e2',none:'#8c9cab',y:['#fff1cc','#5e4200','#12304a','#f5a800'],r:['#d9e8f6','#003f7d','#12304a','#0057a8'],b:['#dff2fa','#0a526f','#12304a','#35a7d6'],g:['#dcf2e4','#005a34','#12304a','#00a651']},
  // 以下各款的 m 是版型；項目色一樣是 [底色, 項目字, 額度字, 色點]
  pill:{m:'pill',bg:'#eaf3fb',head:'#0057a8',edge:'#0057a8',none:'#8c9cab',y:['#f5a800','#33240a','#12304a','#f5a800'],r:['#0057a8','#fff','#12304a','#0057a8'],b:['#1b7fb0','#fff','#12304a','#35a7d6'],g:['#00823c','#fff','#12304a','#00a651']},
- line:{m:'line',bg:'#fff',head:'#0057a8',edge:'#b9cbdb',line:'#d8e3ec',none:'#8c9cab',y:['#fff','#7d5600','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0d6f9c','#12304a','#35a7d6'],g:['#fff','#007a36','#12304a','#00a651']},
- zebra:{m:'zebra',bg:'#fff',alt:'#e4f0fa',head:'#0057a8',edge:'#0057a8',line:'#8fb8da',none:'#8c9cab',y:['#fff','#0057a8','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0057a8','#12304a','#35a7d6'],g:['#fff','#0057a8','#12304a','#00a651']},
- deep:{head:'#005bab',line:'#0b3d6b',y:['#f5a800','#10243a','#7a5b00'],r:['#0b3d6b','#fff','#0b3d6b'],b:['#1f86d1','#fff','#0b3d6b'],g:['#3f9a35','#fff','#26701e']},
- old:{head:'#366092',line:'#000',y:['#ff0','#f00','#c98a00'],r:['#f00','#fff','#f00'],b:['#538dd5','#fff','#17375d'],g:['#5fd35f','#fff','#00933f']}};
+ zebra:{m:'zebra',bg:'#fff',alt:'#e4f0fa',head:'#0057a8',edge:'#0057a8',line:'#8fb8da',none:'#8c9cab',y:['#fff','#0057a8','#12304a','#f5a800'],r:['#fff','#0057a8','#12304a','#0057a8'],b:['#fff','#0057a8','#12304a','#35a7d6'],g:['#fff','#0057a8','#12304a','#00a651']}};
 const T=s=>s.split(' ').map(x=>({l:x.slice(1),v:'無',c:x[0]}));
 const R='r住院手術 r門診手術 b一般病房 b意外病房 b癌症病房 g骨折脫臼 g意外收據 g薪資補償';
 const TPL=[
@@ -209,7 +206,7 @@ const fill=(a,v)=>a.map((x,i)=>({...x,v:v[i]??'無'}));
 const nid=()=>Math.random().toString(36).slice(2,9);
 function blank(t,name=''){t=S.tpls()[t]||TPL[0];const cp=a=>typeof a=='string'?items(a):a.map(x=>({l:x.l,c:x.c,v:'無'}));return{id:nid(),name,left:cp(t.left),right:cp(t.right),copies:0}}
 const S={tpls:()=>st.mine?[...TPL,st.mine]:TPL};
-let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'pure',logo:'',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1,m6:1};
+let st={cards:[],sel:0,tpl:0,size:'90x54',cw:90,ch:54,pal:'frame',logo:'',rules:RULES,mine:null,m1:1,m2:1,m3:1,m4:1,m5:1,m6:1};
 function sample(){const c=blank(0,'王小明');c.sample=true;
  c.left=fill(c.left,['200萬','500萬','300萬','2單位','24萬/年','70萬','10萬美金+30萬','20萬']);
  c.right=fill(c.right,['1000~10萬','1000~10萬','3000元/日','5000元/日','6000元/日','5000~35萬','5萬+5萬','3萬/月']);return c}
@@ -220,10 +217,8 @@ const dim=()=>{const c=st.size=='c';const[a,b]=c?[+st.cw,+st.ch]:st.size.split('
 // 新版型 m:'mod'：姓名放大、項目靠左、額度靠右
 const CC={y:['#f5a800','#33240a','#12304a','#f5a800'],r:['#0057a8','#fff','#12304a','#0068b7'],b:['#1b7fb0','#fff','#12304a','#4db3dc'],g:['#00823c','#fff','#12304a','#5cb531']};
 Object.assign(PAL,{
- pure:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#5d7488',lab:'#48627a',val:'#0a4f93',none:'#9aa9b6',edge:'#c9d6e2',rule:['#f5a800','#8fbf21','#0068b7'],row:'line',line:'#dde6ed',...CC},
  frame:{m:'mod',bg:['#0b4f97','#0068b7','#1585c9'],name:'#fff',sub:'#cfe5f7',lab:'#33506a',val:'#0b2f52',none:'#9aa9b6',card:'#fff',row:'bar',...CC},
  gold:{m:'mod',bg:['#0a1c36','#12305a'],name:'#f0d08a',sub:'#c9b27c',lab:'#4b4a42',val:'#13294a',none:'#a3a094',card:'#fffdf7',cedge:'#d9b25f',row:'line',line:'#eadfc4',...CC},
- split:{m:'mod',bg:['#fff'],name:'#0a4f93',sub:'#5d7488',lab:'#33506a',val:'#0b2f52',none:'#9aa9b6',edge:'#c9d6e2',pan:['#e3f0fa','#e8f5e4'],row:'plain',...CC},
  ribbon:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#5d7488',lab:'#48627a',val:'#12304a',none:'#9aa9b6',edge:'#c9d6e2',rib:['#f5a800','#5cb531','#0068b7'],row:'zebra',alt:'#eff5fa',...CC}});
 const LOGO=new Image;LOGO.src='data:image/png;base64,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';LOGO.onload=()=>{if(st.logo)paint()};
 function round(g,x,y,w,h,r,col){g.fillStyle=col;g.beginPath();r=Math.min(r,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
@@ -263,15 +258,10 @@ function drawMod(g,c,P,W,H,n){
 }
 Object.assign(PAL,{
  mist:{m:'mod',bg:['#dceaf6','#eef5fb'],name:'#0f3a66',sub:'#5b7a97',lab:'#3f5a74',val:'#0f3a66',none:'#a3b1be',card:'#fff',bare:1,row:'bar',...CC},
- bay:{m:'mod',bg:['#00518f','#0089a8','#3bb4a4'],name:'#fff',sub:'#d5f0f0',lab:'#36566a',val:'#063f63',none:'#9aa9b6',card:'#fff',row:'line',line:'#dcebee',...CC},
- sky:{m:'mod',bg:['#fff'],band:['#0b5cab','#2a8fd6'],name:'#fff',sub:'#e2f2fd',lab:'#41607a',val:'#0c4c86',none:'#9aa9b6',edge:'#b9d6ea',row:'zebra',alt:'#edf6fd',...CC},
  hill:{m:'mod',bg:['#fff'],band:['#0060ad','#0a7fb0','#2f9a55','#3f8f35'],under:'#f2c200',name:'#fff',sub:'#dcebf7',lab:'#41607a',val:'#0b2f52',none:'#9aa9b6',edge:'#c3d6e2',row:'bar',...CC},
  slate:{m:'mod',bg:['#fff'],band:['#2c3e50'],under:'#f5a800',name:'#fff',sub:'#c3ced8',lab:'#55636f',val:'#005bab',none:'#a7afb6',edge:'#c8d0d6',row:'line',line:'#e4e8eb',...CC},
- coral:{m:'mod',bg:['#fff'],band:['#1f3f86','#2f5cb8'],under:'#ff7a59',name:'#fff',sub:'#d3def5',lab:'#4b5b7c',val:'#1f3f86',none:'#a4adbf',edge:'#c5cfe4',row:'zebra',alt:'#f1f4fb',...CC},
- duo:{m:'mod',bg:['#fff'],name:'#0057a8',sub:'#5d7488',lab:'#3b5269',val:'#0b2f52',none:'#9aa9b6',edge:'#cfdce7',pan:['#e2effb','#fff3d6'],row:'plain',...CC},
- vivid:{m:'mod',bg:['#fff'],name:'#14304a',sub:'#6b8093',lab:'#4a6076',val:0,none:'#a3b1be',edge:'#cfdce7',rule:['#0068b7','#35a7d6','#5cb531','#f5a800'],row:'zebra',alt:'#f4f7fa',vc:{y:'#b06f00',r:'#0057a8',b:'#0b7fa8',g:'#2f8a2a'},...CC},
- iris:{m:'mod',bg:['#3f57b5','#5a78d0','#7fb0ea'],name:'#fff',sub:'#e3e9fb',lab:'#4a5478',val:'#2b3f91',none:'#a4adbf',card:'#fff',row:'bar',...CC}});
-const LOOK={pure:'典雅白',frame:'藍框卡',gold:'墨藍金框',split:'雙欄',ribbon:'彩帶',mist:'晨霧藍',bay:'海灣藍綠',sky:'晴空藍',hill:'山景漸層',slate:'石墨藍',coral:'靛藍珊瑚',duo:'藍黃雙欄',vivid:'彩色數字',iris:'紫藍',ns:'柔和',pill:'膠囊',line:'簡約白',zebra:'藍橫紋',deep:'濃色',old:'原本配色'};
+ duo:{m:'mod',bg:['#fff'],name:'#0057a8',sub:'#5d7488',lab:'#3b5269',val:'#0b2f52',none:'#9aa9b6',edge:'#cfdce7',pan:['#e2effb','#fff3d6'],row:'plain',...CC}});
+const LOOK={mist:'晨霧藍',ribbon:'彩帶',frame:'藍框卡',gold:'墨藍金框',hill:'山景漸層',slate:'石墨藍',duo:'藍黃雙欄',ns:'柔和',pill:'膠囊',zebra:'藍橫紋'};
 const FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 function draw(cv,c,k,look){
  const[W,H]=dim(),P=PAL[look||st.pal]||PAL.ns,n=Math.max(c.left.length,c.right.length,1);
@@ -294,9 +284,6 @@ function draw(cv,c,k,look){
   g.fillStyle=P.bg;g.fillRect(0,0,W,H);
   if(m=='pill'){g.fillStyle=P.head;g.fillRect(0,0,W,rh);head('#fff',true);const q=rh*.09;
    cell((it,x,y,w,i,p)=>{box(x+1,y+q,w-2,rh-2*q,rh,'#fff');box(x+1,y+q,lw+.4,rh-2*q,rh,p[0]);txt(it.l,x+1.4,y,lw-.4,rh,p[1],3.4,1);val(it,x+lw+1.4,y,w-lw-2.6,p)})}
-  else if(m=='line'){head(P.head,false);tri(rh-.5,.7);
-   for(let i=2;i<=n;i++)rule(2,rh*i,W-2,rh*i,P.line,.16);rule(hw,rh+1.2,hw,rh*(n+(lone?0:1))-1.2,P.line,.16);
-   cell((it,x,y,w,i,p)=>{g.fillStyle=p[3];g.beginPath();g.arc(x+2.7,y+rh/2,.75,0,7);g.fill();txt(it.l,x+3.6,y,lw-2.4,rh,p[1],3.5,1);val(it,x+lw+1,y,w-lw-1.4,p)})}
   else{for(let i=0;i<n;i++)if(i%2==0){g.fillStyle=P.alt;g.fillRect(0,rh*(i+1),W,rh)}
    g.fillStyle=P.head;g.fillRect(0,0,W,rh);head('#fff',true);rule(hw,rh,hw,rh*(n+(lone?0:1)),P.line,.22);
    cell((it,x,y,w,i,p)=>{txt(it.l,x+.8,y,lw,rh,p[1],3.5,1);val(it,x+lw+.8,y,w-lw-1.4,p)})}
@@ -738,7 +725,7 @@ function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}
  if(s&&!s.m6){if(s.rules&&!s.rules.includes('癌症一次金：'))s.rules+='\n'+RULES.split('\n').find(l=>l.startsWith('癌症一次金：'));s.m6=1}
  if(s&&!s.m5){for(const c of s.cards||[])c.copies=0;s.m5=1} // 份數改從 0 開始
  if(s?.cards?.length)st={...st,...s};else st.cards=[sample()];if(st.logo===true)st.logo='mono';
- if(!LOOK[st.pal])st.pal='pure'; // 款式已移除時改用典雅白
+ if(!LOOK[st.pal])st.pal='frame'; // 款式已移除時改用藍框卡
  last=JSON.stringify(st);ui()}
 window.claude?.hot?.snapshot?.(()=>({st}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
