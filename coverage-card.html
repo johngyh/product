@@ -56,7 +56,7 @@ label>span{display:block;font-size:14px;color:var(--soft)}
   </div>
   <div id="stat" role="status" hidden><span id="msg"></span>
    <form id="pwf" hidden><label><span style="color:#4a6175">這份 PDF 有密碼（只在這台裝置上解鎖用，不會儲存）</span><input id="pw" type="password" autocomplete="off" style="border-color:#005bab"></label><button style="margin-top:8px">解鎖</button></form>
-   <div><button id="stop" hidden>停止</button></div></div>
+   <div><button id="stop" hidden>停止</button><button id="again" hidden>再試一次</button></div></div>
  </div>
  <div><div id="cards" aria-label="客戶"></div><canvas id="big" role="img" aria-label="保障卡預覽"></canvas>
   <small id="smp" style="display:block;margin-top:10px">這張是虛構的範例，上傳第一份檔案後會自動移除。</small></div>
@@ -272,24 +272,83 @@ $('rules').onchange=()=>{st.rules=$('rules').value;commit()};$('rrs').onclick=()
 const lib=(u,g)=>window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>{const s=mk('script',{src:u,onload:()=>ok(window[g]),onerror:()=>no({say:'讀檔元件載入失敗，請檢查網路後再試一次。'})});document.head.append(s)});
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 let ctl=null;
-const say=(t,run)=>{$('stat').hidden=false;$('msg').textContent=t;$('stop').hidden=!run};
+const say=(t,run)=>{$('stat').hidden=false;$('msg').textContent=t;$('stop').hidden=!run;$('again').hidden=true};
 const live=()=>{if(ctl.signal.aborted)throw{code:'cancelled'}};
-const blob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+const blob=async c=>{let b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+ if(!b){const v=mk('canvas',{width:c.width/2,height:c.height/2});v.getContext('2d').drawImage(c,0,0,v.width,v.height);b=await new Promise(r=>v.toBlob(r,'image/jpeg',.88));free(v)}
+ if(!b)throw{say:'圖片太大，手機記憶體不夠。請分次上傳，或改用截圖。'};return b};
+const free=c=>{c.width=c.height=0}; // iPhone 的畫布記憶體有限，用完就釋放
 class CM{async fetch({name}){const b=window.CMAPS?.[name];if(!b)throw Error('cmap '+name);return{cMapData:Uint8Array.from(atob(b),x=>x.charCodeAt(0)),compressionType:1}}}
+/* ---------- 南山「生命保障表」：PDF 每格位置固定，直接按座標讀，不經過 Claude ---------- */
+// [欄位, 數字右緣 x, 由上往下 y]，單位 pt，A4
+const SLOT=[['一般身故',271.8,99],['一般意外身故',271.8,115],['癌症身故',271.8,129],['水上大眾運輸意外身故',535.7,99],['陸地大眾運輸意外身故',535.7,115],['航空大眾運輸意外身故',535.7,129],['保單價值',271.8,169],['還本金/滿期金',535.7,169],
+['疾病住院合計',316,188],['住院日額(A)',196,226],['加護病房日額(A)',196,258],['出院療養(A)',196,274],['住院前後門診(A)',196,289],['緊急運送保險金',196,304],['急診保險金',196,320],['住院關懷保險金(A)',196,336],['安寧病房醫療',196,352],
+['住院日額(B)',378.3,225],['加護病房日額(B)',378.3,254],['出院療養(B)',378.3,272],['住院前後門診(B)',378.3,288],['住院關懷保險金(B)',378.3,304],['法定傳染病住院關懷保險金',378.3,336],['安寧療護一次性',378.3,353],
+['住院病房費限額(E)',541.4,225],['醫療雜費限額',541.4,240],['手術保險金限額',541.4,253],['住院醫療及雜費/手術限額',541.4,276],['住院前後門診限額',541.4,290],['門診手術費用限額',541.4,306],
+['重度重大疾病',539.9,332],['輕度重大疾病',539.9,348],['特定(重大)傷病',539.9,365],['特定疾病保險金',539.9,381],['重大傷病保險金',539.9,397],['100%精選傷病保險金',539.9,416],
+['門診手術醫療',196.9,385],['住院手術醫療',196.9,402],['重大手術醫療',196.9,418],['長期照顧一次保險金',378.3,390],['長期照顧分期保險金(每年)',378.3,413],
+['意外住院合計',307.7,436],['意外傷害醫療限額',285.6,448],['意外住院日額(C)',285.6,463],['意外失能',285.6,479],['意外重大燒燙傷',285.6,494],['意外骨折保險金',285.6,509],['意外手術醫療',285.6,524],
+['意外1~6級傷害失能補償(每月)',536.1,448],['長期喪失工作能力(每月)',536.1,463],['水上大眾運輸意外失能',536.1,479],['陸地大眾運輸意外失能',536.1,494],['航空大眾運輸意外失能',536.1,509],
+['癌症住院合計',307.7,545],['首次罹患癌症(重度)',285.6,558],['首次罹患原位癌(初期)',285.6,573],['首次罹患輕度癌症',285.6,588],['首次罹患特定癌症疾病',285.6,603],['癌症門診醫療',285.6,617],['癌症住院日額(D)',285.6,632],['癌症門診切除手術醫療',285.6,647],['癌症住院手術醫療',285.6,662],
+['癌症出院療養',536,558],['白血病骨髓或幹細胞移植',536,573],['惡性淋巴瘤骨髓或幹細胞移植',536,588],['癌症放射線治療',536,603],['癌症化學治療',536,617],['癌症乳房重建手術',536,632],['癌症義肢裝設',536,647],['癌症義齒裝設',536,662],
+['失能扶助金',227,699],['失能扶助金(每月)',227,714],['失能保險金',471,699],['失能復健補償金',471,714]];
+const NUM=/^[\d,]+(\.\d+)?(\s*~\s*[\d,]+(\.\d+)?)?$/;
+function lifeTable(it){const all=it.map(i=>i.s).join('');if(!/\(新台幣\)/.test(all)||!/保單健檢報表說明/.test(all)||/保障明細表/.test(all))return null;
+ const t={};let bad=0,n=0;for(const i of it){if(i.y>725||!NUM.test(i.s))continue;let b=null,bd=99;for(const q of SLOT){const dx=Math.abs(q[1]-i.r),dy=Math.abs(q[2]-i.y);if(dx<9&&dy<8.5&&dy<bd){b=q;bd=dy}}if(!b||t[b[0]])bad++;else{t[b[0]]=i.s;n++}}
+ return n>=3&&!bad?{name:it.filter(i=>i.y<55&&/[\u4e00-\u9fff]/.test(i.s)).map(i=>i.s).join('').replace(/先生|女士|小姐|\s/g,''),t}:null}
+// 保單明細表：險種名稱與保額
+// 同一行相鄰的文字併起來（數字與單位常是不同字型、分成兩段）
+function join(it){const o=[];for(const i of[...it].sort((a,b)=>Math.abs(a.y-b.y)>3?a.y-b.y:a.x-b.x)){const l=o.at(-1);if(l&&Math.abs(l.y-i.y)<=3&&i.x>=l.x&&i.x-l.r<2.5){l.s+=i.s;l.r=i.r}else o.push({...i})}return o}
+function policies(it){it=join(it);if(!/保單明細表|險種代碼/.test(it.map(i=>i.s).join('')))return[];
+ return it.filter(i=>i.x>270&&i.r<360&&/^[\d.,]+\s*(單位|萬元|百元|計劃|份|元|千元|萬美元|美元)/.test(i.s)).map(a=>({n:it.filter(i=>i.x>38&&i.x<245&&Math.abs(i.y-a.y)<12).sort((p,q)=>Math.abs(p.y-q.y)>4?p.y-q.y:p.x-q.x).map(i=>i.s).join('').replace(/\s+/g,' ').trim(),a:a.s.trim()}))}
+function weekly(it){const l=it.find(i=>i.s.includes('完全喪失工作能力'));if(!l||!it.some(i=>i.s.trim()=='合計'))return'';const v=it.filter(i=>i.x>l.r&&Math.abs(i.y-l.y)<5&&NUM.test(i.s)).sort((a,b)=>b.r-a.r)[0];return v?v.s:''}
+const pv=v=>{const a=String(v??'').replace(/[,\s元]/g,'').split('~').map(Number);return a.length&&a.every(x=>x>0)?a:null};
+const cutn=n=>n>=1e6?Math.floor(n/1e4):Math.floor(n/1e3+1e-9)/10; // 萬以下無條件捨去，不高報
+function amt(v,day){const a=pv(v);if(!a)return'';if(day)return a.join('~')+'元/日';const[l,h]=[a[0],a[a.length-1]];
+ if(a.length<2)return h>=1e4?cutn(h)+'萬':h+'元';return h<1e4?`${l}~${h}元`:l<1e4?`${l}~${cutn(h)}萬`:`${cutn(l)}~${cutn(h)}萬`}
+function fromTable(name,t,pol,wk){
+ const c=blank(st.tpl,str(name,20)),F={},src=(k,u)=>t[k]?`保障表「${k}」${t[k]}${u||''}`:'',set=(l,v,n,q)=>{if(v)F[l]={v,n,q}};
+ const S1=(l,k,day)=>set(l,amt(t[k],day),src(k));
+ S1('壽險','一般身故');S1('意外身故','一般意外身故');S1('意外險','一般意外身故');S1('癌症身故','癌症身故');
+ S1('一般病房','疾病住院合計',1);S1('意外病房','意外住院合計',1);S1('癌症病房','癌症住院合計',1);S1('癌症住院','癌症住院合計',1);
+ S1('住院手術','住院手術醫療');S1('手術','住院手術醫療');S1('門診手術','門診手術醫療');
+ for(const l of['實支實付','住院收據','雜費','實支實付1'])S1(l,'醫療雜費限額');
+ S1('意外收據','意外傷害醫療限額');S1('意外醫療','意外傷害醫療限額');S1('骨折脫臼','意外骨折保險金');S1('骨折手術','意外手術醫療');
+ S1('精選傷病','100%精選傷病保險金');S1('特定傷病','特定(重大)傷病');S1('重大疾病','重度重大疾病');S1('重大疾病險','重度重大疾病');S1('重大傷病險','重大傷病保險金');
+ if(F.實支實付1&&pv(t['醫療雜費限額']).length>1){F.實支實付1.q=1;F.實支實付2={v:'待確認',n:'保障表只列合併的範圍，沒有分張額度',q:1}}
+ const ca=pol.filter(x=>/癌/.test(x.n)&&/單位/.test(x.a)),cu=ca.reduce((n,x)=>n+parseFloat(x.a),0);
+ for(const l of['癌症險','癌險'])if(cu)set(l,num(cu)+'單位',ca.map(x=>`${x.n} ${x.a}`).join(' ＋ '));else if(t['首次罹患癌症(重度)'])set(l,amt(t['首次罹患癌症(重度)']),src('首次罹患癌症(重度)')+'，檔案沒有單位數',1);
+ const cr=pol.filter(x=>/重大傷病/.test(x.n)&&/^[\d.,]+\s*萬元/.test(x.a)),cs=cr.reduce((n,x)=>n+parseFloat(x.a.replace(/,/g,''))*1e4,0);
+ if(cs){const now=pv(t['重大傷病保險金'])?.at(-1)||0;for(const l of['重大傷病險','重大傷病卡'])set(l,cutn(cs)+'萬',`${cr.map(x=>`${x.n} 保額 ${x.a}`).join(' ＋ ')}${now==cs?'':`；保障表目前列 ${t['重大傷病保險金']||'空白'}，兩個數字不同，請確認要寫哪個`}`,now!=cs)}
+ const y=amt(t['長期照顧分期保險金(每年)']),o=amt(t['長期照顧一次保險金']);set('長期照護',y?y+'/年':o,[src('長期照顧分期保險金(每年)'),src('長期照顧一次保險金')].filter(Boolean).join('、'));
+ const dm=amt(t['失能扶助金(每月)']);set('失能險',dm?dm+'/月':amt(t['失能扶助金'])||amt(t['失能保險金']),[src('失能扶助金(每月)'),src('失能扶助金'),src('失能保險金')].filter(Boolean).join('、'));
+ const w=pv(wk)?.[0],lo=t['長期喪失工作能力(每月)'],inj=t['意外1~6級傷害失能補償(每月)'];
+ if(w)set('薪資補償',cutn(w*4)+'萬/月',`完全喪失工作能力每週 ${wk} × 4 週${lo?`；另有長期喪失工作能力每月 ${lo}`:''}${inj?`、1~6 級失能補償每月 ${inj}`:''}`,1);
+ else if(lo||inj)set('薪資補償',amt(lo||inj)+'/月',[src('長期喪失工作能力(每月)'),src('意外1~6級傷害失能補償(每月)')].filter(Boolean).join('、'),1);
+ const main=[...c.left,...c.right],has=l=>main.some(x=>x.l==l);
+ for(const x of main){const f=F[x.l];if(f){x.v=f.v;x.n=f.n;if(f.q)x.q=1}else if(COL[x.l]){x.v='無';x.z=1}else{x.v='待確認';x.n='這是你自訂的項目，報表沒有對應的欄位';x.q=1}}
+ c.extra=['特定傷病','重大傷病險','失能險'].filter(l=>F[l]&&!has(l)&&!(l=='重大傷病險'&&has('重大傷病卡'))).map(l=>({l,v:F[l].v,n:F[l].n}));return c}
 async function pdf(f,out){
  const P=await lib(CDN+'pdf.js/3.11.174/pdf.min.js','pdfjsLib');P.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+ await lib(P.GlobalWorkerOptions.workerSrc,'pdfjsWorker'); // 直接載入，不開背景 Worker：手機瀏覽器在框架裡開 Worker 不穩定
+
  const task=P.getDocument({data:await f.arrayBuffer(),CMapReaderFactory:CM,cMapUrl:'x/',cMapPacked:true,useWorkerFetch:false,isEvalSupported:false});
  const kill=()=>task.destroy();ctl.signal.addEventListener('abort',kill);
  task.onPassword=(cb,why)=>{say(`「${f.name}」${why==2?'密碼不對，請再試一次。':'需要密碼才能打開。'}`,1);$('pwf').hidden=false;$('pw').value='';$('pw').focus();
   $('pwf').onsubmit=e=>{e.preventDefault();const v=$('pw').value;$('pw').value='';$('pwf').hidden=true;cb(v)}};
- let d;try{d=await task.promise}catch(e){live();throw{say:`「${f.name}」打不開，檔案可能損壞。`}}
+ let d;try{d=await task.promise}catch(e){live();throw{say:`「${f.name}」打不開，檔案可能損壞。`,why:e}}
+ const own={text:[],pics:[]};let life=null,wk='';const pol=[];
  for(let n=1;n<=d.numPages;n++){live();say(`正在讀「${f.name}」第 ${n}／${d.numPages} 頁`,1);
   const p=await d.getPage(n),t=await p.getTextContent(),ls=[];
+  const H=p.view[3],it=t.items.filter(i=>i.str.trim()).map(i=>({s:i.str.trim(),x:i.transform[4],r:i.transform[4]+i.width,y:H-i.transform[5]-i.height*.36}));
+  life=life||lifeTable(it);pol.push(...policies(it));wk=wk||weekly(it);
   for(const i of t.items){if(!i.str.trim())continue;const y=i.transform[5],x=i.transform[4];let l=ls.find(q=>Math.abs(q.y-y)<3);if(!l)ls.push(l={y,a:[]});l.a.push([x,i.str,i.width])}
   const s=ls.sort((a,b)=>b.y-a.y).map(l=>{let e=null;return l.a.sort((a,b)=>a[0]-b[0]).map(([x,s,w])=>{const g=e==null?'':x-e>12?' | ':x-e>1.5?' ':'';e=x+w;return g+s}).join('')}).join('\n');
-  out.text.push(`【${f.name} 第${n}頁】\n${s}`);
-  if(out.pics.length<60)out.pics.push({n:`${f.name} 第${n}頁`,scan:s.replace(/\s/g,'').length<40,async make(){const v=p.getViewport({scale:1}),k=Math.min(4,1700/Math.max(v.width,v.height)),q=p.getViewport({scale:k}),c=mk('canvas',{width:q.width,height:q.height});await p.render({canvasContext:c.getContext('2d'),viewport:q}).promise;return c}});
+  own.text.push(`【${f.name} 第${n}頁】\n${s}`);
+  if(out.pics.length+own.pics.length<60)own.pics.push({n:`${f.name} 第${n}頁`,scan:s.replace(/\s/g,'').length<40,async make(){const v=p.getViewport({scale:1}),k=Math.min(4,1700/Math.max(v.width,v.height)),q=p.getViewport({scale:k}),c=mk('canvas',{width:q.width,height:q.height});await p.render({canvasContext:c.getContext('2d'),viewport:q}).promise;return c}});
   else out.over=1}
+ if(life){out.life.push(fromTable(life.name,life.t,pol,wk));return}
+ out.text.push(...own.text);out.pics.push(...own.pics);
 }
 // 舊保障卡 Excel：標題「○○○ 保障卡」，下面四欄是項目、額度、項目、額度，直接照抄，不經過 Claude
 const COL=Object.fromEntries(TPL.flatMap(t=>T(t.left+' '+t.right)).concat(T(MORE)).map(x=>[x.l,x.c]));
@@ -306,7 +365,7 @@ async function read(f,out){
  if(/^html?$/.test(e)){const d=new DOMParser().parseFromString(await f.text(),'text/html'),js=[...d.querySelectorAll('script:not([src])')].map(s=>s.textContent).join('\n').slice(0,20000);d.querySelectorAll('script,style').forEach(x=>x.remove());d.querySelectorAll('td,th').forEach(x=>x.append(' | '));d.querySelectorAll('tr,p,div,li,h1,h2,h3,h4').forEach(x=>x.append('\n'));
   out.text.push(`【${f.name}】\n${d.body.textContent.replace(/[ \t]+/g,' ').replace(/(\s*\n)+/g,'\n')}\n（網頁內的資料程式碼）\n${js}`);return}
  if(/^(csv|txt|md)$/.test(e)){let s=await f.arrayBuffer();try{s=new TextDecoder('utf-8',{fatal:true}).decode(s)}catch{s=new TextDecoder('big5').decode(s)}out.text.push(`【${f.name}】\n${s}`);return}
- if(f.type.startsWith('image/')||/^(jpe?g|png|webp|heic)$/.test(e)){out.pics.push({n:f.name,scan:true,async make(){let b;try{b=await createImageBitmap(f)}catch{throw{say:`「${f.name}」這種圖片格式讀不了，請改用 JPG 或截圖。`}}const k=Math.min(1,2600/Math.min(b.width,b.height)/1.4,8000/Math.max(b.width,b.height)),c=mk('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c}});return}
+ if(f.type.startsWith('image/')||/^(jpe?g|png|webp|heic)$/.test(e)){out.pics.push({n:f.name,scan:true,async make(){let b;try{b=await createImageBitmap(f)}catch{throw{say:`「${f.name}」這種圖片格式讀不了，請改用 JPG 或截圖。`}}const k=Math.min(1,2600/Math.min(b.width,b.height)/1.4,8000/Math.max(b.width,b.height)),c=mk('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return c}});return}
  throw{say:`「${f.name}」這種格式讀不了。請改用 PDF、圖片、Excel 或 HTML。`}}
 // 長圖切段，避免字太小
 function cut(c,n){if(n<2)return[c];const h=Math.ceil(c.height/n),o=Math.round(h*.06);return Array.from({length:n},(_,i)=>{const y=Math.max(0,i*h-o),hh=Math.min(c.height-y,h+2*o),v=mk('canvas',{width:c.width,height:hh});v.getContext('2d').drawImage(c,0,-y);return v})}
@@ -329,6 +388,7 @@ ${st.rules}
 - 如果檔案本身已經有彙總好的保障額度，優先採用並註明；和明細對不上時用 "unsure" 並說明兩個數字。
 - 任何判斷空間大的項目，把 check 設為 true。
 - extras：檔案裡有、但不在卡片項目裡的重要保障，最多 5 個。
+- 特別注意：如果看到南山人壽的「生命保障表」（有壽險保障、醫療保障、意外傷害、癌症醫療等區塊），該被保險人不要回傳 items，改回傳 "table"：把有數字的格子照抄，例如 {"一般身故":"2,000,000","疾病住院合計":"6,000~9,000"}，空白的格子不要寫。欄位名稱只能用：${SLOT.map(q=>q[0]).join('、')}。A、B、C、D、E 是表上住院日額各欄的代號，三個「合計」是藍字那幾行。數字逐字照抄，不要換算，也不要把上下列看錯。若同時看得到「保單明細表」，另外回傳 "policies":[{"n":"險種名稱","a":"保額，含單位，例如 1單位、50萬元"}]。
 - 不要輸出身分證字號、生日、地址或保單號碼。
 
 只回傳 JSON，格式：
@@ -355,31 +415,38 @@ function toCard(p){const c=blank(st.tpl,str(p.name,20));const by=new Map((Array.
  c.extra=more.concat((Array.isArray(p.extras)?p.extras:[]).slice(0,5).map(x=>({l:str(x?.label,12),v:str(x?.value,30),n:str(x?.note)})).filter(x=>x.l&&!more.some(y=>y.l==x.l)));c.warn=str(p.warning);return c}
 
 const ERR={not_granted:'還沒允許這個頁面使用 Claude，所以沒辦法自動抓額度。重新整理後再試一次並按允許，或先手動填寫。',rate_limited:'Claude 目前用量已達上限，請晚點再試。',session_expired:'登入已過期，請重新登入 Claude。',prompt_too_large:'檔案內容太長，請分批上傳。',refused:'Claude 沒辦法處理這份檔案，請改用手動填寫。',invalid_json:'這次整理的結果不完整，請再上傳一次，或減少一次上傳的檔案。',image_rejected:'有圖片讀不了，請改用較清楚的 JPG 或截圖。',images_unavailable:'目前這個畫面不能傳圖片，請改用有文字的 PDF 或 Excel。',sampling_disabled:'這個帳號目前不能在頁面裡使用 Claude。'};
-async function go(files){
- files=[...files];if(!files.length||ctl)return;ctl=new AbortController();$('pick').disabled=true;const warn=[];
+let kept=[];
+async function go(files,plain){
+ files=[...files];if(!files.length||ctl)return;kept=files;ctl=new AbortController();$('pick').disabled=true;let stage='讀取檔案',sent=0;const warn=[];
  try{
   say('準備讀取檔案',1);const sample=window.claude?await claude.use('sample'):null;live();
-  const out={text:[],pics:[],cards:[]};for(const f of files){say(`正在讀「${f.name}」`,1);await read(f,out);live()}
+  const out={text:[],pics:[],cards:[],life:[]};for(const f of files){say(`正在讀「${f.name}」`,1);await read(f,out);live()}
   if(out.cards.length){drop0();const at=st.cards.length,ks=out.cards.map(x=>x.k),dup=[...new Set(ks.map(k=>k.name).filter((n,i,a)=>a.indexOf(n)!=i))];st.cards.push(...ks);st.sel=at;open='';all();
    const t=`從舊的保障卡 Excel 匯入 ${ks.length} 張不同的卡，份數照原檔。${dup.length?`\n同名但內容不同，請確認姓名：${dup.join('、')}。`:''}`;
    if(!out.text.length&&!out.pics.length){say(t);return}warn.push(t)}
-  if(!sample)throw{say:window.claude?'自動抓額度要在 Claude 裡開啟這個頁面並登入才能用。現在可以先手動填寫。':'這份檔案不是保障卡格式。從保單自動抓額度，請改用 Claude 裡的版本，或先手動填寫。'};
+  if(out.life.length){drop0();const at=st.cards.length;st.cards.push(...out.life);st.sel=at;open='';all();
+   const t=`從南山保單健診報表做好 ${out.life.length} 張卡：${out.life.map(c=>c.name||'未命名').join('、')}。請往下核對黃底的項目。`;
+   if(!out.text.length&&!out.pics.length){say([...warn,t].join('\n'));return}warn.push(t+'其他檔案會另外做卡，同一位客戶請自行合併。')}
+  if(!sample)throw{say:window.claude?'自動抓額度要在 Claude 裡開啟這個頁面並登入才能用。現在可以先手動填寫。':'這份檔案不是南山保單健診 PDF，也不是保障卡 Excel。請改用 Claude 裡的版本，或先手動填寫。'};
   if(out.over)warn.push('頁數很多，60 頁以後只讀文字，沒看圖。');
   let text=out.text.join('\n\n').replace(/[A-Z][12]\d{8}/g,'（身分證字號）');if(text.length>68000){text=text.slice(0,68000);warn.push('檔案太長，後面的內容沒有讀到，建議分批上傳。')}
-  const lim=(await sample.limits().catch(()=>null))?.images,max=lim?.maxCount||0;
+  const lim=(await sample.limits().catch(()=>null))?.images,max=lim?.maxCount||0;stage='處理圖片';
   let scans=out.pics.filter(p=>p.scan),rest=out.pics.filter(p=>!p.scan);const imgs=[],names=[];
   if(scans.length&&!max)throw{code:'images_unavailable'};
   if(scans.length>max){warn.push(`掃描頁或圖片超過一次能看的 ${max} 張，這些沒讀到：${scans.slice(max).map(p=>p.n).join('、')}。請分批上傳。`);scans=scans.slice(0,max)}
-  const add=async(p,parts)=>{live();const c=await p.make(),v=cut(c,parts);for(let i=0;i<v.length;i++){imgs.push(await blob(v[i]));names.push(p.n+(v.length>1?`（${i+1}/${v.length} 段）`:''))}};
+  const add=async(p,parts)=>{live();const c=await p.make(),v=cut(c,parts);for(let i=0;i<v.length;i++){imgs.push(await blob(v[i]));free(v[i]);names.push(p.n+(v.length>1?`（${i+1}/${v.length} 段）`:''))}free(c)};
   for(let i=0;i<scans.length;i++){say(`正在處理圖片 ${i+1}／${scans.length}`,1);const spare=max-imgs.length-(scans.length-i-1);live();const c=await scans[i].make(),want=c.height>c.width*2.4?Math.ceil(c.height/c.width/1.4):c.height*c.width>1.6e6?2:1;await add({n:scans[i].n,make:async()=>c},Math.max(1,Math.min(want,spare)))}
-  for(const p of rest){if(imgs.length>=max)break;await add(p,1)}
+  if(plain)rest=[];for(const p of rest.slice(0,6)){if(imgs.length>=max)break;await add(p,1)}
   if(!text.replace(/【.*?】/g,'').trim()&&!imgs.length)throw{say:'檔案裡沒有讀到內容。'};
   const tp=blank(st.tpl),labels=[...tp.left,...tp.right].map(x=>x.l),t0=Date.now(),msg=()=>say(`Claude 正在整理額度，已經 ${Math.round((Date.now()-t0)/1000)} 秒。保單多時可能要一兩分鐘。`,1);msg();const tick=setInterval(msg,1000);
-  let r;try{r=await sample.json(prompt(labels,T(MORE).map(x=>x.l).filter(l=>!labels.includes(l)),text,names),{signal:ctl.signal,modelTier:'complex',cache:false,...(imgs.length?{images:imgs}:{})})}finally{clearInterval(tick)}
+  stage='Claude 整理額度';sent=imgs.length;
+  let r;try{r=await sample.json(prompt(labels,T(MORE).map(x=>x.l).filter(l=>!labels.includes(l)),text,names),{signal:ctl.signal,modelTier:plain?'default':'complex',cache:false,...(imgs.length?{images:imgs}:{})})}finally{clearInterval(tick)}
   const ps=Array.isArray(r?.people)?r.people.filter(p=>p&&typeof p=='object'):[];if(!ps.length)throw{say:'檔案裡找不到被保險人的保障資料，請確認是不是選對檔案。'};
-  drop0();const at=st.cards.length;for(const p of ps){const c=toCard(p);if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');st.cards.push(c)}st.sel=at;open='';all();
+  drop0();const at=st.cards.length;for(const p of ps){const tb=p.table&&typeof p.table=='object'&&Object.keys(p.table).length,c=tb?fromTable(p.name,p.table,(Array.isArray(p.policies)?p.policies:[]).map(x=>({n:str(x?.n,60),a:str(x?.a,20)})),''):toCard(p);if(tb){c.warn='這是從圖片讀的，請和原表對一次數字。有 PDF 的話直接上傳 PDF 更準。';if(p.warning)c.warn+=str(p.warning)}if(warn.length)c.warn=[c.warn,...warn].filter(Boolean).join(' ');st.cards.push(c)}st.sel=at;open='';all();
   say(`做好 ${ps.length} 張卡：${ps.map(p=>str(p.name,20)||'未命名').join('、')}。請往下核對額度。${warn.length?'\n'+warn.join('\n'):''}`);
- }catch(e){if(e?.code=='cancelled'||ctl.signal.aborted)say('已停止。');else{console.error(e);say(e?.say||ERR[e?.code]||'讀取沒有成功，請再試一次。')}}
+ }catch(e){if(e?.code=='cancelled'||ctl.signal.aborted)say('已停止。');else{console.error(e);const w=e?.why||e,d=[w?.code,w?.name,w?.message].filter(x=>typeof x=='string'&&x).join('：').slice(0,200);
+   const t=e?.say||ERR[e?.code]||(/NotReadable|NotFound/.test(e?.name)?'手機拿不到這個檔案的內容，可能還在 iCloud 沒下載完。請先在「檔案」App 點開一次再上傳。':/password/i.test(e?.message)?'這份 Excel 有密碼，請先另存成沒有密碼的檔案。':`在「${stage}」這一步中斷了。${sent?'再試一次會改用比較快的方式。等待時請讓畫面停在這一頁。':'請再試一次。等待時請讓畫面停在這一頁。'}`);
+   say(t+(d?`\n（錯誤資訊：${d}）`:''));$('again').hidden=false;$('again').onclick=()=>go(kept,sent>0)}}
  finally{ctl=null;$('pick').disabled=false;$('pwf').hidden=true;$('file').value=''}}
 $('pick').onclick=()=>$('file').click();$('file').onchange=()=>go($('file').files);$('stop').onclick=()=>ctl?.abort();
 const dz=$('drop');for(const t of['dragover','dragleave','drop'])dz.addEventListener(t,e=>{e.preventDefault();dz.classList.toggle('on',t=='dragover');if(t=='drop')go(e.dataTransfer.files)});
@@ -409,7 +476,7 @@ $('dl').onclick=async()=>{const b=$('dl'),i=$('info');b.disabled=true;i.textCont
 
 /* ---------- 啟動 ---------- */
 if(!window.claude){ // 在 Claude 以外（例如 GitHub Pages）開啟：沒有自動抓額度
- $('hint').textContent='這個網頁版可以匯入舊的保障卡 Excel，也可以手動填寫。從保單自動抓額度，請改用 Claude 裡的版本。';$('pick').textContent='匯入保障卡 Excel';$('file').accept='.xlsx,.xls';
+ $('hint').textContent='上傳南山的保單健診 PDF，會自動抓額度；也可以匯入舊的保障卡 Excel。截圖和其他格式請改用 Claude 裡的版本。';$('file').accept='.pdf,.xlsx,.xls';
  $('priv').textContent='卡片內容只存在這台裝置的瀏覽器裡，不會上傳到任何地方。';$('smp').textContent='這張是虛構的範例，匯入第一份檔案後會自動移除。';$('rules').closest('details').hidden=true}
 function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(s&&!s.m1){ // 舊資料一次性移除「無限保」
