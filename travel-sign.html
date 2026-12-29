@@ -136,6 +136,32 @@ header p{margin:0;opacity:.88;max-width:34em}
   <button class="lineb" id="share">分享圖片</button>
   <button class="pri" id="dl">下載圖片</button>
 </div>
+<style>
+.out{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:auto}
+.out::backdrop{background:rgba(11,30,60,.7)}
+.out header{position:sticky;top:0;z-index:1;background:var(--blue2);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.out header h2{margin:0;font-size:19px}
+.out header button{background:#fff;color:#0b2e5c}
+.out .in{padding:16px}
+.out .how{margin:0 0 14px}
+.out .row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.out figure{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.out figure img{display:block;width:100%;height:auto;margin-top:10px}
+.out figure .row{margin:0}
+.out .txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;max-height:180px;overflow:auto}
+</style>
+<dialog class="out" id="out" aria-labelledby="outT">
+  <header><h2 id="outT">傳給客戶</h2><button id="outX">關閉</button></header>
+  <div class="in">
+    <h2 style="font-size:17px;margin:0 0 8px">溝通文字</h2>
+    <div class="txt" id="outMsg"></div>
+    <div class="row"><button class="pri" id="outCopy">複製文字</button></div>
+    <h2 style="font-size:17px;margin:18px 0 8px">簽名圖片</h2>
+    <p class="how" id="outHow"></p>
+    <div class="row"><button class="lineb" id="outShare" hidden>分享全部圖片</button><button class="btn2" id="outAll">全部下載</button></div>
+    <div id="outList"></div>
+  </div>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -444,7 +470,7 @@ function selPages(){return activePages().filter(pn=>!unsel.has(pn))}
 function syncSel(){
   const all=activePages(),n=all.filter(pn=>!unsel.has(pn)).length;
   $('selbar').hidden=!doc||!all.length;$('selCnt').textContent=`已選 ${n} / ${all.length} 張圖片`;
-  $('share').textContent=`分享圖片（${n}）`;$('dl').textContent=`下載圖片（${n}）`;
+  $('share').textContent=`${MOBILE?'分享':'複製／分享'}圖片（${n}）`;$('dl').textContent=`下載圖片（${n}）`;
   document.querySelectorAll('.pg').forEach(sec=>{const pn=+sec.dataset.pn,b=sec.querySelector('[data-a="pick"]'),has=all.includes(pn),on=has&&!unsel.has(pn);
     b.hidden=!has;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 已選這張':'選這張';sec.classList.toggle('off',has&&!on)});
 }
@@ -472,7 +498,12 @@ function updateSummary(){
 }
 $('msg').addEventListener('input',()=>{msgEdited=true});
 $('resetMsg').onclick=()=>{msgEdited=false;$('msg').value=defMsg()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);toast('已複製，貼到 LINE 即可')}catch(e){$('msg').select();document.execCommand('copy');toast('已複製')}};
+async function copyMsg(){
+  const t=$('msg').value;
+  try{await navigator.clipboard.writeText(t);toast('已複製，貼到 LINE 即可')}
+  catch(e){const box=$('out').open?$('out'):document.body,x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';box.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();toast(ok?'已複製，貼到 LINE 即可':'複製失敗，請手動選取文字')}
+}
+$('copy').onclick=copyMsg;
 
 /* ---------- 輸出圖片 ---------- */
 async function buildImages(){
@@ -505,15 +536,44 @@ async function buildImages(){
   }
   return files;
 }
-$('share').onclick=async()=>{
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const canShare=files=>{try{return !!(navigator.canShare&&navigator.canShare({files}))}catch(e){return false}};
+async function shareFiles(files){try{await navigator.share({files});return true}catch(e){return e.name==='AbortError'}}
+let outFiles=[],outUrls=[];
+/* 電腦版：直接列出成品圖，可複製、下載、按右鍵另存；手機版分享失敗時也會開啟 */
+function showOut(files){
+  outUrls.forEach(u=>URL.revokeObjectURL(u));outFiles=files;outUrls=files.map(f=>URL.createObjectURL(f));
+  const canCopy=!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+  $('outHow').textContent=MOBILE?'長按圖片可以儲存或分享。':canCopy?'按「複製圖片」後，到 LINE 聊天室按 Ctrl+V 貼上；也可以在圖片上按右鍵另存。':'在圖片上按右鍵可以複製或另存，再貼到 LINE。';
+  $('outShare').hidden=!(MOBILE&&canShare(files));$('outAll').hidden=files.length<2;
+  $('outMsg').textContent=$('msg').value;
+  $('outList').replaceChildren(...files.map((f,i)=>{
+    const fig=document.createElement('figure'),img=document.createElement('img'),row=document.createElement('div');
+    img.src=outUrls[i];img.alt=f.name;row.className='row';
+    if(canCopy){const b=document.createElement('button');b.className='pri';b.textContent='複製圖片';b.onclick=()=>copyImage(img);row.append(b)}
+    const d=document.createElement('button');d.className='btn2';d.textContent='下載這張';d.onclick=()=>download([f]);row.append(d);
+    fig.append(row,img);return fig}));
+  if(!$('out').open)$('out').showModal();$('out').scrollTop=0;$('out').append($('toast'));
+}
+async function copyImage(img){
+  const png=(async()=>{await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
+    return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'))})();
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);toast('圖片已複製，到 LINE 貼上即可')}
+  catch(e){toast('無法複製，請在圖片上按右鍵另存')}
+}
+$('out').addEventListener('close',()=>document.body.append($('toast')));
+$('outX').onclick=()=>$('out').close();
+$('outCopy').onclick=copyMsg;
+$('outAll').onclick=()=>download(outFiles);
+$('outShare').onclick=async()=>{if(!await shareFiles(outFiles))toast('分享失敗，請長按圖片儲存')};
+async function output(go){
   if(!selPages().length)return toast('沒有選擇要輸出的圖片');
-  const files=await buildImages();
-  if(navigator.canShare&&navigator.canShare({files})){
-    try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')toast('分享失敗，請改用下載')}
-  }else{toast('這個瀏覽器不支援直接分享，已改為下載');download(files)}
-};
-$('dl').onclick=async()=>{if(!selPages().length)return toast('沒有選擇要輸出的圖片');download(await buildImages())};
-function download(files){files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},i*400))}
+  let files;try{files=await buildImages()}catch(e){console.error(e);return toast('圖片產生失敗，請重新選擇 PDF 再試')}
+  await go(files);
+}
+$('share').onclick=()=>output(async files=>{if(!(MOBILE&&canShare(files)&&await shareFiles(files)))showOut(files)});
+$('dl').onclick=()=>output(files=>{download(files);if(!MOBILE)showOut(files)});
+function download(files){files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;($('out').open?$('out'):document.body).appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)},i*400))}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
 
 /* ---------- 選檔 ---------- */
