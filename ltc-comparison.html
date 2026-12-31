@@ -919,5 +919,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('#
  const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
  links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)navIO.observe(t)});}
 </script>
+<script src="./assets/age.js"></script>
 </body>
 </html>
