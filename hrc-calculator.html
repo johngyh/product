@@ -252,7 +252,7 @@
       <div class="field">
         <label>投保年齡（保險年齡）　<span class="val" id="ageVal">35</span> 歲</label>
         <input type="range" id="age" min="18" max="55" value="35">
-        <div class="hint">10 年期：18～65 歲；20 年期：18～55 歲。切換年期時，年齡會自動收斂到該年期的上限。<br><b>請輸入「保險年齡」</b>：投保時以足歲計算，未滿一歲的零數超過 6 個月者加算一歲，以後每經過一個保單年度加算一歲。</div>
+        <div class="hint">10 年期 18～65 歲；20 年期 18～55 歲</div>
       </div>
       <div class="field">
         <label>性別</label>
@@ -268,13 +268,13 @@
       <div class="field">
         <label>投保金額（萬元）</label>
         <input type="number" id="amount" value="300" min="0" step="10">
-        <div class="hint">最低 50 萬；累計 10HRC＋20HRC 最高 300 萬。<b>留空或輸入 0 代表不試算</b>。</div>
+        <div class="hint">最低 50 萬，最高 300 萬（10HRC＋20HRC 累計）</div>
         <div class="warn" id="amountWarn"></div>
       </div>
       <div class="field">
         <label>健康促進體位（第 3 保單年度起適用）</label>
         <div class="toggle-group" id="clsToggle"><button data-v="A" class="active">A 級 ×1</button><button data-v="S">S 級 ×1.05</button></div>
-        <div class="hint">第 2 保單年度第 8 個月起，須於通知單期限內到指定院所完成健檢，逾期一律以 A 級計。前 2 保單年度皆為 A 級。S 級標準見下方「身體健康檢查」。</div>
+        <div class="hint">第 2 保單年度第 8 個月起，須於通知單期限內完成指定健檢，逾期以 A 級計。</div>
       </div>
 
 
@@ -295,6 +295,24 @@
       <div class="legend" id="legendBox"></div>
       <div class="hint" style="margin-top:8px;" id="chartHint"></div>
     </div>
+  </div>
+
+  <style>
+    .cost{margin-top:22px}
+    .cgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .cg{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+    .cg h3{font:700 15px "Noto Sans TC",sans-serif;color:var(--navy);margin:0 0 4px}
+    .cr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e9eef5;font-size:14px;line-height:1.5}
+    .cr small{display:block;color:#5d6c86;font-size:12px}
+    .cr b{font-weight:700;color:var(--coral);white-space:nowrap;text-align:right}
+    .cp{margin-top:auto;padding:10px 12px;border-radius:10px;background:#e9f6ef;color:#1b6b3d;font-size:13px;line-height:1.6}
+    .cr:last-of-type{margin-bottom:12px}
+    @media(max-width:860px){.cgs{grid-template-columns:1fr}}
+  </style>
+  <div class="card cost">
+    <h2 data-nav="自費花費">癌症常見自費花費</h2>
+    <div class="cgs"><div class="cg"><h3>標靶／免疫藥物（每月）</h3><div class="cr"><span>賀癌平<small>乳癌</small></span><b>6～8 萬</b></div><div class="cr"><span>癌思停<small>轉移性大腸直腸癌、轉移性乳癌、肝癌、卵巢癌</small></span><b>8～10 萬</b></div><div class="cr"><span>蕾莎瓦<small>肝癌、腎細胞癌、分化型甲狀腺癌</small></span><b>12 萬</b></div><div class="cr"><span>吉舒達<small>肝癌、乳癌、晚期非小細胞肺癌</small></span><b>16 萬</b></div><div class="cr"><span>保疾伏<small>非小細胞肺癌、腎細胞癌、肝癌</small></span><b>20 萬</b></div><div class="cp" id="cpDrug"></div></div><div class="cg"><h3>自體免疫細胞治療（每療程）</h3><div class="cr"><span>NK<small>肝癌、肺癌、大腸癌、乳癌、胃癌、胰臟癌、卵巢癌等</small></span><b>96～240 萬</b></div><div class="cr"><span>gamma-delta T<small>肺癌、肝癌、胃癌、大腸癌、乳癌、胰臟癌等</small></span><b>100～240 萬</b></div><div class="cr"><span>CIK<small>肝癌、肺癌、大腸癌、乳癌、胰臟癌、白血病、淋巴瘤、多發性骨髓瘤等</small></span><b>120～180 萬</b></div><div class="cr"><span>DC<small>胰臟癌、肝癌、乳癌、大腸癌、頭頸癌、卵巢癌、腦瘤、攝護腺癌等</small></span><b>150～240 萬</b></div><div class="cr"><span>TIL<small>黑色素瘤、肺癌、肝癌、頭頸癌、婦科癌等</small></span><b>180～300 萬以上</b></div><div class="cp" id="cpCell"></div></div><div class="cg"><h3>放射線治療（每療程）</h3><div class="cr"><span>高能量 X 光<small>約 35 次｜部分健保給付</small></span><b>自費約 30～60 萬</b></div><div class="cr"><span>質子射線<small>約 35 次｜副作用較小</small></span><b>約 70～100 萬</b></div><div class="cr"><span>重粒子射線<small>約 12 次｜副作用較小</small></span><b>約 90～150 萬</b></div><div class="cp" id="cpRad"></div></div></div>
+    <div class="hint" style="margin-top:12px">次數以攝護腺癌為例。金額取自 HRC 商品 DM（2027 年 1 月版），僅供參考，實際依各醫院公告收費為準。</div>
   </div>
 
   <style>
@@ -350,31 +368,28 @@
       </div>
       <div class="simout" id="simOut" aria-live="polite"></div>
     </div>
-    <div class="note"><b>計算依據（保單條款）</b><br>・放射線與化學治療<b>合計</b>累計最高以保險金額為上限（第 17 條）。<br>・特定治療以<b>首次實際治療日</b>是否在繳費期間內為準，同時或先後接受多項仍只給付一次（第 10 條）。<br>・身故／祝壽金的保單年度數，算到身故或繳費期滿較早者；已豁免的年度仍計入（第 2 條）。<br>・確診重度癌症或繳費期間內身故時，當期未滿期保費會按日數比例退還，本頁未計入，總繳保費以整年計（第 13、15 條）。</div>
+    <div class="hint" style="margin-top:12px">總繳保費以整年、未扣折扣計算；確診重度癌症或繳費期間內身故時退還的未滿期保費未計入。</div>
   </div>
 
-  <details open>
-    <summary>▸ HRC 給付項目（DM 第4頁｜單位：新台幣元）</summary>
-<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">給付項目</th><th class="left">第 1 保單年度</th><th class="left">第 2 保單年度（含）以後</th></tr></thead><tbody><tr><td>首次罹患癌症(初期)或癌症(輕度)保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">以 1 次為限</span></td><td>年繳應繳保險費×1.06 倍</td><td>保險金額×10%×健康促進係數</td></tr><tr><td>首次罹患癌症(重度)保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">以 1 次為限</span></td><td>年繳應繳保險費×1.06 倍</td><td>保險金額×100%×健康促進係數</td></tr><tr><td>癌症特定治療保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;"><b style="color:#c23b3b">僅限繳費期間</b>，以 1 次為限</span></td><td>保險金額×20%</td><td>保險金額×20%</td></tr><tr><td>癌症放射線治療保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">每日最高 1 次</span></td><td>每次保險金額×0.2%</td><td>每次保險金額×0.2%</td></tr><tr><td>癌症化學治療保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">每日最高 1 次；限抗癌化學藥物<b>注射</b>治療</span></td><td>每次保險金額×0.2%</td><td>每次保險金額×0.2%</td></tr><tr><td>癌症(重度)豁免保險費</td><td>首次罹患癌症(重度)時，豁免保險費</td><td>同左</td></tr><tr><td>祝壽保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">保險年齡達 100 歲保單年度末，給付後契約終止</span></td><td>年繳保險費總和×1.06×健康促進係數－已領各項保險金</td><td>同左</td></tr><tr><td>身故保險金或喪葬費用保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">給付後契約終止</span></td><td>年繳保險費總和×1.06×健康促進係數－已領各項保險金</td><td>同左</td></tr></tbody></table></div><div class="note"><b>年繳應繳保險費</b>：保險金額×最近一次繳費所適用之年繳費率（未扣折扣）。<br><b>年繳保險費總和</b>：保單年度數×保險金額×年繳費率（未扣折扣）。<br>以 A 級計，一次金最高為保額×130%（10%＋100%＋20%），放射線與化學治療合計最高為保額×100%（條款第 17 條）。</div>
+  <details>
+    <summary>▸ 給付項目一覽</summary>
+<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">給付項目</th><th class="left">給付金額</th></tr></thead><tbody><tr><td>初期或輕度癌症<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">1 次為限</span></td><td>保額×10%×係數<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">第 1 保單年度：年繳保費×1.06</span></td></tr><tr><td>重度癌症<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">1 次為限</span></td><td>保額×100%×係數，並豁免保費<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">第 1 保單年度：年繳保費×1.06</span></td></tr><tr><td>癌症特定治療<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;"><b style="color:#c23b3b">僅限繳費期間</b>，1 次為限</span></td><td>保額×20%</td></tr><tr><td>放射線治療、化學治療<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">各每日最高 1 次；化療限注射</span></td><td>每次保額×0.2%<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">兩項合計最高為保額×100%</span></td></tr><tr><td>身故／祝壽（100 歲）<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">給付後契約終止</span></td><td>年繳保費總和×1.06×係數，扣除已領保險金<br><span style="font-weight:400;color:var(--muted);font-size:11.5px;">年繳保費總和計至身故或繳費期滿，已豁免的年度仍計入</span></td></tr></tbody></table></div><div class="note">係數為健康促進係數，第 3 保單年度起 S 級 1.05、A 級 1；前 2 年皆為 1。保費以未扣折扣之費率計算。</div>
   </details>
   <details>
-    <summary>▸ 特定治療與癌症分級定義（條款第 2 條）</summary>
+    <summary>▸ 癌症分級與特定治療定義</summary>
 <div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目</th><th class="left">內容</th></tr></thead><tbody><tr><td>癌症特定治療</td><td>① 癌症(重度)標靶治療：於醫院實際注射或口服標靶治療藥物；條款附表一以外、經核可上市並由醫師指示用藥者也算<br>② 癌症特定粒子放射治療：<b>僅限質子及重粒子</b>，一般放射線治療不算<br>③ 實體癌第四期自體免疫細胞治療：CIK、NK、DC、DC-CIK、TIL、gamma-delta T<br>④ 白血病骨髓或幹細胞移植（須住院）<br>⑤ 惡性淋巴瘤骨髓或幹細胞移植（須住院）</td></tr><tr><td>癌症(初期)</td><td>① 原位癌或零期癌<br>② 第一期惡性類癌<br>③ 第二期（含）以下且非惡性黑色素瘤之皮膚癌（含皮膚附屬器癌、皮纖維肉瘤）</td></tr><tr><td>癌症(輕度)</td><td>① 慢性淋巴性白血病第一期及第二期（Rai 氏分期）<br>② 10 公分（含）以下之第一期何杰金氏病<br>③ 第一期前列腺癌<br>④ 第一期膀胱乳頭狀癌<br>⑤ 甲狀腺微乳頭狀癌（甲狀腺內 1 公分（含）以下）<br>⑥ 邊緣性卵巢癌<br>⑦ 第一期黑色素瘤<br>⑧ 第一期乳癌<br>⑨ 第一期子宮頸癌<br>⑩ 第一期大腸直腸癌</td></tr><tr><td>癌症(重度)</td><td>初期、輕度以外之癌症</td></tr></tbody></table></div><div class="note">癌症以契約生效日起持續有效第 91 日開始，或復效日起，經醫師診斷確定者為限。理賠依實際治療情形審核醫療必要性。</div>
   </details>
   <details>
-    <summary>▸ 身體健康檢查：S 級標準（條款附表三）</summary>
-<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目（S 級須 7 項全符合）</th><th class="left">保險年齡 39 歲以下</th><th class="left">保險年齡 40 歲以上</th></tr></thead><tbody><tr><td>① BMI</td><td>男 18～27.9；女 18～25.9</td><td>18～29.9</td></tr><tr><td>② 血壓</td><td>收縮壓 90～125、舒張壓 56～80 mmHg</td><td>收縮壓 90～135、舒張壓 56～85 mmHg</td></tr><tr><td>③ 總膽固醇</td><td>199.9 mg/dl 以下</td><td>214.9 mg/dl 以下</td></tr><tr><td>④ 高密度膽固醇</td><td>45 mg/dl 以上</td><td>45 mg/dl 以上</td></tr><tr><td>⑤ 腰圍</td><td>男未滿 90 公分；女未滿 80 公分</td><td>男未滿 90 公分；女未滿 80 公分</td></tr><tr><td>⑥ 空腹血糖</td><td>未滿 100 mg/dl</td><td>未滿 100 mg/dl</td></tr><tr><td>⑦ 三酸甘油酯</td><td>未滿 150 mg/dl</td><td>未滿 150 mg/dl</td></tr></tbody></table></div><div class="note">S 級係數 1.05；任一項不符為 A 級，係數 1。僅須提供 1 次健檢報告，自第 3 保單年度起適用。</div>
+    <summary>▸ S 級健檢標準</summary>
+<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目（S 級須 7 項全符合）</th><th class="left">保險年齡 39 歲以下</th><th class="left">保險年齡 40 歲以上</th></tr></thead><tbody><tr><td>① BMI</td><td>男 18～27.9；女 18～25.9</td><td>18～29.9</td></tr><tr><td>② 血壓</td><td>收縮壓 90～125、舒張壓 56～80 mmHg</td><td>收縮壓 90～135、舒張壓 56～85 mmHg</td></tr><tr><td>③ 總膽固醇</td><td>199.9 mg/dl 以下</td><td>214.9 mg/dl 以下</td></tr><tr><td>④ 高密度膽固醇</td><td>45 mg/dl 以上</td><td>45 mg/dl 以上</td></tr><tr><td>⑤ 腰圍</td><td>男未滿 90 公分；女未滿 80 公分</td><td>男未滿 90 公分；女未滿 80 公分</td></tr><tr><td>⑥ 空腹血糖</td><td>未滿 100 mg/dl</td><td>未滿 100 mg/dl</td></tr><tr><td>⑦ 三酸甘油酯</td><td>未滿 150 mg/dl</td><td>未滿 150 mg/dl</td></tr></tbody></table></div><div class="note">任一項不符即為 A 級。僅須健檢 1 次。</div>
   </details>
   <details open>
-    <summary>▸ 投保規範與重要提醒</summary>
-<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目</th><th class="left">內容</th></tr></thead><tbody><tr><td>投保金額</td><td>最低 50 萬。<br>累計 10HRC＋20HRC：最高 300 萬。<br>累計 FDC＋SCR＋WCAR＋WCBR＋SC＋10/20HC＋10/20HRC：18～54 歲最高 500 萬；55 歲以上最高 300 萬。<br><span style="color:var(--muted);font-size:11.5px;">南山人壽保留調整投保規範之權利，請以最新版本為準。</span></td></tr><tr><td>繳費管道與折扣</td><td>金融機構自動轉帳／南山人壽聯名卡／信用卡／自行繳費；自動轉帳或聯名卡享 1% 折扣。集體投保彙繳另有費率。</td></tr><tr><td>解約金</td><td><b>無解約金</b>。費率計算已考慮脫退率，提早解約對保戶不利。</td></tr><tr><td>累積保費</td><td>可能發生累積所繳保險費超出身故保險金給付之情形。</td></tr><tr><td>等待期</td><td>投保時癌症等待期間為 90 日。生效日前或生效日起 90 日內罹患癌症者，契約終止，無息退還所繳保險費（第 22 條）。</td></tr><tr><td>身故除外責任</td><td>要保人故意致死；契約訂立或復效 2 年內故意自殺；因犯罪處死、拒捕或越獄致死。以上不給付身故保險金（第 19 條）。</td></tr><tr><td>預定附加費用率</td><td>最高 40.00%、最低 19.13%。</td></tr><tr><td>備查資訊</td><td>中華民國 116 年 1 月 1 日南壽研字第 1160000052 號函備查（PA-01-483／2027 年 1 月版）；不分紅保單，受保險安定基金保障，非存款項目。</td></tr></tbody></table></div><div class="note">投保後解約或不繼續繳費可能不利消費者，請慎選符合需求之保險商品。本內容僅供參考，詳細內容請參閱保單條款之規定；南山人壽保留最終承保與否之權利。</div>
+    <summary>▸ 投保前請留意</summary>
+<div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目</th><th class="left">內容</th></tr></thead><tbody><tr><td>等待期</td><td>90 日。生效日起 90 日內罹患癌症，契約終止，無息退還所繳保費。</td></tr><tr><td>解約金</td><td><b>無解約金</b>，提早解約對保戶不利。</td></tr><tr><td>累積保費</td><td>所繳保費可能超過身故保險金。</td></tr><tr><td>累計保額</td><td>FDC＋SCR＋WCAR＋WCBR＋SC＋10/20HC＋10/20HRC：18～54 歲最高 500 萬，55 歲以上最高 300 萬。</td></tr><tr><td>身故不賠</td><td>要保人故意致死；訂約或復效 2 年內故意自殺；因犯罪處死、拒捕或越獄致死。</td></tr></tbody></table></div><div class="note">不分紅保單，受保險安定基金保障，非存款項目。預定附加費用率最高 40.00%、最低 19.13%。南壽研字第 1160000052 號函備查（PA-01-483／2027 年 1 月版）。投保規範以最新版本為準，詳細內容以保單條款為準，南山人壽保留最終承保與否之權利。</div>
   </details>
-
-
   <details>
-    <summary>▸ 年繳費率表（每萬元保險金額｜單位：新台幣元）</summary>
+    <summary>▸ 年繳費率表（每萬元保額）</summary>
     <div class="table-scroll"><table id="rateTable"></table></div>
-    <div class="note">費率為未扣除折扣之費率；金融機構自動轉帳／南山人壽聯名卡享 1% 折扣，本計算機之給付與累計保費皆以未扣折扣之費率計算。</div>
   </details>
 </div>
 
@@ -388,7 +403,7 @@ const PRODUCT = {
   defAge:35, defAmount:300, terms:[10,20], ageMax:{10:65,20:55}, ageMin:18,
   rateByTerm:true, rateMul:1, rates:RATES, premTag:'累積保費線', premTagBelow:true,
   rateCols:[{label:'10年期 男',g:'male',term:10},{label:'10年期 女',g:'female',term:10},{label:'20年期 男',g:'male',term:20},{label:'20年期 女',g:'female',term:20}],
-  stages:true, span:(age,term)=>101-age,   // 保險年齡達100歲保單年度末
+  stages:false, span:(age,term)=>101-age,   // 保險年齡達100歲保單年度末
   amountWarn:s=> s.amount>0 && s.amount<50 ? '低於最低投保金額 50 萬，以下仍依輸入值試算。' : (s.amount>300 ? '超過累計最高 300 萬（累計10HRC＋20HRC），以下仍依輸入值試算。' : ''),
   model(c, st){
     const W = c.amount, f1 = c.annualWan * 1.06, co = k => coefAt(k, st.cls);
@@ -404,15 +419,13 @@ const PRODUCT = {
       { name:'身故／祝壽保險金（以從未理賠計）', short:'身故/祝壽', color:'#7a55b0', fn:c.deathGross, w:2.2 }
     ];
     c.endLabel = '保險年齡100歲保單年度末';
-    c.chartHint = '第 1 保單年度初期／輕度／重度皆為年繳應繳保險費×1.06。紅線「特定治療」在繳費期滿後即無保障。紫線為從未理賠時的身故／祝壽金，曾領過的保險金會從中扣除。';
+    c.chartHint = '第 1 保單年度罹癌只給年繳保費×1.06。身故／祝壽金會扣除已領過的保險金。';
     c.stats = k => { const kk = Math.max(k,1), cf = co(kk), total = c.premium*c.term; return [
-      ['年繳保險費（未扣折扣）', fmt(c.premium)+' 元', '費率 '+fmt(c.rate)+' 元／萬元｜自動轉帳享 1% 折扣約 '+fmt(c.premium*0.99)+' 元', 'gold'],
-      ['累計已繳保費', fmt(c.premium*Math.min(kk,c.term))+' 元', '繳費 '+c.term+' 年，總繳 '+fmt(total)+' 元'],
+      ['年繳保險費（未扣折扣）', fmt(c.premium)+' 元', '自動扣款 1% 折扣後約 '+fmt(c.premium*0.99)+' 元｜'+c.term+' 年共繳 '+fmt(total)+' 元', 'gold'],
       ['目前 重度癌症保險金', fmtW(c.sev(kk))+' 萬元', kk<=1 ? '第1保單年度：年繳保費×1.06' : '保額×100%×係數 '+cf+'；並豁免保費', 'statN'],
       ['目前 初期／輕度保險金', fmtW(c.mild(kk))+' 萬元', kk<=1 ? '第1保單年度：年繳保費×1.06' : '保額×10%×係數 '+cf+'；1 次為限'],
       ['目前 癌症特定治療保險金', fmtW(c.spec(kk))+' 萬元', kk<=c.term ? '保額×20%；1 次為限，僅限繳費期間' : '繳費期滿後不再給付'],
       ['放射線／化學治療', fmt(c.each*10000)+' 元／次', '保額×0.2%，各每日最高 1 次；療程金最高 '+fmtW(W)+' 萬'],
-      ['目前一次金最高合計', fmtW(c.sev(kk)+c.mild(kk)+c.spec(kk))+' 萬元', '初期／輕度＋重度＋特定治療'],
       ['目前 身故保險金（從未理賠）', fmtW(c.deathGross(kk))+' 萬元', '年繳保費總和×1.06×係數 '+cf+'；須扣除已領保險金']
     ]; };
     c.chip = k => {
@@ -422,7 +435,13 @@ const PRODUCT = {
       return ['paying','繳費中：累計已繳 '+fmt(c.premium*k)+' 元（第 '+k+'／'+c.term+' 年）'];
     };
   },
-  afterRender(c){ renderSim(c); }
+  afterRender(c){
+    renderSim(c);
+    const one = '<b>HRC 特定治療金 '+fmtW(c.spec(1))+' 萬</b><br>', lim = '限繳費期間（前 '+c.term+' 年），五種特定治療合計只賠 1 次';
+    setHTML('cpDrug', one+'重度癌症才適用；'+lim);
+    setHTML('cpCell', one+'實體癌第四期才適用；'+lim);
+    setHTML('cpRad', '<b>X 光：放射線金每次 '+fmt(c.each*10000)+' 元</b>，35 次共 '+fmtW(c.each*35)+' 萬<br><b>質子、重粒子：特定治療金 '+fmtW(c.spec(1))+' 萬</b><br>'+lim);
+  }
 };
 
 // ===== 理賠情境試算 =====
@@ -712,7 +731,7 @@ function render(){
     document.getElementById('statusChip').className = 'status-chip paying';
     setText('pyVal', 0); setText('pyAge', '—');
     document.getElementById('chart').innerHTML = `<rect width="900" height="470" fill="#fff"/><text x="450" y="235" text-anchor="middle" font-size="16" fill="#a9bcd6">請輸入投保金額以顯示試算圖表</text>`;
-    renderSim(null);
+    renderSim(null); ['cpDrug','cpCell','cpRad'].forEach(i => setHTML(i, '輸入投保金額後，會顯示 HRC 對應的給付。'));
     return;
   }
   setText('pyVal', py);
