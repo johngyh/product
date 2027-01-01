@@ -299,8 +299,27 @@
 
   <style>
     .sim{margin-top:22px}
-    .sim .pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-    .sim .pre button{border:1px solid #e3c176;background:#fffaf0;color:#7a5a12;border-radius:999px;padding:9px 14px;min-height:42px;font:500 13px "Noto Sans TC",sans-serif;cursor:pointer}
+    .sim .pre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+    .sim .pre button{text-align:left;border:1.5px solid #e3c176;background:#fffaf0;color:#5b4413;border-radius:14px;padding:12px 14px;font:13px/1.6 "Noto Sans TC",sans-serif;cursor:pointer}
+    .sim .pre button b{display:block;font-size:15px;color:var(--navy);margin-bottom:2px}
+    .sim .pre button.on{background:#fff0d0;border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,134,15,.25)}
+    .sim .pre button:focus-visible{outline:3px solid var(--navy-3);outline-offset:2px}
+    .tl{list-style:none;margin:0;padding:0}
+    .tl li{position:relative;padding:0 0 16px 66px}
+    .tl li::before{content:'';position:absolute;left:25px;top:8px;bottom:-8px;width:2px;background:#d8e0ec}
+    .tl li:last-child::before{display:none}
+    .tl .ag{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 17px/1 "DM Mono",monospace}
+    .tl .ag i{font:normal 10.5px/1.3 "Noto Sans TC",sans-serif;color:#cdd7e6}
+    .tl .ag.w{font:500 12.5px/1.3 "Noto Sans TC",sans-serif}
+    .tl .bx{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+    .tl .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px;font-weight:700;color:var(--navy);line-height:1.5}
+    .tl .hd em{font:500 16px "DM Mono",monospace;color:var(--gold-deep);white-space:nowrap}
+    .tl .pay{display:flex;justify-content:space-between;gap:12px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.55}
+    .tl .pay>b{white-space:nowrap;font-weight:500;font-family:"DM Mono",monospace;color:var(--navy)}
+    .tl .pay.no>b{color:#71809a}
+    .tl .pay small{display:block;color:#5d6c86;font-size:12.5px}
+    .tl .msg{margin-top:9px;padding:8px 11px;border-radius:8px;background:#e9f6ef;color:#1b6b3d;font-size:13px;line-height:1.55}
+    .tl .cum{margin-top:8px;font-size:12.5px;color:#5d6c86;text-align:right}
     .simgrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px}
     .simgrid>*{min-width:0}
     .ev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
@@ -309,20 +328,18 @@
     .ev .rw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
     .ev .rw span:first-child{flex:1}
     .ev .rw input[type=number]{width:92px;flex:none;font-size:16px}
-    .simout table{margin-top:0;font-family:"Noto Sans TC",sans-serif}
-    .simout td{vertical-align:top;line-height:1.55;padding:9px 8px}
-    .simout td:last-child,.simout th:last-child{text-align:right;white-space:nowrap}
-    .simout td:last-child{font-family:"DM Mono",monospace;font-weight:500;color:var(--navy)}
-    .simout small{display:block;color:var(--muted);font-size:11.5px}
-    .simout tr.zero td{color:#8a97ad}
     .simout .results{margin:0 0 14px}
     .stat .num{white-space:nowrap}
     @media(max-width:480px){.stat .num,.stat.gold .num{font-size:17px}}
-    @media(max-width:860px){.simgrid{grid-template-columns:1fr}}
+    @media(max-width:860px){.simgrid{grid-template-columns:1fr}.simout{order:-1;scroll-margin-top:70px}.sim .pre{grid-template-columns:1fr}}
   </style>
   <div class="card sim">
     <h2 data-nav="理賠情境">理賠情境試算</h2>
-    <div class="pre"><button type="button" data-pre="1">DM 案例一：25 歲女，保額 100 萬</button><button type="button" data-pre="2">DM 案例二：50 歲女，保額 100 萬</button></div>
+    <div class="hint" style="margin:-4px 0 10px;font-size:13px">先點一個故事看看怎麼賠，或在下方改成客戶自己的情況。</div>
+    <div class="pre">
+      <button type="button" data-pre="1"><b>故事一　輕度變重度</b><span>25 歲女性投保 100 萬，28 歲子宮頸癌第一期，32 歲惡化到第四期</span></button>
+      <button type="button" data-pre="2"><b>故事二　兩次輕度，最後身故</b><span>50 歲女性投保 100 萬，53 歲大腸癌第一期，60 歲乳癌第一期，90 歲意外身故</span></button>
+    </div>
     <div class="simgrid">
       <div>
         <div class="ev"><label><input type="checkbox" id="evMild">罹患初期／輕度癌症</label><div class="rw"><span>首次確診年齡（歲）</span><input type="number" id="ageMild" inputmode="numeric" value="45" aria-label="初期或輕度癌症確診年齡"></div></div>
@@ -422,34 +439,63 @@ function claim(c, e){
   if(anyC && e.sp !== null && e.sp < first) errs.push('特定治療年齡不可早於癌症確診年齡。');
   if(e.rad < 0 || e.che < 0) errs.push('治療次數不可為負數。');
   if(errs.length) return { errs };
-  let got = 0; const add = (n, d, v) => { rows.push([n, d, v]); got += v; };
-  const how = (k, p) => k <= 1 ? '第 1 保單年度：年繳應繳保險費×1.06' : '第 '+k+' 保單年度：'+fmtW(c.amount)+' 萬×'+p+'×'+coefAt(k, c.st.cls);
-  if(e.mild !== null){ const k = yr(e.mild); add(e.mild+' 歲　初期／輕度癌症保險金', how(k,'10%'), c.mild(k)); }
-  if(e.sev !== null){ const k = yr(e.sev); add(e.sev+' 歲　重度癌症保險金', how(k,'100%'), c.sev(k)); }
-  if(e.sp !== null){ const k = yr(e.sp); add(e.sp+' 歲　癌症特定治療保險金', k <= c.term ? fmtW(c.amount)+' 萬×20%' : '第 '+k+' 保單年度已過 '+c.term+' 年繳費期間，不給付', c.spec(k)); }
-  if(e.rad + e.che > 0){ const raw = (e.rad + e.che) * c.each, v = Math.min(raw, c.amount); add('放射線 '+e.rad+' 次＋化學治療 '+e.che+' 次', fmtW(c.amount)+' 萬×0.2%×'+(e.rad+e.che)+' 次'+(raw > v ? '，已達合計上限 '+fmtW(c.amount)+' 萬' : ''), v); }
-  const ke = yr(e.end), gross = c.deathGross(ke), last = Math.max(0, gross - got);
-  add(e.end+' 歲　'+(e.end >= 100 ? '祝壽保險金' : '身故保險金'), fmtW(c.cum(ke))+' 萬×1.06×'+coefAt(ke, c.st.cls)+' － 已領 '+fmtW(got)+' 萬'+(gross < got ? '，不足扣除，給付 0' : ''), last);
+  let got = 0; const S = e.story, A = fmtW(c.amount)+' 萬', cf = k => coefAt(k, c.st.cls);
+  const add = (at, name, why, v) => { rows.push({ at, name, why, v }); got += v; };
+  const lump = (k, p, pt) => k <= 1 ? '投保第 1 年內，只給年繳保費×1.06' : '保額 '+A+' × '+pt+(cf(k) > 1 ? ' × 健康促進 '+cf(k) : '')+'，只賠 1 次';
+  const tAt = S && S.treat ? S.treat : (e.sev ?? e.mild);
+  const treat = () => { if(e.rad + e.che < 1) return; const raw = (e.rad + e.che) * c.each, v = Math.min(raw, c.amount);
+    add(tAt, [e.rad ? '放射線治療 '+e.rad+' 次' : '', e.che ? '化學治療 '+e.che+' 次' : ''].filter(Boolean).join('、'), '每次賠保額的 0.2%，也就是 '+fmt(c.each*10000)+' 元'+(raw > v ? '；已達合計上限 '+A : ''), v); };
+  if(e.mild !== null) add(e.mild, '初期／輕度癌症保險金', lump(yr(e.mild), .1, '10%'), c.mild(yr(e.mild)));
+  if(S && S.again) add(S.again, '初期／輕度癌症保險金', '這項只賠 1 次，'+e.mild+' 歲已經領過，所以不再給付', 0);
+  if(tAt !== e.sev) treat();
+  if(e.sev !== null) add(e.sev, '重度癌症保險金', lump(yr(e.sev), 1, '100%'), c.sev(yr(e.sev)));
+  if(e.sp !== null) add(e.sp, '癌症特定治療保險金', yr(e.sp) <= c.term ? '還在 '+c.term+' 年繳費期間內，賠保額 '+A+' × 20%，只賠 1 次' : '已過 '+c.term+' 年繳費期間，這項保障已結束', c.spec(yr(e.sp)));
+  if(tAt === e.sev) treat();
+  const ke = yr(e.end), gross = c.deathGross(ke), last = Math.max(0, gross - got), before = got;
+  add(e.end, e.end >= 100 ? '祝壽保險金' : '身故保險金', '保費總和 '+fmtW(c.cum(ke))+' 萬 × 1.06'+(cf(ke) > 1 ? ' × '+cf(ke) : '')+' ＝ '+fmtW(gross)+' 萬'+(before ? '，扣掉已經領過的 '+fmtW(before)+' 萬'+(gross <= before ? '，已無餘額，所以不再給付' : '') : ''), last);
   const payY = Math.min(c.term, ke, e.sev !== null ? yr(e.sev) : 999);
   return { errs, rows, got, paid:c.annualWan * payY, payY, waived:Math.max(0, Math.min(c.term, ke) - payY) * c.annualWan };
 }
+let story = null;   // 目前套用的 DM 故事；改動任何條件就回到一般說明
 function renderSim(c){
   const out = $id('simOut'); if(!out) return;
   if(!c){ out.innerHTML = '<div class="hint">請先輸入投保金額。</div>'; return; }
-  const r = claim(c, { mild:$id('evMild').checked ? simNum('ageMild') : null, sev:$id('evSev').checked ? simNum('ageSev') : null, sp:$id('evSp').checked ? simNum('ageSp') : null, rad:simNum('nRad'), che:simNum('nChe'), end:simNum('ageEnd') });
+  const r = claim(c, { mild:$id('evMild').checked ? simNum('ageMild') : null, sev:$id('evSev').checked ? simNum('ageSev') : null, sp:$id('evSp').checked ? simNum('ageSp') : null, rad:simNum('nRad'), che:simNum('nChe'), end:simNum('ageEnd'), story });
   window.__sim = r;
   if(r.errs.length){ out.innerHTML = r.errs.map(x => '<div class="warn">'+x+'</div>').join(''); return; }
-  const who = c.age+' 歲'+(c.st.gender === 'male' ? '男性' : '女性')+'｜'+c.term+' 年期｜保額 '+fmtW(c.amount)+' 萬｜'+c.st.cls+' 級';
-  out.innerHTML = '<div class="results"><div class="stat gold"><div class="label">總領保險金</div><div class="num">'+fmtW(r.got)+' 萬元</div><div class="sub">'+who+'</div></div><div class="stat"><div class="label">總繳保費</div><div class="num">'+fmtW(r.paid)+' 萬元</div><div class="sub">實繳 '+r.payY+' 年'+(r.waived > 0 ? '，豁免 '+fmtW(r.waived)+' 萬元' : '')+'</div></div></div>' +
-    '<table><thead><tr><th class="left">給付</th><th>金額</th></tr></thead><tbody>'+r.rows.map(x => '<tr'+(x[2] ? '' : ' class="zero"')+'><td class="left">'+x[0]+'<small>'+x[1]+'</small></td><td>'+fmtW(x[2])+' 萬</td></tr>').join('')+'</tbody></table>';
+  const sex = c.st.gender === 'male' ? '男性' : '女性', w = (v) => fmtW(v)+' 萬';
+  const evs = {}; const ev = (a, t) => { (evs[a] = evs[a] || []).includes(t) || evs[a].push(t); };
+  const V = i => $id(i).checked;
+  if(V('evMild')) ev(simNum('ageMild'), '確診初期／輕度癌症');
+  if(V('evSev')) ev(simNum('ageSev'), '確診重度癌症');
+  if(V('evSp')) ev(simNum('ageSp'), '接受癌症特定治療');
+  const ends = simNum('ageEnd'), sevAt = V('evSev') ? simNum('ageSev') : null;
+  const ages = [...new Set(r.rows.map(x => x.at))].sort((a,b) => a-b);
+  let cum = 0, li = '<li><span class="ag">'+c.age+'<i>歲</i></span><div class="bx"><div class="hd"><span>投保 HRC '+c.term+' 年期</span></div><div class="pay"><span>保額 '+w(c.amount)+'，'+sex+'<small>每年繳 '+fmt(c.premium)+' 元'+(c.st.cls === 'S' ? '；健檢達 S 級，第 3 年起癌症一次金與身故／祝壽金 ×1.05' : '')+'</small></span></div></div></li>';
+  const node = (a, rows, title) => { const sum = rows.reduce((t,x) => t + x.v, 0); cum += sum;
+    li += '<li><span class="ag">'+a+'<i>歲</i></span><div class="bx"><div class="hd"><span>'+title+'</span><em>'+(sum ? '＋'+w(sum) : '0 元')+'</em></div>' +
+      rows.map(x => '<div class="pay'+(x.v ? '' : ' no')+'"><span>'+x.name+'<small>'+x.why+'</small></span><b>'+(x.v ? w(x.v) : '不給付')+'</b></div>').join('') +
+      (title === endT || a !== sevAt ? '' : '<div class="msg">'+(r.waived > 0 ? '從此不用再繳保費，省下 '+w(r.waived)+'，保障繼續有效。' : '保障繼續有效，日後放射線、化學治療仍可申請。')+'</div>') +
+      '<div class="cum">到這裡累計領到 '+w(cum)+'</div></div></li>'; };
+  const endT = story && story.t[ends] || (ends >= 100 ? '活到 100 歲，保單期滿' : '身故'), endRow = r.rows[r.rows.length-1];
+  ages.forEach(a => { const rows = r.rows.filter(x => x.at === a && x !== endRow); if(rows.length) node(a, rows, a !== ends && story && story.t[a] || (evs[a] || ['接受癌症治療']).join('、')); });
+  node(ends, [endRow], endT);
+  out.innerHTML = '<div class="results"><div class="stat"><div class="label">總共繳了</div><div class="num">'+w(r.paid)+'元</div><div class="sub">實際繳 '+r.payY+' 年'+(r.waived > 0 ? '，之後豁免' : '')+'</div></div><div class="stat gold"><div class="label">總共領到</div><div class="num">'+w(r.got)+'元</div><div class="sub">所有保險金合計</div></div></div><ol class="tl">'+li+'</ol>';
 }
 function initSim(){
   ['evMild','evSev','evSp','ageMild','ageSev','ageSp','nRad','nChe','ageEnd'].forEach(i => $id(i).addEventListener('input', () => renderSim(state.amount > 0 ? calc() : null)));
   // 投保年齡改變時，把早於投保年齡的事件往後移
   $id('age').addEventListener('input', () => { [['ageMild',3],['ageSev',5],['ageSp',5],['ageEnd',30]].forEach(([i,n]) => { if(simNum(i) < state.age) $id(i).value = Math.min(100, state.age + n); }); renderSim(state.amount > 0 ? calc() : null); });
-  const PRE = { 1:{age:25, cls:'S', mild:28, sev:32, sp:32, rad:30, che:0, end:100}, 2:{age:50, cls:'A', mild:53, sev:null, sp:null, rad:30, che:0, end:90} };
+  const PRE = {
+    1:{age:25, cls:'S', mild:28, sev:32, sp:32, rad:30, che:0, end:100, story:{ treat:28, t:{28:'子宮頸癌第一期（輕度），放射線治療 30 次', 32:'惡化為子宮頸癌第四期（重度），接受自體免疫細胞治療', 100:'活到 100 歲，保單期滿'} }},
+    2:{age:50, cls:'A', mild:53, sev:null, sp:null, rad:30, che:0, end:90, story:{ treat:60, again:60, t:{53:'大腸癌第一期（輕度）', 60:'乳癌第一期（又一次輕度），放射線治療 30 次', 90:'意外身故'} }}
+  };
+  // 使用者改動任何條件，就不再套用故事文字
+  const own = () => { story = null; document.querySelectorAll('[data-pre]').forEach(b => b.classList.remove('on')); };
+  document.querySelector('.wrap').addEventListener('input', e => { if(e.target.id !== 'policyYear') own(); }, true);
+  document.querySelectorAll('#genderToggle,#termToggle,#clsToggle').forEach(g => g.addEventListener('click', own, true));
   document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => {
-    const p = PRE[b.dataset.pre];
+    const p = PRE[b.dataset.pre]; own(); story = p.story; b.classList.add('on');
     Object.assign(state, { age:p.age, gender:'female', term:20, amount:100, cls:p.cls });
     [['genderToggle','female'],['termToggle','20'],['clsToggle',p.cls]].forEach(([g,v]) => document.querySelectorAll('#'+g+' button').forEach(x => x.classList.toggle('active', x.dataset.v === v)));
     $id('amount').value = 100;
@@ -457,6 +503,7 @@ function initSim(){
     if(p.mild) $id('ageMild').value = p.mild; if(p.sev) $id('ageSev').value = p.sev; if(p.sp) $id('ageSp').value = p.sp;
     $id('nRad').value = p.rad; $id('nChe').value = p.che; $id('ageEnd').value = p.end;
     render();
+    if(matchMedia('(max-width:860px)').matches) $id('simOut').scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }));
 }
 
