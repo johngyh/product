@@ -61,6 +61,32 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 </style>
 <div class="bar"><div class="w"><a href="./">工具箱</a><h1>10TSDD 活力洋溢<small>特定重大傷病</small></h1></div></div>
 <main class="w">
+<style>
+.nm{display:flex;gap:4px;background:#dfe9f6;border-radius:14px;padding:4px;margin:14px 0}
+.nm button{flex:1;border:0;background:none;border-radius:11px;padding:9px 6px;font-weight:700;font-size:17px;line-height:1.3;color:var(--navy)}.nm small{display:block;font-size:14px;font-weight:400}.nm .on{background:var(--blue);color:#fff}
+body.need .d-only,body:not(.need) .n-only{display:none!important}
+.nq{border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}.nq h2{font-size:20px;line-height:1.4;margin:0 0 4px}.nq>p{font-size:15px;color:var(--sub);margin:0 0 12px}
+.nr{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e3eaf4}.nr:first-of-type{border-top:0}.nr label{flex:1;font-weight:500;line-height:1.4}.nr small{display:block;font-size:14px;font-weight:400;color:var(--sub)}.nr i{font-style:normal;font-size:14px;color:var(--sub);flex:none;width:14px}
+.ns{flex:none;display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.ns button{width:40px;border:0;background:var(--sky);color:var(--navy);font-size:20px;font-weight:700}.ns input{width:78px;height:44px;border:0;text-align:center;font-weight:700;font-size:16px;background:#fff}
+.nt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--navy);padding-top:12px;margin-top:4px;font-weight:700;color:var(--navy)}.nt b{font-size:24px;color:var(--gold-d);white-space:nowrap}
+.cu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}.cu button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-weight:700;line-height:1.4;color:var(--navy)}.cu small{display:block;font-size:14px;font-weight:400;color:var(--sub)}.cu .on{border-color:var(--blue);background:var(--sky)}
+.nk{background:#fdf1dc;border-radius:16px;padding:20px 16px;margin-bottom:6px;color:#3c2a05}.nk p{margin:0;font-size:15px}.nk .k{font-size:clamp(40px,12vw,56px);font-weight:900;line-height:1.15;color:var(--navy)}.nk .k small{font-size:20px;font-weight:500;margin-left:4px}
+.nk dl{margin:12px 0 0}.nk dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e9cf98;padding:8px 0}.nk dd{margin:0;font-weight:700;white-space:nowrap}
+.nk .np{display:flex;gap:6px;margin:8px 0 4px}.nk .np button{flex:1;min-height:44px;border:1.5px solid #cfa95a;background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy)}.nk .np .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.nk .w{margin-top:10px;font-weight:500;color:#8a3d05}.nk .w a{color:inherit}.nb{width:100%;min-height:48px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;font-weight:700;margin-top:10px}
+#n-out textarea{width:100%;margin-top:8px;font:16px/1.6 inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px}
+@media(min-width:760px){.cu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nk .w{padding:0}.cp div{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px}.cp h3{margin:0 0 2px;font-size:17px}.cp ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+@media(min-width:760px){.cp{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+</style>
+<div class="nm" role="group" aria-label="選擇模式"><button type="button" data-m="need">先談需求<small>問客戶，算出保額</small></button><button type="button" data-m="direct">直接試算<small>已經知道保額</small></button></div>
+<div class="n-only">
+ <section class="nq"><h2>如果生了重病，你希望幾年不用擔心工作，好好治療？</h2><p>一般可以先抓 3～5 年。</p><div class="seg" id="n-yr"><button type="button" data-y="1">1 年</button><button type="button" data-y="2">2 年</button><button type="button" data-y="3">3 年</button><button type="button" data-y="5">5 年</button></div></section>
+ <section class="nq"><h2>一個月給你多少錢，你會願意放下工作好好休息？</h2><p>想一想停工後，每個月還是要付的錢。金額是估計值，請改成客戶的數字。</p><div class="nr"><label for="n-liv">生活費<small>三餐、水電、交通</small></label><div class="ns"><button type="button" data-d="-1000" data-i="liv" aria-label="減少">−</button><input type="number" id="n-liv" inputmode="numeric" min="0" step="1000" value="30000"><button type="button" data-d="1000" data-i="liv" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-hou">房貸或房租<small>沒有就填 0</small></label><div class="ns"><button type="button" data-d="-1000" data-i="hou" aria-label="減少">−</button><input type="number" id="n-hou" inputmode="numeric" min="0" step="1000" value="25000"><button type="button" data-d="1000" data-i="hou" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-kid">孩子的費用<small>學費、安親、保母</small></label><div class="ns"><button type="button" data-d="-1000" data-i="kid" aria-label="減少">−</button><input type="number" id="n-kid" inputmode="numeric" min="0" step="1000" value="15000"><button type="button" data-d="1000" data-i="kid" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-par">孝親費<small>給爸媽的生活費</small></label><div class="ns"><button type="button" data-d="-1000" data-i="par" aria-label="減少">−</button><input type="number" id="n-par" inputmode="numeric" min="0" step="1000" value="5000"><button type="button" data-d="1000" data-i="par" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-oth">其他固定支出<small>保費、車貸、其他貸款</small></label><div class="ns"><button type="button" data-d="-1000" data-i="oth" aria-label="減少">−</button><input type="number" id="n-oth" inputmode="numeric" min="0" step="1000" value="5000"><button type="button" data-d="1000" data-i="oth" aria-label="增加">＋</button></div><i>元</i></div><div class="nt"><span>每月需要</span><b id="n-mon"></b></div></section>
+ <section class="nq"><h2>治療的自費，你想準備到什麼程度？</h2><p>可以複選，會自動加總。金額取市場行情的中間值。</p><div class="cu"><button type="button" data-c="22">達文西手術一次<small>約 14～30 萬</small></button><button type="button" data-c="84">標靶藥用一年<small>以每月 7 萬計；貴的每月 20 萬</small></button><button type="button" data-c="75">質子治療一次<small>約 30～120 萬</small></button><button type="button" data-c="130">免疫細胞治療<small>約 80～180 萬</small></button></div><div class="nr"><label for="n-cure">治療自費合計<small>也可以直接改數字</small></label><div class="ns"><button type="button" data-d="-10" data-i="cure" aria-label="減少">−</button><input type="number" id="n-cure" inputmode="numeric" min="0" step="10" value="84"><button type="button" data-d="10" data-i="cure" aria-label="增加">＋</button></div><i>萬</i></div></section>
+ <section class="nq"><h2>現在已經有多少準備？</h2><p>沒有就留 0。</p><div class="nr"><label for="n-ins">已有的一次金保額<small>重大傷病、重大疾病、癌症險</small></label><div class="ns"><button type="button" data-d="-10" data-i="ins" aria-label="減少">−</button><input type="number" id="n-ins" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="ins" aria-label="增加">＋</button></div><i>萬</i></div><div class="nr"><label for="n-med">實支實付可以付的<small>能用在上面自費治療的額度</small></label><div class="ns"><button type="button" data-d="-10" data-i="med" aria-label="減少">−</button><input type="number" id="n-med" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="med" aria-label="增加">＋</button></div><i>萬</i></div><div class="nr"><label for="n-sav">願意動用的存款<small>不含緊急預備金</small></label><div class="ns"><button type="button" data-d="-10" data-i="sav" aria-label="減少">−</button><input type="number" id="n-sav" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="sav" aria-label="增加">＋</button></div><i>萬</i></div></section>
+ <section class="nk" id="n-r" aria-live="polite"></section>
+</div>
 <div class="top" id="top">
  <section class="in" aria-label="投保條件">
   <div class="two">
@@ -69,7 +95,7 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
   </div>
   <p class="msg" id="ageMsg" role="status" hidden></p>
   <div class="two gc"><div><span class="l">性別</span><div class="seg" id="gender"><button type="button" data-v="male">男</button><button type="button" data-v="female">女</button></div></div><div><span class="l">健檢等級（第 3 年起）</span><div class="seg" id="cls"><button type="button" data-v="A">A ×1</button><button type="button" data-v="A+">A+ ×1.05</button><button type="button" data-v="A++">A++ ×1.1</button></div></div></div>
-  <div><label class="l" for="amount">投保金額（萬元）</label><div class="amt" data-k="amount"><input type="number" id="amount" inputmode="decimal" min="0" step="10" value="300" placeholder="0"><button type="button" data-a="50">50</button><button type="button" data-a="100">100</button><button type="button" data-a="200">200</button><button type="button" data-a="300">300</button></div></div>
+  <div class="d-only"><label class="l" for="amount">投保金額（萬元）</label><div class="amt" data-k="amount"><input type="number" id="amount" inputmode="decimal" min="0" step="10" value="300" placeholder="0"><button type="button" data-a="50">50</button><button type="button" data-a="100">100</button><button type="button" data-a="200">200</button><button type="button" data-a="300">300</button></div></div>
   <p class="msg err" id="amountWarn" role="status" hidden></p>
   <details class="rule"><summary>年齡、保額、健檢的規則</summary>
 <p><b>可投保年齡：</b>20～70 歲；繳費 10 年、保障 10 年，期滿保證續保。</p><p><b>保險年齡：</b>投保時以足歲計算，未滿一歲的零數超過 6 個月加算一歲，以後每經過一個保單年度加算一歲。填生日會以投保日自動換算。</p><p><label for="ref">投保日</label> <input id="ref" type="date" style="width:auto;margin-left:6px"></p><p><b>保額：</b>20～40 歲最低 20 萬、41～70 歲最低 10 萬；累計最高 300 萬。</p><p><b>健檢：</b>前 2 保單年度一律適用 A 級；其後每 2 年依健檢結果調整。</p>  </details>
@@ -603,5 +629,46 @@ $('edit').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-moti
 const ro=new ResizeObserver(()=>draw(calc())); ro.observe($('chart'));
 setView(view);
 
+/* 先談需求：（停工支出＋治療自費－已有準備）÷ 160% ＝ 保額；160% 為特定重大傷病金 100% 加三項預備金各 20% */
+{
+const $=i=>document.getElementById(i), N={y:3,pct:100,cure:new Set(['84'])}, MAX=300, ONCE=1.6;
+const val=i=>Math.max(0,+$('n-'+i).value||0), f=n=>(Math.round(n*10)/10).toLocaleString('en-US');
+const isNeed=()=>document.body.classList.contains('need');
+function need(){const mon=['liv','hou','kid','par','oth'].reduce((a,i)=>a+val(i),0),live=mon*12*N.y/10000,cure=val('cure'),med=Math.min(val('med'),cure),have=val('ins')+val('sav')+med;
+  const gap=Math.max(0,live+cure-have),want=gap*N.pct/100,mn=st.age<=40?20:10,amt=want>0?Math.max(mn,Math.ceil(want/ONCE/10-1e-9)*10):0;return{mon,live,cure,med,have,gap,want,amt,buy:Math.min(amt,MAX)}}
+function setAmount(v){if(st.amount!==v){st.amount=v;$('amount').value=v||'';render()}}
+function who(){return`${st.age} 歲${st.gender==='male'?'男':'女'}`}
+function draw(){
+  if(!isNeed())return;
+  document.querySelectorAll('#n-yr button').forEach(b=>{const y=+b.dataset.y===N.y;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+  document.querySelectorAll('.cu button').forEach(b=>{const y=N.cure.has(b.dataset.c);b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+  const q=need();$('n-mon').textContent=Math.round(q.mon).toLocaleString('en-US')+' 元';
+  if(!q.amt){$('n-r').innerHTML='<p>建議保額</p><div class="k" style="font-size:32px">準備已足夠</div><p>現有的準備已經蓋過需要的金額。可以再確認這些錢生病時是否真的拿得出來。下方仍顯示上一次的試算。</p>';return}
+  setAmount(q.buy);const c=calc(),nx=c.periods[1],yen=n=>Math.round(n).toLocaleString('en-US'),b=q.buy,left=q.want-b*ONCE;
+  $('n-r').innerHTML=`<p>建議 10TSDD 保額</p><div class="k">${q.amt.toLocaleString('en-US')}<small>萬元</small></div>
+  <dl><div><dt>停工 ${N.y} 年的生活支出</dt><dd>${f(q.live)} 萬</dd></div><div><dt>治療自費</dt><dd>＋ ${f(q.cure)} 萬</dd></div><div><dt>已有準備</dt><dd>－ ${f(q.have)} 萬</dd></div><div><dt>還缺</dt><dd>${f(q.gap)} 萬</dd></div></dl>
+  <p>確診一次金合計是保額的 160%，所以用還缺的金額 ÷ 160%，再進位到 10 萬。</p>
+  <p style="margin-top:10px;font-weight:700">這次先補多少？</p><div class="np">${[100,80,60,50].map(v=>`<button type="button" data-p="${v}" class="${N.pct===v?'on':''}" aria-pressed="${N.pct===v}">${v===100?'全部':v+'%'}</button>`).join('')}</div>
+  <p>${who()}，${b} 萬，<b>年繳 ${yen(c.premAt(1))} 元</b>。${nx?`${nx.age} 歲續保後，年繳約 ${yen(nx.prem)} 元。`:''}</p>
+  ${q.amt>MAX?`<p class="w">10TSDD 累計最高 300 萬，一次金還差約 ${f(left)} 萬，可以<a href="./ncic-calculator.html">用 NCIC 補足</a>。</p>`:''}
+  ${val('med')>q.cure?'<p class="w">實支實付只能抵治療費，超過治療自費的部分不計入。</p>':''}
+  <div class="cp"><div><h3>癌症、心肌梗塞、洗腎等 18 項</h3><ul><li>一次金最多 ${f(b*ONCE)} 萬</li><li>沒有每年的照護金</li></ul></div><div><h3>中風、癱瘓、失智等 11 項</h3><ul><li>一次金最多 ${f(b*ONCE)} 萬</li><li>另外每年 ${f(b*.24)} 萬照護金，共 10 年，平均每月 ${f(b*.02)} 萬</li></ul></div></div>
+  <p style="margin-top:10px">一次金包含特定重大傷病 100%，以及門診、住院、居家療養預備金各 20%。都要符合條款的重度定義才給付，初期和輕度不在保障範圍。</p>
+  <button type="button" class="nb" id="n-copy">複製規劃摘要</button><div id="n-out"></div>`}
+function mode(m){document.body.classList.toggle('need',m==='need');document.querySelectorAll('.nm button').forEach(b=>{const y=b.dataset.m===m;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});try{localStorage.setItem('tsddMode',m)}catch(e){}draw()}
+function summary(){const q=need(),c=calc(),nx=c.periods[1],b=q.buy,yen=n=>Math.round(n).toLocaleString('en-US');return['【特定重大傷病需求規劃】',`希望停工休養：${N.y} 年`,`每月需要：${yen(q.mon)} 元，共 ${f(q.live)} 萬元`,`治療自費：${f(q.cure)} 萬元`,`已有準備：${f(q.have)} 萬元`,`還缺：${f(q.gap)} 萬元`,`建議保額：${q.amt} 萬元${N.pct<100?`（先補 ${N.pct}%）`:''}，確診一次金最多 ${f(b*ONCE)} 萬元`,'',`10TSDD 活力洋溢 ${b} 萬（${who()}，每 10 年續保）`,`年繳保費 ${yen(c.premAt(1))} 元（未扣折扣）`,nx?`${nx.age} 歲續保後約 ${yen(nx.prem)} 元`:null,`中風、癱瘓等 11 項，另有每年 ${f(b*.24)} 萬元照護金，共 10 年`,'','費用為估計值，實際保費與給付以保單條款及核保結果為準。'].filter(x=>x!==null).join('\n')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m)mode(d.m);
+  else if(d.y){N.y=+d.y;draw()}
+  else if(d.c&&b.closest('.cu')){N.cure.has(d.c)?N.cure.delete(d.c):N.cure.add(d.c);$('n-cure').value=[...N.cure].reduce((a,x)=>a+ +x,0);draw()}
+  else if(d.d&&d.i){const i=$('n-'+d.i);i.value=Math.max(0,(+i.value||0)+ +d.d);if(d.i==='cure')N.cure.clear();draw()}
+  else if(d.p&&b.closest('.np')){N.pct=+d.p;draw()}
+  else if(b.id==='n-copy'){const t=summary(),fail=()=>{$('n-out').innerHTML='<textarea readonly rows="11"></textarea>';const a=$('n-out').firstChild;a.value=t;a.select()};
+    try{navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製，可以貼到 LINE'},fail)}catch(x){fail()}}
+  else if(b.closest('.in'))draw()});
+document.addEventListener('input',e=>{if(e.target.id==='n-cure')N.cure.clear();if(e.target.closest('.nq')||(e.target.closest('.in')&&!e.target.closest('.amt')))draw()});
+document.addEventListener('change',e=>{if(e.target.closest('.in')&&!e.target.closest('.amt'))draw()});
+let m='need';try{m=localStorage.getItem('tsddMode')||m}catch(e){}mode(m);
+}
 }
 </script></body></html>
