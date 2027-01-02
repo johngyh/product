@@ -946,6 +946,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('#
  links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)navIO.observe(t)});}
 // ── 先談需求：每月缺口 → 保額 → 商品 ──
 {
+/* 結果沒變就不重畫，避免剛輸入完時第一下點擊落空 */
+const NR={p:'',set innerHTML(v){if(v!==this.p){this.p=v;document.getElementById('n-r').innerHTML=v}}};
 const $=i=>document.getElementById(i), yen=n=>Math.round(n).toLocaleString('en-US'), wan=n=>(Math.round(n/100)/100).toLocaleString('en-US');
 // 各照顧方式的預設支出（元／月），依頁面下方「長照要花多少錢」的行情取中間值；伙食、醫療為估計值
 const CARE={
@@ -980,7 +982,7 @@ function draw(){
   document.querySelectorAll('.no button').forEach(b=>{const y=N[b.dataset.g]===b.dataset.v;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
   const q=need();$('n-sum').textContent=yen(q.total)+' 元';$('n-gap').textContent=yen(q.gap)+' 元';
   $('nf-a').textContent=q.amt?`建議保額 ${q.amt} 萬`:'準備已足夠';$('nf-b').textContent=`每月需要 ${wan(q.total)} 萬，還缺 ${wan(q.gap)} 萬`;
-  const R=$('n-r');
+  const R=NR;
   if(!q.gap){R.innerHTML='<div class="section-label">建議保額</div><div class="nk"><div class="k">準備已足夠</div><p>現有的準備已經蓋過每月支出。可以回頭確認金額是否真的都能用在照顧上。</p></div>';return}
   const L=plans(q),ok=L?L.filter(o=>!o.bad):[];
   let h=`<div class="section-label">建議保額</div><div class="nk"><p>長照保額</p><div class="k">${q.amt}<small>萬元</small></div><p>每月要補 ${wan(q.target)} 萬 × 12 個月。分期保險金每年給付一次，金額等於保額，最多 15 次。${q.target*12<120000?'最低保額是 12 萬。':''}</p>
@@ -1017,5 +1019,6 @@ setCare('f');let m='need';try{m=localStorage.getItem('ltcMode')||m}catch(e){}mod
 }
 </script>
 <script src="./assets/age.js"></script>
+<script src="./assets/need-in.js"></script>
 </body>
 </html>

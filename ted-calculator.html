@@ -1011,6 +1011,8 @@ setView(view);
 
 /* 先談需求：每月支出 × 停工月數 ＋ 治療自費 － 已有準備 ＝ 保額；算出後寫回「投保金額」，保費仍由原本的試算計算 */
 {
+/* 結果沒變就不重畫，避免剛輸入完時第一下點擊落空 */
+const NR={p:'',set innerHTML(v){if(v!==this.p){this.p=v;document.getElementById('n-r').innerHTML=v}}};
 const $=i=>document.getElementById(i), N={y:3,pct:100,k:'35',cure:new Set(['84'])}, MAX=500, Y=n=>Math.round(n).toLocaleString('en-US');
 const val=i=>Math.max(0,+$('n-'+i).value||0), f=n=>(Math.round(n*10)/10).toLocaleString('en-US');
 const isNeed=()=>document.body.classList.contains('need');
@@ -1033,10 +1035,10 @@ function draw(){
   document.querySelectorAll('.cu:not(.pl) button').forEach(b=>{const y=N.cure.has(b.dataset.c);b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
   document.querySelectorAll('.pl button').forEach(b=>{const y=b.dataset.k===N.k;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
   const q=need();$('n-mon').textContent=Math.round(q.mon).toLocaleString('en-US')+' 元';
-  if(!q.amt){document.querySelectorAll('.pl span').forEach(e=>e.textContent='');$('k-35a').textContent=`保障到 ${st.age+35} 歲`;$('n-r').innerHTML='<p>建議保額</p><div class="k" style="font-size:32px">準備已足夠</div><p>現有的準備已經蓋過需要的金額。可以再確認這些錢生病時是否真的拿得出來。下方仍顯示上一次的試算。</p>';return}
+  if(!q.amt){document.querySelectorAll('.pl span').forEach(e=>e.textContent='');$('k-35a').textContent=`保障到 ${st.age+35} 歲`;NR.innerHTML='<p>建議保額</p><div class="k" style="font-size:32px">準備已足夠</div><p>現有的準備已經蓋過需要的金額。可以再確認這些錢生病時是否真的拿得出來。下方仍顯示上一次的試算。</p>';return}
   setAmount(q);$('k-35a').textContent=`保障到 ${st.age+35} 歲`;
   for(const k of ['35','T','B']){const o=split(q.amt,k),ok=k==='B'?can('35')&&can('T'):can(k);$('k-'+k).textContent=ok?`${names(o)}，年繳 ${Y(cost(o))} 元`:k==='35'?'可投保 16～55 歲':k==='T'?`${st.term} 年期可投保 0～${st.term===10?60:50} 歲`:'年齡不符合其中一張'}
-  $('n-r').innerHTML=`<p>建議精選傷病保額</p><div class="k">${q.amt.toLocaleString('en-US')}<small>萬元</small></div>
+  NR.innerHTML=`<p>建議精選傷病保額</p><div class="k">${q.amt.toLocaleString('en-US')}<small>萬元</small></div>
   <dl><div><dt>停工 ${N.y} 年的生活支出</dt><dd>${f(q.live)} 萬</dd></div><div><dt>治療自費</dt><dd>＋ ${f(q.cure)} 萬</dd></div><div><dt>已有準備</dt><dd>－ ${f(q.have)} 萬</dd></div><div><dt>還缺</dt><dd>${f(q.gap)} 萬</dd></div></dl>
   <p style="margin-top:10px;font-weight:700">這次先補多少？</p><div class="np">${[100,80,60,50].map(v=>`<button type="button" data-p="${v}" class="${N.pct===v?'on':''}" aria-pressed="${N.pct===v}">${v===100?'全部':v+'%'}</button>`).join('')}</div>
   <p>${who()}，${names(q)}，<b>年繳 ${$('rPremium').textContent} 元</b>。</p>
@@ -1064,4 +1066,6 @@ for(const x of ['input','change','click'])document.addEventListener(x,only,true)
 let m='need';try{m=localStorage.getItem('tedMode')||m}catch(e){}mode(m);
 }
 }
-</script></body></html>
+</script>
+<script src="./assets/need-in.js"></script>
+</body></html>
