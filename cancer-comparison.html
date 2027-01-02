@@ -217,8 +217,51 @@ details.cov-list[open] summary::after{content:'－'}
 
 <div class="container">
 
-<div class="section-label">選擇試算險種</div>
-<div class="product-grid" id="product-grid"></div>
+  <style>
+  .nm{display:flex;gap:4px;background:#dfe9f6;border-radius:14px;padding:4px;margin:4px 0 20px}
+  .nm button{flex:1;border:0;background:none;border-radius:11px;padding:10px 6px;font:700 17px/1.3 var(--sans);color:#0b2e5c;cursor:pointer}.nm small{display:block;font-size:14px;font-weight:400}
+  .nm .on{background:#134a8c;color:#fff}
+  body.need .d-only,body:not(.need) .n-only{display:none!important}body.need{padding-bottom:84px}
+  .nq{background:#fff;border:1px solid #d9e3f0;border-radius:16px;padding:18px 16px;margin-bottom:14px;color:#101826;font-size:16px;line-height:1.55;scroll-margin-top:80px}
+  .nq h2{font:700 20px/1.4 var(--sans);color:#0b2e5c;margin:0 0 4px}.nq>p{font-size:15px;color:#4b5a70;margin:0 0 14px}
+  .no{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.no.v{grid-template-columns:minmax(0,1fr)}
+  .no button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:2px solid #d3ddeb;background:#fff;border-radius:14px;padding:12px;font:700 16px/1.35 var(--sans);color:#0b2e5c;cursor:pointer}
+  .no small{display:block;font-size:14px;font-weight:400;color:#4b5a70;margin-top:3px}.no .on{border-color:#134a8c;background:#e7f0fb}.no .on .li{background:#134a8c;stroke:#fff}
+  .nr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e3eaf4}.nr:first-of-type{border-top:0}
+  .nr label{flex:1;min-width:0;font-weight:600;line-height:1.4}.nr small{display:block;font-size:14px;font-weight:400;color:#4b5a70}
+  .ns{flex:none;display:flex;border:1.5px solid #c8d5e7;border-radius:10px;overflow:hidden;background:#fff}.ns button{width:40px;border:0;background:#e7f0fb;color:#0b2e5c;font-size:20px;font-weight:700;cursor:pointer}
+  .ns input{width:82px;height:44px;border:0;text-align:center;font:700 16px var(--sans);color:#101826;background:#fff;border-radius:0;-moz-appearance:textfield;appearance:textfield}.ns input::-webkit-inner-spin-button{appearance:none}
+  .nt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid #0b2e5c;padding-top:12px;margin-top:4px;font-weight:700;color:#0b2e5c}.nt b{font-size:24px;color:#8a5a05;white-space:nowrap}
+  .nk{background:#134a8c;color:#fff;border-radius:16px;padding:20px 16px;margin-bottom:14px;line-height:1.5}.nk .k{font-size:clamp(38px,11vw,54px);font-weight:700;line-height:1.15;color:#ffd27a}.nk .k small{font-size:20px;margin-left:4px}
+  .nk p{margin:0;font-size:15px;color:#e1ebf9}.nk .np{display:flex;gap:6px;margin-top:8px}.nk .np button{flex:1;min-height:44px;border:1.5px solid #8fb0d8;background:none;color:#fff;border-radius:10px;font:600 15px var(--sans);cursor:pointer}.nk .np .on{background:#e3a635;border-color:#e3a635;color:#2a1900}
+  .nk .t{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff40}
+  .nc{background:#fff;border:1px solid #d9e3f0;border-radius:16px;padding:16px;margin-bottom:12px;color:#101826;font-size:16px;line-height:1.5}
+  .nc .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.nc h3{margin:0;font:700 18px/1.35 var(--sans);color:#0b2e5c}.nc h3 small{display:block;font-size:14px;font-weight:400;color:#4b5a70}
+  .tg{flex:none;font-size:14px;font-weight:700;border-radius:8px;padding:3px 9px;background:#dcf1e6;color:#17603c}.tg.no-r{background:#e7f0fb;color:#134a8c}
+  .nc .pr{font-size:28px;font-weight:700;color:#8a5a05;line-height:1.25;margin-top:8px}.nc .pr small{font-size:15px;font-weight:400;color:#4b5a70;margin-left:6px}
+  .nc dl{margin:10px 0 0}.nc dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e3eaf4;padding:8px 0}.nc dt{color:#4b5a70}.nc dd{margin:0;font-weight:700;text-align:right}
+  .nc .w{margin:8px 0 0;font-size:14px;color:#8a3d05}.nc.off{background:#f4f6fa;color:#4b5a70}
+  .nb{width:100%;min-height:48px;border:1.5px solid #134a8c;background:#fff;color:#134a8c;border-radius:12px;font:700 16px var(--sans);cursor:pointer;margin-top:8px}.nb.p{background:#134a8c;color:#fff}
+  .nf{position:fixed;inset:auto 0 0;z-index:40;background:#0b2e5c;color:#fff;padding-bottom:env(safe-area-inset-bottom)}.nf>div{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}.nf p{flex:1;margin:0;font-size:14px;line-height:1.35;color:#d3e1f4}.nf b{display:block;font-size:20px;color:#ffd27a}.nf button{border:0;background:#e3a635;color:#2a1900;border-radius:10px;font:700 16px var(--sans);min-height:46px;padding:0 16px;cursor:pointer}
+  .nm button:focus-visible,.nq button:focus-visible,.nk button:focus-visible,.nb:focus-visible,.nf button:focus-visible,.ns input:focus-visible{outline:3px solid #e3a635;outline-offset:2px}
+  @media(min-width:700px){.no{grid-template-columns:repeat(4,minmax(0,1fr))}.no.v{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .nr i{font-style:normal;font-size:14px;color:#4b5a70;flex:none;width:14px}
+  .no button{gap:0;display:block}.no.y4{grid-template-columns:repeat(4,minmax(0,1fr))}.no.y4 button{text-align:center;padding:12px 4px}
+  .nk dl{margin:12px 0 0}.nk dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff38;padding:8px 0}.nk dd{margin:0;font-weight:700;white-space:nowrap}
+  .tg.lack{background:#fdf1dc;color:#7a4b00}.nc a{color:#134a8c;font-weight:700}.nc ul{margin:6px 0 0;padding-left:20px}
+  @media(max-width:420px){.ns input{width:72px}}
+  </style>
+<div class="nm" role="group" aria-label="選擇模式"><button type="button" data-m="need">先談需求<small>問客戶，算出保額</small></button><button type="button" data-m="direct">直接比較<small>十張商品並排</small></button></div>
+<div class="n-only">
+  <section class="nq"><h2>如果得了癌症，你希望幾年不用擔心工作，好好治療？</h2><p>一般可以先抓 3～5 年。</p><div class="no y4"><button type="button" data-g="y" data-v="1"><span>1 年</span></button><button type="button" data-g="y" data-v="2"><span>2 年</span></button><button type="button" data-g="y" data-v="3"><span>3 年</span></button><button type="button" data-g="y" data-v="5"><span>5 年</span></button></div></section>
+  <section class="nq"><h2>一個月給你多少錢，你會願意放下工作好好休息？</h2><p>想一想停工後，每個月還是要付的錢。金額是估計值，請改成客戶的數字。</p><div class="nr"><label for="n-liv">生活費<small>三餐、水電、交通</small></label><div class="ns"><button type="button" data-d="-1000" data-i="liv" aria-label="減少">−</button><input type="number" id="n-liv" inputmode="numeric" min="0" step="1000" value="30000"><button type="button" data-d="1000" data-i="liv" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-hou">房貸或房租<small>沒有就填 0</small></label><div class="ns"><button type="button" data-d="-1000" data-i="hou" aria-label="減少">−</button><input type="number" id="n-hou" inputmode="numeric" min="0" step="1000" value="25000"><button type="button" data-d="1000" data-i="hou" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-kid">孩子的費用<small>學費、安親、保母</small></label><div class="ns"><button type="button" data-d="-1000" data-i="kid" aria-label="減少">−</button><input type="number" id="n-kid" inputmode="numeric" min="0" step="1000" value="15000"><button type="button" data-d="1000" data-i="kid" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-par">孝親費<small>給爸媽的生活費</small></label><div class="ns"><button type="button" data-d="-1000" data-i="par" aria-label="減少">−</button><input type="number" id="n-par" inputmode="numeric" min="0" step="1000" value="5000"><button type="button" data-d="1000" data-i="par" aria-label="增加">＋</button></div><i>元</i></div><div class="nr"><label for="n-oth">其他固定支出<small>保費、車貸、其他貸款</small></label><div class="ns"><button type="button" data-d="-1000" data-i="oth" aria-label="減少">−</button><input type="number" id="n-oth" inputmode="numeric" min="0" step="1000" value="5000"><button type="button" data-d="1000" data-i="oth" aria-label="增加">＋</button></div><i>元</i></div><div class="nt"><span>每月需要</span><b id="n-mon"></b></div></section>
+  <section class="nq"><h2>你想用到哪些自費治療？</h2><p>可以複選，會自動加總。</p><div class="no"><button type="button" data-g="c" data-v="84"><span>標靶藥用一年<small>以每月 7 萬計；貴的每月 20 萬</small></span></button><button type="button" data-g="c" data-v="22"><span>達文西手術一次<small>約 14～30 萬</small></span></button><button type="button" data-g="c" data-v="85"><span>質子治療一次<small>約 70～100 萬</small></span></button><button type="button" data-g="c" data-v="150"><span>免疫細胞治療<small>約 96～300 萬以上</small></span></button></div><div style="height:8px"></div><div class="nr"><label for="n-cure">治療自費合計<small>也可以直接改數字</small></label><div class="ns"><button type="button" data-d="-10" data-i="cure" aria-label="減少">−</button><input type="number" id="n-cure" inputmode="numeric" min="0" step="10" value="84"><button type="button" data-d="10" data-i="cure" aria-label="增加">＋</button></div><i>萬</i></div></section>
+  <section class="nq"><h2>現在已經有多少準備？</h2><p>沒有就留 0。</p><div class="nr"><label for="n-ins">已有的一次金保額<small>癌症、重大傷病、重大疾病險</small></label><div class="ns"><button type="button" data-d="-10" data-i="ins" aria-label="減少">−</button><input type="number" id="n-ins" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="ins" aria-label="增加">＋</button></div><i>萬</i></div><div class="nr"><label for="n-med">療程型、實支實付<small>能用在上面自費治療的額度</small></label><div class="ns"><button type="button" data-d="-10" data-i="med" aria-label="減少">−</button><input type="number" id="n-med" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="med" aria-label="增加">＋</button></div><i>萬</i></div><div class="nr"><label for="n-sav">願意動用的存款<small>不含緊急預備金</small></label><div class="ns"><button type="button" data-d="-10" data-i="sav" aria-label="減少">−</button><input type="number" id="n-sav" inputmode="numeric" min="0" step="10" value="0"><button type="button" data-d="10" data-i="sav" aria-label="增加">＋</button></div><i>萬</i></div></section>
+  <section class="nq"><h2>只想顧癌症，還是其他重大疾病也一起？</h2><p>癌症專屬的保障集中，重大疾病型的範圍比較廣。</p><div class="no v"><button type="button" data-g="t" data-v="c"><span>癌症專屬<small>HRC、HC、SC</small></span></button><button type="button" data-g="t" data-v="w"><span>連其他重大疾病一起<small>NCIC、TED、HDD、10TSDD、10TDD</small></span></button><button type="button" data-g="t" data-v="a"><span>都看看<small>全部一起比較</small></span></button></div></section>
+</div>
+
+<div class="section-label d-only">選擇試算險種</div>
+<div class="product-grid d-only" id="product-grid"></div>
 
 <div class="section-label">投保條件</div>
 <div class="input-card">
@@ -245,7 +288,7 @@ details.cov-list[open] summary::after{content:'－'}
       <input type="number" id="age" min="0" max="70" value="35" inputmode="numeric">
       <div class="input-hint">各險種支援年齡不同，自動判斷</div>
     </div>
-    <div class="field">
+    <div class="field d-only">
       <label>保險金額</label>
       <div class="toggle-group">
         <input type="radio" name="amtmode" id="am-max" value="max" checked><label for="am-max">各商品最高</label>
@@ -272,14 +315,16 @@ details.cov-list[open] summary::after{content:'－'}
       </div>
     </div>
   </div>
-  <div class="error-msg" id="error-msg"></div>
-  <button class="calc-btn" onclick="calculate()">
+  <div class="error-msg d-only" id="error-msg"></div>
+  <button class="calc-btn d-only" onclick="calculate()">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
     立即試算
   </button>
 </div>
 
-<div id="results">
+<div class="n-only" id="n-r" style="scroll-margin-top:80px"></div>
+
+<div id="results" class="d-only">
   <div class="section-label">保費比較</div>
   <div class="summary-table-wrap"><table class="summary-table" id="summary-table"></table></div>
   <div id="skip-note" style="font-size:12.5px;color:var(--text2);margin:-4px 2px 10px;line-height:1.7"></div>
@@ -300,7 +345,7 @@ details.cov-list[open] summary::after{content:'－'}
 
 <div class="section-label">癌症分期與給付對照</div>
 <div class="criteria-card">
-  <div class="criteria-title">🎗️ 初期、輕度、重度癌症怎麼分</div>
+  <div class="criteria-title">初期、輕度、重度癌症怎麼分</div>
   <div class="criteria-block">
     <div class="criteria-badge blue">初期癌症</div>
     <div class="criteria-desc">原位癌或零期癌、第一期惡性類癌、第二期（含）以下非惡性黑色素瘤皮膚癌等。<strong>TED35、TED、HDD 給付保額 5%</strong>；<strong>HRC、HC、SC 給付 10%</strong>（初期或輕度擇一）；ZDDR2、TSDD、TDD 不給付。</div>
@@ -321,14 +366,17 @@ details.cov-list[open] summary::after{content:'－'}
 </div>
 
 <div class="section-label">癌症治療自費費用參考</div>
-<div class="ltc-cost-grid">
-  <div class="ltc-cost-card"><div class="ltc-icon">💊</div><div class="ltc-title">標靶／免疫藥物</div><div class="ltc-amount">約 <strong>6～20萬</strong><span>/月</span></div></div>
-  <div class="ltc-cost-card"><div class="ltc-icon">🤖</div><div class="ltc-title">達文西手術</div><div class="ltc-amount">約 <strong>14～30萬</strong><span>/次</span></div></div>
-  <div class="ltc-cost-card"><div class="ltc-icon">⚛️</div><div class="ltc-title">質子治療</div><div class="ltc-amount">約 <strong>70～100萬</strong><span>/療程</span></div></div>
-  <div class="ltc-cost-card"><div class="ltc-icon">☢️</div><div class="ltc-title">重粒子治療</div><div class="ltc-amount">約 <strong>90～150萬</strong><span>/療程</span></div></div>
-  <div class="ltc-cost-card"><div class="ltc-icon">🧬</div><div class="ltc-title">免疫細胞治療</div><div class="ltc-amount">約 <strong>96～300萬以上</strong><span>/療程</span></div></div>
-  <div class="ltc-cost-card"><div class="ltc-icon">💼</div><div class="ltc-title">治療期間收入中斷</div><div class="ltc-amount"><strong>依個人</strong><span>月收入</span></div></div>
-</div>
+<style>
+  .cc{list-style:none;margin:0 0 12px;padding:4px 16px;background:#fff;border:1px solid #e3e9f2;border-radius:18px}
+  .cc li{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid #e3eaf4}.cc li:first-child{border-top:0}
+  .ci{width:48px;height:48px;flex:none;padding:9px;border-radius:14px;background:#134a8c;fill:none;stroke:#fff;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
+  .ci .g{stroke:#f2b93f}.ci .gf{fill:#f2b93f;stroke:#f2b93f}
+  .cc b{flex:1;min-width:0;font-size:16px;line-height:1.4;color:#101826}
+  .cc span{flex:none;text-align:right;white-space:nowrap;font-size:20px;font-weight:700;line-height:1.25;color:#8a5a05}.cc small{display:block;font-size:14px;font-weight:400;color:#4b5a70}
+  @media(max-width:379px){.cc li{gap:10px}.cc span{font-size:18px}}
+  @media(min-width:760px){.cc{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.cc li:nth-child(2){border-top:0}}
+  </style>
+<ul class="cc"><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect x="6" y="15" width="36" height="18" rx="9"/><path d="M24 15v18"/><path class="g" d="M30 21h5"/></g><path class="g" d="M37 33v8M33 37h8"/></svg><b>標靶／免疫藥物</b><span>6～20 萬<small>每月</small></span></li><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h16M14 42v-9"/><circle cx="14" cy="28" r="5"/><path d="M17 24l9-11"/><circle cx="29" cy="10" r="4"/><path d="M32 13l6 8"/><path class="g" d="M38 21l-5 5v6M38 21l5 5v6"/></svg><b>達文西手術</b><span>14～30 萬<small>每次</small></span></li><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.500"/><ellipse cx="24" cy="24" rx="19" ry="7.500" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.500" transform="rotate(120 24 24)"/><circle class="gf" cx="24" cy="24" r="4"/></svg><b>質子治療</b><span>70～100 萬<small>每療程</small></span></li><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h13M4 24h15M4 32h13"/><path d="M33 11a13 13 0 1 1 0 26 13 13 0 0 1-9-4M24 15a13 13 0 0 1 9-4"/><circle class="g" cx="33" cy="24" r="6"/><circle class="gf" cx="33" cy="24" r="1.500"/></svg><b>重粒子治療</b><span>90～150 萬<small>每療程</small></span></li><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13"/><path d="M24 11V5M24 43v-6M11 24H5M43 24h-6M14.800 14.800l-4.200-4.200M37.400 37.400l-4.200-4.200M14.800 33.200l-4.200 4.200M37.400 10.600l-4.200 4.200"/><circle class="g" cx="24" cy="24" r="5"/></svg><b>免疫細胞治療</b><span>96～300 萬以上<small>每療程</small></span></li><li><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="15" width="38" height="26" rx="4"/><path d="M17 15v-4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v4"/><path class="g" d="M20 23v10M28 23v10"/></svg><b>治療期間收入中斷</b><span>依月收入<small>每個人不同</small></span></li></ul>
 <div style="font-size:13px;color:var(--text2);margin-bottom:20px;padding:0 2px;line-height:1.8">標靶／免疫藥物、質子、重粒子、免疫細胞治療取自 HRC 商品 DM（2027 年 1 月版）；達文西手術為市場公開行情區間。實際依各醫院公告收費為準。</div>
 
 <div class="footer-note">
@@ -355,6 +403,7 @@ details.cov-list[open] summary::after{content:'－'}
 
 </div>
 
+<div class="nf n-only" id="nf"><div><p><b id="nf-a"></b><span id="nf-b"></span></p><button type="button" id="nf-go">看建議</button></div></div>
 <script>
 const RATES = {"HRC":{"10":{"male":[390,400,410,420,430,440,450,460,470,480,490,500,510,523,536,549,562,575,588,601,614,627,640,659,678,697,716,735,754,773,792,811,830,861,892,923,954,985,1020,1055,1090,1125,1160,1248,1336,1424,1512,1600],"female":[409,417,425,435,444,454,463,473,482,492,501,511,520,530,539,549,558,568,577,587,596,606,615,627,638,650,661,673,684,696,707,719,730,746,762,778,794,810,834,858,882,906,930,986,1042,1098,1154,1210],"min":18},"20":{"male":[218,224,230,236,242,248,254,260,266,272,278,284,290,300,309,319,328,338,347,357,366,376,385,402,418,435,451,468,484,501,517,534,550,594,638,682,726,770],"female":[230,235,240,246,252,258,264,270,276,282,288,294,300,307,314,321,328,335,342,349,356,363,370,379,388,397,406,415,424,433,442,451,460,495,530,565,600,635],"min":18}},"NCIC":{"10":{"male":[455,464,472,481,489,498,506,515,523,532,540,553,565,578,590,603,615,628,640,653,665,677,689,701,713,725,737,749,761,773,785,801,817,833,849,865,881,897,913,929,945,970,995,1019,1044,1069,1094,1119,1143,1168,1193,1380,1568,1755,1942,2130,2317,2504,2691,2879,3066],"female":[435,444,452,461,469,478,486,495,503,512,520,531,542,553,564,575,586,597,608,619,630,641,652,663,674,685,696,707,718,729,740,756,771,787,802,818,833,849,864,880,895,912,929,946,963,980,996,1013,1030,1047,1064,1152,1239,1327,1414,1502,1589,1677,1764,1852,1939],"min":0},"20":{"male":[250,255,260,265,270,275,280,285,290,295,300,307,314,321,328,335,342,349,356,363,370,378,386,394,402,410,418,426,434,442,450,458,466,474,482,490,498,506,514,522,530,572,614,656,698,740,782,824,866,908,950],"female":[240,245,250,255,260,265,270,275,280,285,290,296,302,308,314,320,326,332,338,344,350,357,363,370,376,383,389,396,402,409,415,424,433,442,451,460,469,478,487,496,505,530,554,579,603,628,652,677,701,726,750],"min":0}},"TED35":{"10":{"male":[725,728,730,733,735,738,740,743,745,748,750,753,755,758,760,768,776,784,792,800,808,816,824,832,840,850,860,871,881,891,901,911,922,932,942,1054,1165,1277,1388,1500],"female":[715,716,718,719,720,722,724,726,728,730,732,734,736,738,740,745,750,755,760,765,770,775,780,785,790,800,809,819,828,838,847,857,866,876,885,928,971,1014,1057,1100],"min":16},"20":{"male":[390,391,393,394,395,398,400,403,405,408,410,413,415,418,420,426,431,437,442,448,453,459,464,470,475,506,538,569,600,632,663,694,725,757,788,880,973,1065,1158,1250],"female":[385,386,388,389,390,392,394,396,398,400,402,404,406,408,410,415,419,424,428,433,437,442,446,451,455,471,487,503,519,535,550,566,582,598,614,645,676,708,739,770],"min":16}},"TED":{"10":{"male":[379,385,388,394,404,412,422,430,439,449,459,468,479,490,500,512,524,537,546,560,572,574,578,595,605,616,629,639,650,661,673,688,700,712,726,739,752,764,779,792,807,822,837,853,868,885,903,912,924,934,942,1000,1106,1169,1280,1351,1481,1662,1867,2121,2440],"female":[359,363,370,374,383,387,397,406,416,423,432,442,452,462,472,483,491,500,507,517,522,533,540,552,561,570,581,591,603,614,627,636,649,660,673,684,703,715,730,745,757,774,789,804,817,828,841,851,862,871,885,912,918,935,1014,1090,1143,1194,1267,1334,1402],"min":0},"20":{"male":[202,205,209,210,217,219,223,229,235,240,247,254,257,264,274,280,282,287,294,297,302,307,312,318,325,334,342,355,361,370,383,389,400,409,418,428,435,445,451,454,458,465,470,496,524,553,593,641,687,735,788],"female":[190,193,195,199,203,206,211,217,221,225,233,236,242,248,255,262,266,271,275,282,286,289,292,300,305,315,321,329,337,345,353,357,367,375,383,392,402,407,420,428,438,450,455,460,464,479,508,540,570,589,614],"min":0}},"HDD":{"min":0,"male":[160,161,165,166,171,174,176,180,183,187,190,197,201,205,212,216,220,223,229,233,235,238,244,250,255,262,269,277,284,291,300,309,318,326,331,340,348,355,362,369,385,392,399,419,438,461,495,526,564,606,645,704,759,813,863,910],"female":[150,153,155,158,159,162,166,170,173,176,180,185,189,195,199,204,208,213,216,223,225,228,232,236,238,243,247,252,257,261,275,282,287,292,296,301,307,312,317,323,360,344,352,362,371,394,422,449,477,496,510,546,579,610,639,665]},"TSDD":{"min":20,"male":[370,419,468,517,566,615,664,713,762,811,860,974,1088,1202,1316,1430,1544,1658,1772,1886,2000,2190,2380,2570,2760,2950,3140,3330,3520,3710,3900,4337,4774,5211,5648,6085,6522,6959,7396,7833,8270,8807,9344,9881,10418,10955,11492,12029,12566,13103,13640],"female":[400,444,488,532,576,620,664,708,752,796,840,931,1022,1113,1204,1295,1386,1477,1568,1659,1750,1880,2010,2140,2270,2400,2530,2660,2790,2920,3050,3354,3658,3962,4266,4570,4874,5178,5482,5786,6090,6480,6870,7260,7650,8040,8430,8820,9210,9600,9990]},"TDD":{"min":20,"male":[84,91,100,110,123,139,158,181,208,241,278,323,373,429,488,552,619,692,771,852,940,1031,1131,1237,1352,1475,1609,1757,1919,2106,2335,2576,2869,3195,3481,3768,4054,4341,4627,4914,5200,5640,6080,6520,6960,7400,7840,8280,8720,9160,9600],"female":[92,105,115,118,161,180,210,240,271,306,342,379,420,461,507,554,606,662,719,776,830,879,927,974,1024,1077,1134,1193,1258,1331,1415,1500,1601,1712,1832,1961,2104,2264,2447,2665,2940,3226,3512,3798,4084,4370,4656,4942,5228,5514,5800]},"HC":{"10":{"min":0,"male":[225,229,234,238,243,247,251,256,260,265,269,274,280,285,291,296,301,307,312,318,323,331,338,346,353,361,369,376,384,391,399,407,414,422,429,437,445,452,460,467,475,483,491,499,507,515,522,530,538,546,554,565,575,586,597,608,618,629,640,650,661,669,676,684,691,699,706,714,721,729,736],"female":[224,228,233,237,242,246,250,255,259,264,268,273,279,284,290,295,300,306,311,317,322,330,337,345,352,360,368,375,383,390,398,405,413,420,427,435,442,449,456,464,471,476,480,485,489,494,498,503,507,512,516,521,526,531,536,541,546,551,556,561,566,570,574,578,582,586,589,593,597,601,605]},"20":{"min":0,"male":[118,120,123,125,127,130,132,134,136,139,141,144,147,150,153,156,158,161,164,167,170,174,178,182,186,190,194,198,202,206,210,216,223,229,235,242,248,254,260,267,273,279,285,292,298,304,310,316,323,329,335,345,354,364,373,383,392,402,411,421,430,440,451,461,472,482],"female":[117,119,122,124,126,129,131,133,135,138,140,143,146,149,152,155,157,160,163,166,169,173,177,181,185,189,193,197,201,205,209,215,222,228,234,241,247,253,259,266,272,276,279,283,287,291,294,298,302,305,309,314,318,323,327,332,336,341,345,350,354,362,369,377,384,392]}},"SC":{"10":{"min":55,"male":[159,171,181,195,208,221,234,247,261,276,290,305,319,334,348,361,373,383,393,396,397,398,399,400,401,402],"female":[142,148,154,160,167,173,180,189,196,204,213,222,231,239,248,257,264,272,280,286,293,298,301,303,304,305]},"20":{"min":55,"male":[236,249,262,275,288,302,315,328,341,354,367,379,391,402,413,423],"female":[192,199,207,215,223,232,240,248,257,265,274,282,290,298,305,313]}},"ZDDR2":{"min":0,"male":[131,134,136,139,141,144,146,149,151,154,156,159,162,166,169,172,175,178,182,185,188,193,197,202,206,211,215,220,224,229,233,240,247,254,261,268,275,282,289,296,303,310,317,323,331,338,344,351,358,365,372,383,394,404,415,426,436,448,458,469,480,498,516,534,552,570],"female":[130,133,135,138,140,143,145,148,150,153,155,158,161,165,168,171,174,177,181,184,187,192,196,201,205,210,214,219,223,228,232,239,246,253,260,267,274,281,288,295,302,306,310,314,318,323,327,331,335,339,343,348,353,358,363,369,374,379,384,389,394,403,412,420,429,438]}};
 // 費率單位：NCIC／TED35／TED／HDD 每萬元；TSDD／TDD 每 10 萬元
@@ -548,6 +597,59 @@ document.querySelectorAll('input[name=amtmode]').forEach(i => i.addEventListener
   document.getElementById('amt-hint').textContent = same ? '所有商品用同一保額比較（萬元）' : 'NCIC・TED35・TED 500 萬、HDD・ZDDR2 2,000 萬、HRC・HC・TSDD 300 萬、TDD 200 萬、SC 100 萬';
 }));
 calculate();
+// ── 先談需求：停工支出 ＋ 治療自費 － 已有準備 ＝ 缺口 → 各商品保額 ──
+{
+const $=i=>document.getElementById(i), yen=n=>Math.round(n).toLocaleString('en-US'), f=n=>(Math.round(n*10)/10).toLocaleString('en-US');
+const N={y:'3',t:'c',pct:100,c:new Set(['84'])}, CAN=['HRC','HC','SC'];
+// 確診重度癌症當下一次給付的倍數；HRC 特定治療 20% 限繳費期間且有條件，不計入
+const ONCE={TSDD:1.6}, MIN={HRC:()=>50,HC:()=>30,SC:()=>30,NCIC:()=>10,TED35:()=>10,TED:()=>10,ZDDR2:()=>10,HDD:a=>a<=30?30:20,TSDD:a=>a<=40?20:10,TDD:a=>a<=25?100:50};
+const val=i=>Math.max(0,+$('n-'+i).value||0), rad=n=>document.querySelector(`input[name=${n}]:checked`).value, isNeed=()=>document.body.classList.contains('need');
+function need(){const mon=['liv','hou','kid','par','oth'].reduce((a,i)=>a+val(i),0),live=mon*12*N.y/10000,cure=val('cure'),have=val('ins')+val('sav')+Math.min(val('med'),cure),gap=Math.max(0,live+cure-have);return{mon,live,cure,have,gap,want:gap*N.pct/100}}
+function plans(q){const age=parseInt($('age').value);if(isNaN(age))return null;const per=+rad('period'),g=rad('gender');
+  return ORDER.filter(k=>k!=='ZDDR2'&&(N.t==='a'||CAN.includes(k)===(N.t==='c'))).map(k=>{const p=PROD[k],once=ONCE[k]||1,max=p.max(age);
+    const amt=Math.max(MIN[k](age),Math.ceil(q.want/once/10-1e-9)*10),buy=Math.min(amt,max);let x=null,chg=false;
+    for(const t of [per,per===10?20:10]){if(!p.renew&&!p.terms[t])continue;const c=calcProd(k,age,g,t,'same',buy,'std',+rad('disc'));if(c.ok){x=c;chg=!p.renew&&t!==per;break}if(p.renew)break}
+    if(!x){const a=Object.values(p.terms);return{k,p,bad:`可投保 ${Math.min(...a.map(v=>v[0]))}～${Math.max(...a.map(v=>v[1]))} 歲`}}
+    return{k,p,x,buy,chg,pay:buy*once,lack:Math.max(0,q.want-buy*once)}}).sort((a,b)=>!!a.bad-!!b.bad||(a.x&&b.x?(a.lack>0)-(b.lack>0)||a.x.annualDisc-b.x.annualDisc:0))}
+function early(x){if(x.k==='NCIC')return'取得重大傷病卡就給付';const a=x.early,b=x.mild;if(!a&&!b)return'不給付';const w=n=>f(n/10000)+' 萬';return a&&b&&a!==b?`${w(a)}／${w(b)}`:w(a||b)}
+function card(o){if(o.bad)return`<div class="nc off"><div class="h"><h3>${o.p.name}<small>${o.k}</small></h3></div><p class="w">${o.bad}</p></div>`;
+  const x=o.x,nx=x.periods&&x.periods[1],fy=o.k==='NCIC'||o.k==='HRC'?'1.06':o.k==='HC'||o.k==='SC'?'1.1':'';
+  return`<div class="nc"><div class="h"><h3>${o.p.name}<small>${o.k}，${o.p.renew?'10 年期、保證續保':x.term+' 年期'}，保障到 ${o.p.cover(parseInt($('age').value),x.term)}</small></h3><span class="tg ${o.lack>.05?'lack':''}">${o.lack>.05?`還差 ${f(o.lack)} 萬`:'補滿缺口'}</span></div>
+  <div class="pr">${yen(x.annualDisc)} 元<small>每年，月繳約 ${yen(x.monthly)} 元</small></div>
+  <dl><div><dt>保額</dt><dd>${o.buy} 萬</dd></div><div><dt>重度癌症一次給付</dt><dd>${f(o.pay)} 萬</dd></div><div><dt>初期／輕度癌症</dt><dd>${early(x)}</dd></div><div><dt>沒用到</dt><dd>${o.k==='TDD'?`身故約 ${f(x.endBen/10000)} 萬`:o.k==='HRC'?`身故、100 歲約 ${f(x.endBen/10000)} 萬<br><small style="font-weight:400">會扣掉已領的給付</small>`:x.endBen?`${x.endLabel} ${f(x.endBen/10000)} 萬`:'沒有滿期金'}</dd></div></dl>
+  ${o.k==='HRC'?'<p class="w" style="color:#17603c">繳費期間做標靶、質子等特定治療，再給保額 20%，以 1 次為限；放化療按次給付。</p>':''}${nx?`<p class="w">${nx.age} 歲續保後，年繳約 ${yen(nx.prem*+rad('disc'))} 元。</p>`:''}${fy?`<p class="w">第 1 年罹癌只給年繳保費 ×${fy}，第 2 年起才是上面的金額。</p>`:''}${o.chg?`<p class="w">${rad('period')} 年期不能投保，改用 ${x.term} 年期計算。</p>`:''}
+  <button type="button" class="nb" data-go="${o.k}">看完整給付明細</button></div>`}
+function draw(){if(!isNeed())return;
+  document.querySelectorAll('.no button').forEach(b=>{const d=b.dataset,y=d.g==='c'?N.c.has(d.v):N[d.g]===d.v;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+  const q=need();$('n-mon').textContent=yen(q.mon)+' 元';$('nf-a').textContent=q.gap?`還缺 ${f(q.gap)} 萬`:'準備已足夠';$('nf-b').textContent=`需要 ${f(q.live+q.cure)} 萬，已有 ${f(q.have)} 萬`;
+  const R=$('n-r');if(!q.gap){R.innerHTML='<div class="nk"><div class="k" style="font-size:32px">準備已足夠</div><p>現有的準備已經蓋過需要的金額。可以再確認這些錢生病時是否真的拿得出來。</p></div>';return}
+  const Lp=plans(q);
+  let h=`<div class="nk"><p>癌症保障還缺</p><div class="k">${f(q.gap)}<small>萬元</small></div><dl><div><dt>停工 ${N.y} 年的生活支出</dt><dd>${f(q.live)} 萬</dd></div><div><dt>治療自費</dt><dd>＋ ${f(q.cure)} 萬</dd></div><div><dt>已有準備</dt><dd>－ ${f(q.have)} 萬</dd></div></dl>
+   <p class="t">這次先補多少？</p><div class="np">${[100,80,60,50].map(v=>`<button type="button" data-p="${v}" class="${N.pct===v?'on':''}" aria-pressed="${N.pct===v}">${v===100?'全部':v+'%'}</button>`).join('')}</div>${N.pct<100?`<p style="margin-top:8px">這次先補 ${f(q.want)} 萬。</p>`:''}</div>`;
+  if(!Lp)h+='<div class="nc"><h3>輸入年齡，就能看到保費</h3></div>';
+  else h+='<div class="section-label">各要買多少保額</div>'+Lp.map(card).join('')+`<div class="nc"><h3>療程型可以一起搭配<small>HCAB2＋HCAR2</small></h3><p style="margin:6px 0 0">一次金顧生活，療程型顧治療費。它不談保額，談單位數：每 1 單位是 200 萬醫療總帳戶。<a href="./hcab-calculator.html">看療程型試算</a></p></div>
+   <button type="button" class="nb p" id="n-copy">複製規劃摘要</button><div id="n-out"></div><div style="font-size:14px;line-height:1.7;color:#4b5a70;margin:12px 2px 24px">保額進位到 10 萬，不計健康促進加成。保費已依上面的繳費折扣計算。費用為估計值，癌症分期、等待期與給付以保單條款為準。</div>`;
+  R.innerHTML=h}
+function nav(){document.querySelectorAll('.v2-nav a:not(.home)').forEach(a=>{const t=document.querySelector(a.getAttribute('href'));a.style.display=t&&t.offsetParent===null?'none':''})}
+function mode(m){const n=m==='need';document.body.classList.toggle('need',n);$('nf').hidden=!n;document.querySelectorAll('.nm button').forEach(b=>{const y=b.dataset.m===m;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});try{localStorage.setItem('cancerMode',m)}catch(e){}draw();nav()}
+function go(k){const o=(plans(need())||[]).find(o=>o.k===k);if(!o||o.bad)return;SEL.clear();SEL.add(k);document.querySelectorAll('.prod-card').forEach(e=>{const y=e.dataset.prod===k;e.classList.toggle('active',y);e.querySelector('.prod-check').textContent=y?'✓':''});
+  $('am-same').checked=true;$('am-same').dispatchEvent(new Event('change',{bubbles:true}));$('amount').value=o.buy;$('h-std').checked=true;if(!o.p.renew)$('p-'+o.x.term).checked=true;mode('direct');calculate();$('results').scrollIntoView()}
+function summary(){const q=need(),L=(plans(q)||[]).filter(o=>!o.bad);return['【癌症保障需求規劃】',`希望停工休養：${N.y} 年`,`每月需要：${yen(q.mon)} 元，共 ${f(q.live)} 萬元`,`治療自費：${f(q.cure)} 萬元`,`已有準備：${f(q.have)} 萬元`,`還缺：${f(q.gap)} 萬元${N.pct<100?`，這次先補 ${f(q.want)} 萬元`:''}`,'',...L.map(o=>`・${o.p.name}（${o.k}）${o.buy} 萬，年繳 ${yen(o.x.annualDisc)} 元，重度一次給付 ${f(o.pay)} 萬${o.lack>.05?`，還差 ${f(o.lack)} 萬`:''}`),'','費用為估計值，實際保費與給付以保單條款及核保結果為準。'].join('\n')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m){mode(d.m);document.querySelector('.nm').scrollIntoView({block:'center'})}
+  else if(d.g==='c'){N.c.has(d.v)?N.c.delete(d.v):N.c.add(d.v);$('n-cure').value=[...N.c].reduce((a,x)=>a+ +x,0);draw()}
+  else if(d.g){N[d.g]=d.v;draw()}
+  else if(d.d&&d.i){const i=$('n-'+d.i);i.value=Math.max(0,(+i.value||0)+ +d.d);if(d.i==='cure')N.c.clear();draw()}
+  else if(d.p&&b.closest('.np')){N.pct=+d.p;draw()}
+  else if(d.go)go(d.go);
+  else if(b.id==='nf-go')$('n-r').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else if(b.id==='n-copy'){const t=summary(),fail=()=>{$('n-out').innerHTML='<textarea readonly rows="13" style="width:100%;margin-top:8px;font:16px/1.6 var(--sans);padding:12px;border:1.5px solid #c8d5e7;border-radius:12px"></textarea>';const a=$('n-out').firstChild;a.value=t;a.select()};
+    try{navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製，可以貼到 LINE'},fail)}catch(x){fail()}}});
+document.addEventListener('input',e=>{if(e.target.id==='n-cure')N.c.clear();if(e.target.closest('.nq,.input-card'))draw()});
+document.addEventListener('change',e=>{if(e.target.closest('.input-card'))draw()});
+document.addEventListener('DOMContentLoaded',nav);
+let m='need';try{m=localStorage.getItem('cancerMode')||m}catch(e){}mode(m);
+}
 </script>
 <script src="./assets/v2.js"></script>
 <script src="./assets/age.js"></script>
