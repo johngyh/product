@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>南山人壽 活力洋溢特定重大傷病定期健康保險 10TSDD 試算系統｜29項重大傷病</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><title>南山人壽 活力洋溢特定重大傷病定期健康保險 10TSDD 試算系統｜29項重大傷病</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -18,360 +14,147 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="活力洋溢特定重大傷病定期健康保險 10TSDD 保費與保障試算">
 <meta name="theme-color" content="#0b2e5c">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-
-  :root{
-    --navy:#0b2e5c;
-    --navy-2:#134a8c;
-    --navy-3:#1c63b3;
-    --gold:#c9860f;
-    --gold-hi:#e3a635;
-    --gold-deep:#a8710c;
-    --cream:#f3f6fb;
-    --paper:#ffffff;
-    --ink:#101826;
-    --muted:#71809a;
-    --line:#d8e0ec;
-    --blue:#5b9bd5;
-    --teal:#2f9e9e;
-    --coral:#c23b3b;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:"Noto Sans TC",sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  header{
-    background:linear-gradient(135deg,var(--navy) 0%, var(--navy-3) 100%);
-    color:var(--gold-hi);
-    padding:36px 28px 30px;
-    text-align:center;
-    border-bottom:3px solid var(--gold);
-  }
-  header .eyebrow{ font-family:"DM Mono",monospace; letter-spacing:.2em; font-size:12px; color:#a9bcd6; text-transform:uppercase; }
-  header h1{ font-family:"Noto Serif TC",serif; font-weight:900; font-size:clamp(24px,3.6vw,36px); margin:8px 0 6px; }
-  header p{ color:#cdd7e6; font-size:14px; margin:0; }
-
-  .wrap{max-width:1140px;margin:0 auto;padding:28px 20px 60px;}
-  .grid{ display:grid; grid-template-columns:340px 1fr; gap:22px; }
-  @media (max-width:860px){ .grid{grid-template-columns:1fr;} }
-
-  .card{
-    background:var(--paper); border:1px solid var(--line); border-radius:14px;
-    padding:22px; box-shadow:0 4px 18px rgba(11,31,58,.06);
-  }
-  .card h2{
-    font-family:"Noto Serif TC",serif; font-size:18px; color:var(--navy); margin:0 0 16px;
-    padding-bottom:10px; border-bottom:2px solid var(--gold); display:flex; align-items:center; gap:8px;
-  }
-  .field{margin-bottom:18px;}
-  .field label{ display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500; }
-  .field .val{ font-family:"DM Mono",monospace; color:var(--navy); font-weight:500; }
-  input[type=range]{ width:100%; accent-color:var(--gold); }
-  input[type=number]{
-    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
-    font-family:"DM Mono",monospace; font-size:15px; color:var(--navy); background:#e7f0fb;
-  }
-  .toggle-group{ display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .toggle-group button{
-    flex:1; padding:10px 6px; border:none; background:#ffffff; color:var(--navy);
-    font-family:"Noto Sans TC",sans-serif; font-size:13.5px; cursor:pointer; transition:.15s; border-right:1px solid var(--line);
-  }
-  .toggle-group button:last-child{border-right:none;}
-  .toggle-group button.active{ background:var(--navy); color:var(--gold-hi); font-weight:700; }
-  .hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.55;}
-
-  .results{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:20px; }
-  .stat{ background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%); border-radius:10px; padding:14px 16px; color:#e9eef6; }
-  .stat .label{font-size:11.5px;color:#9fb2ce;margin-bottom:5px;}
-  .stat .num{ font-family:"DM Mono",monospace; font-size:19px; font-weight:500; color:var(--gold-hi); }
-  .stat .sub{font-size:10.5px;color:#8fa2bd;margin-top:4px;}
-  .stat.gold{ background:linear-gradient(160deg,var(--gold-deep) 0%, var(--gold) 100%); }
-  .stat.gold .label{color:#fff0d0;} .stat.gold .num{color:#fff;font-size:21px;} .stat.gold .sub{color:#fff0d0;}
-  .stat.split{ background:linear-gradient(160deg,#0d3a6b 0%,#155a9e 100%); }
-  .stat.stat35{ background:linear-gradient(160deg,#0d5c5c 0%,#1a8a8a 100%); }
-  .stat.stat35 .num{ color:#c9f5f5; }
-  .stat.statTED{ background:linear-gradient(160deg,#7a5a12 0%,#a8710c 100%); }
-  .stat.statTED .num{ color:#ffe9b8; }
-  .stat .tag35{color:#7fd6d6;font-weight:700;}
-  .stat .tagTED{color:var(--gold-hi);font-weight:700;}
-
-  .product-block{ border-radius:10px; padding:14px 14px 4px; margin-bottom:16px; }
-  .product-block.pb35{ background:#fdf6e6; border:1.5px solid #e3c176; }
-  .product-block.pbTED{ background:#e8f8f8; border:1.5px solid #7ecece; }
-  .product-block .ptitle{
-    font-family:"Noto Serif TC",serif; font-weight:700; font-size:14px; margin-bottom:10px;
-    display:flex; align-items:center; gap:7px;
-  }
-  .product-block.pb35 .ptitle{ color:#1f7a7a; }
-  .product-block.pbTED .ptitle{ color:var(--gold-deep); }
-  .product-block .pdot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
-  .product-block .field{ margin-bottom:14px; }
-  .product-block.pb35 input[type=number]{ border-color:#7ecece; background:#f2fdfd; }
-  .product-block.pb35 input[type=number]:focus{ outline:2px solid var(--teal); }
-  .product-block.pbTED input[type=number]{ border-color:#e3c176; background:#fffaf0; }
-  .product-block.pbTED input[type=number]:focus{ outline:2px solid var(--gold-hi); }
-
-  .scrubber{ background:var(--navy); border-radius:12px; padding:16px 20px 18px; margin-bottom:18px; color:#e9eef6; }
-  .scrubber-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
-  .scrubber-top .ttl{ font-family:"Noto Serif TC",serif; font-size:15px; color:var(--gold-hi); }
-  .scrubber-top .now{ font-family:"DM Mono",monospace; font-size:13px; color:#cdd7e6; }
-  .scrubber-top .now b{color:var(--gold-hi); font-size:15px;}
-  #playBtn{
-    background:var(--gold); color:#2a1900; border:none; border-radius:20px;
-    padding:6px 16px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:"Noto Sans TC",sans-serif;
-  }
-  #playBtn:hover{ background:var(--gold-hi); }
-  input[type=range]#policyYear{ accent-color:var(--gold-hi); }
-  .status-chip{ display:inline-block; margin-top:8px; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:700; }
-  .status-chip.paying{ background:#5b9bd533; color:#c3ccd9; }
-  .status-chip.paidup{ background:#c9860f33; color:var(--gold-hi); }
-  .status-chip.partial{ background:#2f9e9e33; color:#9fe3e3; }
-  .status-chip.mature{ background:#c23b3b33; color:#ffb199; }
-
-  .chart-shell{ background:#ffffff; border:1px solid var(--line); border-radius:12px; padding:8px 4px 4px; }
-  svg{width:100%;height:auto;display:block;}
-  .zone-label{font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:700;}
-  .age-label{font-family:"DM Mono",monospace;font-size:11px;fill:#1c63b3;}
-  .axis-label{font-family:"DM Mono",monospace;font-size:10.5px;fill:#1c63b3;}
-  .callout{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;}
-
-  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);}
-  .legend span{display:inline-flex;align-items:center;gap:6px;}
-  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
-
-  details{margin-top:22px;}
-  summary{ cursor:pointer; font-family:"Noto Serif TC",serif; color:var(--navy); font-size:15px; padding:10px 0; }
-  table{ width:100%; border-collapse:collapse; font-family:"DM Mono",monospace; font-size:12.5px; margin-top:10px; }
-  th,td{ padding:6px 8px; text-align:center; border-bottom:1px solid var(--line); }
-  th{ background:var(--navy); color:var(--gold-hi); font-family:"Noto Sans TC",sans-serif; font-weight:500; position:sticky; top:0; }
-  tr.current-row td{background:#fff0d0;font-weight:700;}
-  .grid > .card{min-width:0;}
-  .ps-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14.5px;color:var(--navy);margin:-4px 0 8px;padding-left:10px;border-left:4px solid var(--gold);}
-  .period-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:18px;}
-  .ps{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:.2s;}
-  .ps .ps-age{font-size:12px;color:#71809a;}
-  .ps .ps-prem{font-family:"DM Mono",monospace;font-size:18px;font-weight:600;color:var(--navy);margin-top:2px;}
-  .ps .ps-sub{font-size:11px;color:#8a97ad;margin-top:2px;}
-  .ps.now{background:#fff6da;border-color:var(--gold);box-shadow:0 6px 16px -10px rgba(201,134,15,.6);}
-  .ps.now .ps-prem{color:#a8710c;}
-  .ps.done{opacity:.6;}
-  @keyframes pvgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .pvg{transform-box:fill-box;transform-origin:50% 100%;animation:pvgrow .6s cubic-bezier(.3,.8,.3,1);}
-  .pv{margin:18px 0 6px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;}
-  .pv h4{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--navy);margin:0 0 4px;}
-  .pv .pv-sub{font-size:12.5px;color:#71809a;margin-bottom:12px;}
-  .pv-bars{display:flex;align-items:flex-end;gap:10px;height:210px;padding:26px 4px 0;border-bottom:1.5px solid #c9d3e3;
-    background:repeating-linear-gradient(to top,transparent 0 51px,#eef2f8 51px 52px);}
-  .pv-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;}
-  .pv-val{font-family:"DM Mono",monospace;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:4px;transition:opacity .4s;white-space:nowrap;}
-  .pv-bar{width:min(62px,80%);background:#c8603f;border-radius:4px 4px 0 0;height:0;transition:height .55s cubic-bezier(.3,.8,.3,1),opacity .4s;}
-  .pv-col.future .pv-bar{opacity:.18;} .pv-col.future .pv-val{opacity:0;}
-  .pv-col.now .pv-bar{background:#b4461f;box-shadow:0 0 0 3px #f6d9cd;}
-  .pv-x{display:flex;gap:10px;padding:6px 4px 0;}
-  .pv-x div{flex:1;text-align:center;font-size:13px;color:var(--navy);min-width:0;}
-  .pv-x small{display:block;color:#71809a;font-size:11px;}
-  .pv-step-t{font-weight:700;font-size:13.5px;color:var(--navy);margin:18px 0 8px;}
-  .pv-steps{display:flex;align-items:flex-end;gap:6px;height:130px;}
-  .pv-step{flex:1;min-width:0;background:#f8e3dc;border-top:4px solid #c8603f;border-radius:6px 6px 0 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px 8px;transition:opacity .4s,background .3s;}
-  .pv-step b{font-family:"DM Mono",monospace;font-size:13.5px;color:var(--navy);white-space:nowrap;}
-  .pv-step span{font-size:11px;color:#71809a;margin-top:2px;white-space:nowrap;}
-  .pv-step.future{opacity:.35;} .pv-step.now{background:#f3cbbd;border-top-color:#b4461f;}
-  .pv-foot{font-size:11.5px;color:#71809a;margin-top:10px;}
-  @media(max-width:600px){.pv-val{font-size:12px;}.pv-step b{font-size:11.5px;}.pv-step span{font-size:10px;}.pv-bars{gap:6px;}}
-  .renew-wrap{margin-top:20px;min-width:0;}
-  .renew-wrap .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  .renew-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16px;color:var(--navy);margin-bottom:8px;padding-left:10px;border-left:4px solid var(--gold);}
-  table.renew td,table.renew th{text-align:center;white-space:nowrap;font-family:"DM Mono","Noto Sans TC",monospace;padding:8px 6px;font-size:12.5px;}
-  table.renew th{white-space:normal;line-height:1.35;font-family:"Noto Sans TC",sans-serif;}
-  table.renew td.rate{color:#71809a;}
-  .swipe-hint{display:none;font-size:11.5px;color:#71809a;margin:-2px 0 6px;}
-  @media(max-width:600px){table.renew th:last-child,table.renew td:last-child{display:none;} .swipe-hint{display:block;}}
-  table.renew td:first-child{font-family:"Noto Sans TC",sans-serif;}
-  table.renew tr.done td{color:#71809a;}
-  table.renew tr.current-row td{background:#fff0d0;}
-  table.renew td.cumul{color:var(--navy);font-weight:700;}
-  table.renew tr.total-row td{background:var(--navy)!important;color:#fff;font-weight:700;}
-  table.renew tr.total-row td.cumul{color:var(--gold-hi);}
-  .now-tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;}
-  .table-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;}
-  .tag-wrap{display:flex;flex-wrap:wrap;gap:7px;}
-  .tag{
-    background:#f3f6fb; border:1px solid var(--line); border-left:3px solid var(--tag-color,var(--line)); border-radius:8px;
-    padding:5px 10px; font-size:12px; color:var(--ink); white-space:nowrap;
-  }
-  .tag b{color:var(--navy);font-family:"DM Mono",monospace;margin-right:4px;}
-  .note{ font-size:12px; color:var(--muted); line-height:1.7; margin-top:16px; padding:12px 14px; background:#eef4fc; border-left:3px solid var(--gold); border-radius:4px; }
-  footer{text-align:center;color:var(--muted);font-size:11.5px;padding:20px;}
-  .stat.statN{ background:linear-gradient(160deg,#7a5a12 0%,#a8710c 100%); }
-  .stat.statN .num{ color:#ffe9b8; }
-  .product-block.pbN{ background:#fdf6e6; border:1.5px solid #e3c176; }
-  .product-block.pbN .ptitle{ color:var(--gold-deep); }
-  .product-block.pbN input[type=number]{ border-color:#e3c176; background:#fffaf0; }
-  .product-block.pbN input[type=number]:focus{ outline:2px solid var(--gold-hi); }
-  .toggle-group button:disabled{ background:#f1f4f9; color:#a9b4c6; }
-  .warn{ color:#c23b3b; font-size:11.5px; margin-top:6px; line-height:1.5; }
-  td.left, th.left{ text-align:left; }
-  .bt td{ text-align:left; vertical-align:top; font-family:"Noto Sans TC",sans-serif; font-size:12.5px; line-height:1.65; }
-  .bt td:first-child{ font-weight:700; white-space:nowrap; background:#fdf6e6; }
-  .bt ul{ margin:0; padding-left:16px; }
-  .chip{ cursor:pointer; border:1px solid #e1e6ef; border-left:4px solid #c9860f; background:#fff; border-radius:10px; padding:6px 10px; font-size:13px; color:var(--navy); font-family:inherit; text-align:left; line-height:1.4; }
-  .chip.sp{ border-left-color:#c23b3b; }
-  .chip b.n{ margin-right:6px; }
-  .chip.on{ background:#fff6da; border-color:#c9860f; }
-  .chip.sp.on{ background:#fdecea; border-color:#c23b3b; }
-  .chip .bdg{ margin-left:6px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chipdetail{ display:none; margin-top:8px; padding:10px 14px; border-radius:10px; background:#f4f6fb; border:1px solid #e1e6ef; font-size:13px; color:#33425b; line-height:1.7; }
-  .chipdetail.show{ display:block; }
-  .it{ border:1px solid #e1e6ef; border-left:4px solid #c9860f; border-radius:10px; background:#fff; margin:0 0 6px; }
-  .it.sp{ border-left-color:#c23b3b; }
-  .it > summary{ cursor:pointer; padding:8px 12px; font-size:13.5px; color:var(--navy); list-style:none; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
-  .it > summary::-webkit-details-marker{ display:none; }
-  .it > summary::after{ content:'＋'; margin-left:auto; color:#8a97ad; font-weight:700; }
-  .it[open] > summary::after{ content:'－'; }
-  .it > summary b.n{ color:#0b2e5c; min-width:20px; }
-  .it .bd{ padding:2px 14px 10px 34px; font-size:13px; color:#33425b; line-height:1.7; }
-  .bdg{ display:inline-block; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:10px; white-space:nowrap; }
-  .bdg.g30{ background:#f3c32f; color:#0b2e5c; }
-  .bdg.up{ background:#dff3e6; color:#1b7a43; }
-  .bdg.new{ background:#fde6e3; color:#b3322b; }
-  .win-ncic{ color:#1c63b3; font-weight:700; }
-  .win-ted{ color:#c23b3b; font-weight:700; }
-  .pill{ display:inline-block; padding:2px 10px; border-radius:12px; font-weight:700; white-space:nowrap; }
-  .pill.p0{ background:#fff; color:#a9b4c6; border:1px dashed #a9b4c6; }
-  .pill.p5{ background:#e7ebf2; color:#0b2e5c; }
-  .pill.p30{ background:#f3c32f; color:#0b2e5c; }
-  .pill.p100{ background:#1c63b3; color:#fff; }
-  .pill.t100{ background:#a31d5a; color:#fff; }
-
-
-
-  .chip{ cursor:pointer; border:1px solid #e1e6ef; border-left:4px solid #c9860f; background:#fff; border-radius:10px; padding:6px 10px; font-size:13px; color:var(--navy); font-family:inherit; text-align:left; line-height:1.4; }
-  .chip.sp{ border-left-color:#c23b3b; }
-  .chip b.n{ margin-right:6px; }
-  .chip.on{ background:#fff6da; border-color:#c9860f; }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chipdetail{ display:none; margin-top:8px; padding:10px 14px; border-radius:10px; background:#f4f6fb; border:1px solid #e1e6ef; font-size:13px; color:#33425b; line-height:1.7; }
-  .chipdetail.show{ display:block; }
-  .dot{ display:inline-block; width:10px; height:10px; border-radius:50%; }
-  .ck{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--navy); }
-  .ck input{ width:auto; }
-  .modal{ display:none; position:fixed; inset:0; background:rgba(15,28,52,.55); z-index:50; align-items:center; justify-content:center; padding:16px; }
-  .modal.show{ display:flex; }
-  .modalbox{ position:relative; background:#fff; border-radius:14px; max-width:640px; width:100%; max-height:88vh; overflow:auto; padding:22px 22px 18px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
-  #mClose{ position:absolute; top:10px; right:12px; border:0; background:#eef1f7; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:14px; color:var(--navy); }
-  .modalbox h3{ font-family:'Noto Serif TC',serif; color:var(--navy); margin:6px 0 8px; font-size:19px; }
-  .mtag{ display:inline-block; font-size:11.5px; font-weight:700; color:#fff; border-radius:10px; padding:2px 10px; }
-  .mtag.c1{ background:#c23b3b; } .mtag.c2{ background:#c9860f; }
-  .mdef{ font-size:13.5px; line-height:1.75; color:#33425b; background:#f4f6fb; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
-  .mtt{ font-size:13px; color:var(--navy); margin-bottom:6px; }
-  table.mt{ width:100%; border-collapse:collapse; font-size:13px; }
-  table.mt th, table.mt td{ border-bottom:1px solid #e1e6ef; padding:7px 8px; text-align:right; }
-  table.mt th.l, table.mt td.l{ text-align:left; }
-  table.mt .on{ background:#fff6da; }
-  table.mt .s{ font-size:11px; color:var(--muted); }
-  .mnote{ font-size:12px; color:var(--muted); line-height:1.65; margin-top:10px; }
-  .sectitle{ font-family:'Noto Serif TC',serif; color:var(--navy); font-size:15px; margin:18px 0 8px; }
-
-  .item-badge{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:20px;background:rgba(227,166,53,.18);border:1px solid rgba(227,166,53,.55);color:#ffd98a;font-size:14px;font-weight:700;letter-spacing:.05em;}
-  .hcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:22px 0 6px;box-shadow:0 4px 18px rgba(11,31,58,.06);}
-  .hcard-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
-  .hcard-head h3{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--navy);margin:0;}
-  .hbadge{background:var(--navy);color:var(--gold-hi);font-size:12px;padding:4px 12px;border-radius:20px;font-family:"DM Mono",monospace;}
-  table.health-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px;}
-  table.health-table th{background:var(--navy);color:var(--gold-hi);font-weight:500;padding:8px 6px;text-align:center;border:1px solid rgba(255,255,255,.12);}
-  table.health-table th.l{text-align:left;}
-  table.health-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;font-family:"DM Mono","Noto Sans TC",monospace;}
-  table.health-table td:first-child{text-align:left;font-weight:700;color:var(--navy);font-family:"Noto Sans TC",sans-serif;}
-  table.health-table td:nth-child(2){text-align:left;color:#3d4a5f;font-family:"Noto Sans TC",sans-serif;}
-  table.health-table .crit-cell{color:#8a97ad;transition:.15s;}
-  table.health-table .crit-cell.hl{background:#fff6da;color:var(--navy);font-weight:700;box-shadow:inset 0 0 0 2px var(--gold);}
-  table.health-table .gender-label{color:#8a97ad;}
-  table.health-table .gender-label.active{color:#134a8c;font-weight:700;}
-  table.health-table .a-col{color:#8a97ad;vertical-align:middle;font-family:"Noto Sans TC",sans-serif;}
-  table.health-table tr.trow td{background:#fdf1dc;font-weight:700;color:var(--navy);font-family:"Noto Sans TC",sans-serif;}
-  table.health-table td.coef{color:#c0392b;font-size:15px;}
-  .hnote{margin-top:12px;background:#fdf1dc;border:1px solid #e3a635;border-radius:10px;padding:11px 14px;font-size:12.5px;color:#3d4a5f;line-height:1.7;}
-</style>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<style>.jg-home{position:fixed;left:10px;top:10px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(11,46,92,.88);color:#e3a635;font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,46,92,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(227,166,53,.45)}.jg-home:hover{background:#0b2e5c}@media print{.jg-home{display:none}}</style>
-<link rel="stylesheet" href="./assets/v2.css">
-</head>
-<body class="v2">
-<a class="jg-home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a>
-<header class="v2-hero">
-  <div class="eyebrow">Nan Shan Life &nbsp;·&nbsp; 順可通訊處</div>
-  <h1>10TSDD　活力洋溢特定重大傷病定期健康保險<br>保單結構試算</h1>
-  <div class="item-badge">🛡️ 保障 29 項特定重大傷病</div>
-  <p>29 項特定重大傷病｜預備門診／住院／居家＋10 年生活照護｜保證續保</p>
-</header>
-
-<div class="wrap">
-  <div class="grid">
-    <div class="card">
-      <h2>投保條件</h2>
-      <div class="field">
-        <label>投保年齡（保險年齡）　<span class="val" id="ageVal">35</span> 歲</label>
-        <input type="range" id="age" min="0" max="70" value="35">
-        <div class="hint">投保年齡 20～70 歲；繳費 10 年、保障 10 年，期滿保證續保。<br><b>請輸入「保險年齡」</b>：投保時以足歲計算，未滿一歲的零數超過 6 個月者加算一歲，以後每經過一個保單年度加算一歲。</div>
-      </div>
-      <div class="field">
-        <label>性別</label>
-        <div class="toggle-group" id="genderToggle">
-          <button data-v="male" class="active">男性</button>
-          <button data-v="female">女性</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>投保金額（萬元）</label>
-        <input type="number" id="amount" value="300" min="0" step="10">
-        <div class="hint">20～40 歲最低 20 萬、41～70 歲最低 10 萬；累計最高 300 萬。<b>留空或輸入 0 代表不試算</b>。</div>
-        <div class="warn" id="amountWarn"></div>
-      </div>
-      <div class="field">
-        <label>健檢體位（第 3 保單年度起適用）</label>
-        <div class="toggle-group" id="clsToggle"><button data-v="A" class="active">A 級 ×1</button><button data-v="A+">A+ 級 ×1.05</button><button data-v="A++">A++ 級 ×1.1</button></div>
-        <div class="hint">前 2 保單年度一律適用 A 級；其後每 2 年依健檢結果調整。</div>
-      </div>
-
-    </div>
-
-    <div class="card">
-      <h2>保單結構試算</h2>
-      <div class="results" id="statsGrid"></div>
-      <div class="ps-title">每 10 年年繳保費（未扣折扣・依現行費率估算）</div>
-      <div class="period-strip" id="periodStrip"></div>
-      <div class="scrubber">
-        <div class="scrubber-top">
-          <div class="ttl">拖曳查看保單進度 ▸</div>
-          <div class="now">第 <b id="pyVal">0</b> 保單年度　·　您 <b id="pyAge">—</b> 歲　<button id="playBtn">▶ 播放</button></div>
-        </div>
-        <input type="range" id="policyYear" min="0" max="10" value="0" step="1">
-        <div id="statusChip" class="status-chip paying">保單剛生效</div>
-      </div>
-      <div class="chart-shell"><svg id="chart" viewBox="0 0 900 470"></svg></div>
-      <div class="legend" id="legendBox"></div>
-      <div class="hint" style="margin-top:8px;" id="chartHint"></div>
-      <div class="renew-wrap">
-        <div class="renew-title">📋 每 10 年保費一覽（保證續保・累計總保費）</div>
-        <div class="swipe-hint">← 表格可左右滑動，看「累計總保費」 →</div>
-        <div class="table-scroll" style="max-height:none;"><table id="renewBox" class="bt renew"></table></div>
-        <div class="note">本契約保險期間為 10 年，期滿後 30 日內交付續保保險費，本公司不得拒絕；每次續保期間為 10 年，續保時被保險人保險年齡不得超過 70 歲。續保時依續保生效當時陳報主管機關之費率及被保險人年齡重新計算保險費（不得針對個別被保險人身體狀況調整）。上表以現行費率表示意，實際以續保時費率為準。</div>
-      </div>
-    </div>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2e5c;--blue:#134a8c;--mid:#1c63b3;--sky:#e7f0fb;--gold:#e3a635;--gold-d:#8a5a05;--green:#1f7a4d;--ink:#101826;--sub:#4b5a70;--line:#d3ddeb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding-bottom:84px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1040px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bar{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+.bar .w{display:flex;align-items:center;gap:12px;height:52px}
+.bar a{color:#fff;text-decoration:none;font-size:15px;padding:10px 12px 10px 0;border-right:1px solid #ffffff40;white-space:nowrap}
+.bar h1{font-size:17px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1 small{font-weight:400;font-size:14px;margin-left:6px;color:#c9dbf3}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.in{padding:18px 24px 18px 0;display:grid;gap:14px;align-content:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.l{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-bottom:5px}
+.in input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:16px}
+.step{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{width:44px;flex:none;border:0;background:var(--sky);color:var(--navy);font-size:20px;font-weight:700}
+.step input{border:0;border-radius:0;text-align:center;height:43px;font-weight:700;padding:0}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.seg{display:flex;background:var(--sky);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;min-height:44px;font-size:15px;font-weight:500;color:var(--navy);padding:0 4px}
+.seg button.on{background:var(--blue);color:#fff;font-weight:700}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.amt{display:flex;gap:6px}.amt input{flex:1.3;font-weight:700}.amt button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:15px;padding:0}
+.amt button.on{border-color:var(--blue);background:var(--sky);font-weight:700;color:var(--blue)}
+.msg{font-size:14px;margin:0;color:var(--green);line-height:1.5}.msg.err{color:#b3261e}
+.rule{font-size:14px;color:var(--sub)}.rule summary{color:var(--mid);font-weight:500;padding:6px 0;cursor:pointer}.rule p{margin:0 0 8px}
+.out{background:var(--blue);color:#fff;padding:22px 24px;display:flex;flex-direction:column}
+.out p{margin:0}
+.big{font-size:clamp(40px,11vw,56px);font-weight:900;line-height:1.1;color:#ffd27a;white-space:nowrap}.big small{font-size:20px;font-weight:500;margin-left:4px}
+.out .s{font-size:14px;color:#d8e6f8;margin:4px 0 14px}
+.out dl{margin:0}.out dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #ffffff33;padding:9px 0}
+.out dt{font-size:15px}.out dt small{display:block;font-size:14px;color:#c9dbf3}.out dd{margin:0;font-size:19px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.in{padding:14px 0 18px}.out{margin:0 -16px;padding:18px 16px 10px}}
+</style>
+<div class="bar"><div class="w"><a href="./">工具箱</a><h1>10TSDD 活力洋溢<small>特定重大傷病</small></h1></div></div>
+<main class="w">
+<div class="top" id="top">
+ <section class="in" aria-label="投保條件">
+  <div class="two">
+   <div><label class="l" for="bday">生日（選填）</label><input id="bday" type="text" inputmode="text" autocomplete="off" placeholder="79/5/12"></div>
+   <div><label class="l" for="age">保險年齡</label><div class="step"><button type="button" id="am" aria-label="減一歲">−</button><input type="number" id="age" inputmode="numeric" min="0" max="60" value="35"><button type="button" id="ap" aria-label="加一歲">＋</button></div></div>
   </div>
+  <p class="msg" id="ageMsg" role="status" hidden></p>
+  <div class="two gc"><div><span class="l">性別</span><div class="seg" id="gender"><button type="button" data-v="male">男</button><button type="button" data-v="female">女</button></div></div><div><span class="l">健檢等級（第 3 年起）</span><div class="seg" id="cls"><button type="button" data-v="A">A ×1</button><button type="button" data-v="A+">A+ ×1.05</button><button type="button" data-v="A++">A++ ×1.1</button></div></div></div>
+  <div><label class="l" for="amount">投保金額（萬元）</label><div class="amt" data-k="amount"><input type="number" id="amount" inputmode="decimal" min="0" step="10" value="300" placeholder="0"><button type="button" data-a="50">50</button><button type="button" data-a="100">100</button><button type="button" data-a="200">200</button><button type="button" data-a="300">300</button></div></div>
+  <p class="msg err" id="amountWarn" role="status" hidden></p>
+  <details class="rule"><summary>年齡、保額、健檢的規則</summary>
+<p><b>可投保年齡：</b>20～70 歲；繳費 10 年、保障 10 年，期滿保證續保。</p><p><b>保險年齡：</b>投保時以足歲計算，未滿一歲的零數超過 6 個月加算一歲，以後每經過一個保單年度加算一歲。填生日會以投保日自動換算。</p><p><label for="ref">投保日</label> <input id="ref" type="date" style="width:auto;margin-left:6px"></p><p><b>保額：</b>20～40 歲最低 20 萬、41～70 歲最低 10 萬；累計最高 300 萬。</p><p><b>健檢：</b>前 2 保單年度一律適用 A 級；其後每 2 年依健檢結果調整。</p>  </details>
+ </section>
+ <section class="out" aria-label="試算結果" aria-live="polite">
+  <p id="rLab">年繳保費</p><p class="big"><span id="rPremium">—</span><small>元</small></p>
+  <p class="s" style="margin-bottom:0" id="rDisc"></p><p class="s" style="margin-top:0" id="rOff"></p>
+  <dl id="rList"></dl>
+ </section>
+</div>
+<style>
+.ch{padding:28px 0 8px}
+h2{font-size:22px;line-height:1.3;margin:0 0 10px;color:var(--navy)}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.now span{font-size:14px;color:var(--sub)}.now b{display:block;font-size:19px;line-height:1.3;color:var(--ink);white-space:nowrap}.now .g b{color:var(--gold-d)}.now .b b{color:var(--mid)}
+#chart{display:block;width:100%;height:260px}
+#chart text{font:14px "Noto Sans TC","PingFang TC",sans-serif}
+.play{display:flex;gap:12px;align-items:center}.play input{flex:1;height:44px;accent-color:var(--blue)}
+.play button{border:0;background:var(--blue);color:#fff;font-weight:700;border-radius:10px;height:44px;width:76px;flex:none}
+.hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}.hd h2{margin:0}.hd .seg{width:180px}
+#detail{--gold:#c9860f;--blue:#1c63b3;--coral:#1f7a4d}
+.dwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:6px 2px}
+#chartD{display:block;width:100%;height:auto}.zoom #chartD{width:860px}
+#chartD .zone-label{font-size:12px;font-weight:700}#chartD .age-label{font-size:11px;fill:#1c63b3}#chartD .axis-label{font-size:10.5px;fill:#1c63b3}#chartD .callout{font-size:13px;font-weight:700}
+.status-chip{background:var(--sky);color:#0b2e5c;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700;line-height:1.5;margin:10px 0 0}.status-chip.paidup{background:var(--navy);color:#fff}.status-chip.mature{background:#1f7a4d;color:#fff}
+.legend{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:8px}.legend span{display:inline-flex;gap:6px;align-items:center}.dot{width:10px;height:10px;border-radius:50%;flex:none}
+#zoomBtn{display:none;margin-top:8px;border:1.5px solid var(--mid);background:#fff;color:var(--mid);border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}@media(max-width:760px){#zoomBtn{display:block}}
+.cap{font-size:14px;color:var(--sub);margin:6px 0 0}
+</style>
+<section class="ch"><h2>每 10 年的年繳保費</h2><div id="periodStrip"></div><p class="cap">依現行費率估算，未扣折扣；實際以續保時費率為準。</p></section>
+<section class="ch" id="chs"><div class="hd"><h2>每 10 年續保，最高給付與累計保費</h2><div class="seg" id="view"><button type="button" data-v="simple">簡易版</button><button type="button" data-v="detail">詳細版</button></div></div>
+ <div class="now"><span><i id="nY" style="font-style:normal"></i><b id="nA"></b></span><span class="g">第一類最高給付<b id="nV"></b></span><span class="b">累計已繳<b id="nP"></b></span></div>
+ <div class="play"><button type="button" id="playBtn">播放</button><input type="range" id="py" min="0" max="66" value="0" aria-label="保單年度"></div>
+ <svg id="chart" role="img" aria-label="逐年給付金額與累計已繳保費"></svg>
+ <div id="detail" hidden><div class="dwrap" id="dwrap"><svg id="chartD" viewBox="0 0 900 470" role="img" aria-label="詳細版保單結構圖"></svg></div><p class="status-chip" id="statusChip"></p><button type="button" id="zoomBtn">放大看圖</button><div class="legend" id="legendBox"></div><p class="cap" id="chartHint"></p></div>
+ <div class="legend" id="legS"></div><p class="cap" id="cap"></p>
+</section>
+<style>
+.refs{padding:20px 0 30px}
+h3{font-size:18px;color:var(--navy);margin:26px 0 8px}
+.acc{border-top:2px solid var(--navy)}
+.acc>details{border-bottom:1px solid var(--line)}
+.acc>details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;min-height:60px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.acc>details>summary::after{content:"";width:10px;height:10px;border:solid var(--mid);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 8px 6px 0;flex:none}
+.acc>details[open]>summary::after{transform:rotate(225deg);margin:6px 8px 0 0}
+.acc summary b{display:block;font-size:17px;line-height:1.4}.acc summary small{font-size:14px;color:var(--sub)}
+.acc>details[open]>summary b{color:var(--mid)}
+.bd{padding:2px 0 22px}
+.bd h4{font-size:16px;color:var(--navy);margin:20px 0 8px;line-height:1.45}
+.note{font-size:14px;color:#33425b;line-height:1.7;background:var(--sky);padding:12px 14px;border-radius:10px;margin-top:10px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--navy);color:#fff;font-weight:500;min-width:72px}
+td{min-width:72px}
+.left,.bt td{text-align:left}.bt td:first-child{font-weight:700;background:#f4f8fd;min-width:92px}
+.bt td:not(:first-child){min-width:170px}.bt ul{margin:0;padding-left:18px}
 
-  <div class="hcard">
-    <div class="hcard-head"><h3>身體健康檢查與體位類型表</h3><span class="hbadge" id="health-badge">—</span></div>
-    <div class="note" style="margin:0 0 12px;">依你目前設定的<b>性別／投保年齡</b>，下表自動標示對應的判定欄位（金色框）。A++、A+ 級皆須<b>①至⑤全部符合</b>；前 2 保單年度一律適用 A 級。<span style="color:#8a97ad;">※詳細內容請參閱保單條款。</span></div>
+#dq{width:100%;height:48px;border:2px solid var(--mid);border-radius:10px;padding:0 14px;font-size:16px;margin-bottom:10px}
+.none{margin:0 0 10px;color:#b3261e}
+.chip{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 4px;font-size:16px;line-height:1.5}
+.chip .n{display:inline-block;min-width:28px;color:var(--mid)}.chip[aria-expanded=true]{font-weight:700;color:var(--mid)}
+.chipdetail{font-size:15px;line-height:1.7;background:var(--sky);padding:12px 14px;border-radius:0 0 10px 10px}
+.bdg{display:inline-block;font-size:14px;font-weight:500;margin-left:6px;color:var(--gold-d)}.bdg.up{color:var(--green)}
+.pill{white-space:nowrap;font-weight:700}.pill.p0{color:#66748a;font-weight:400}.win-ncic{color:var(--mid);font-weight:700}.win-ted{color:var(--gold-d);font-weight:700}
+footer{font-size:14px;color:var(--sub);padding:0 0 24px}
+.gc{grid-template-columns:104px minmax(0,1fr)}.out dd{flex:none}.nw{white-space:nowrap}
+#periodStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.ps{background:var(--sky);border-radius:10px;padding:10px 14px}.ps.now{display:block;margin:0;background:var(--blue);color:#fff}.ps-age,.ps-sub{font-size:14px;color:var(--sub)}.ps-prem{font-size:22px;font-weight:700;line-height:1.3;color:var(--navy)}.ps.now *{color:#fff}.ps.now .ps-prem{color:#ffd27a}
+.now-tag{margin-left:6px;color:var(--mid);font-weight:700}.current-row td{background:var(--sky);font-weight:700}.total-row td{font-weight:700;border-top:2px solid var(--navy)}.renew td,.renew th{white-space:nowrap}
+.health-table td,.health-table th{min-width:84px}.crit-cell.hl{background:#fdf1dc;box-shadow:inset 0 0 0 2px #c9860f;font-weight:700}.gender-label.active{font-weight:700;color:var(--mid)}.mt .l,.health-table .l{display:table-cell;margin:0;color:inherit}.mt th.l,.health-table th.l{color:#fff}.trow td{background:#f4f8fd;font-weight:700}.hnote{font-size:14px;line-height:1.7;color:#33425b;background:var(--sky);border-radius:10px;padding:12px 14px;margin-top:10px}.l{text-align:left}
+.split td,.split th{min-width:0;padding:9px 6px;text-align:right}.split td:first-child,.split th:first-child{text-align:left;font-weight:700}.split .tot{font-weight:700;color:var(--mid)}.split .prem .tot{color:var(--gold-d)}.split .na{color:#5d6b80;font-size:14px;font-weight:400}
+.mtag{font-weight:700;color:var(--mid)}.chipdetail h3{margin:2px 0 6px;font-size:17px}.mtt{margin:12px 0 6px;font-size:14px}.mt th,.mt td{min-width:0;padding:8px 5px;background:#fff}.mt th{background:var(--navy)}.mt .l{text-align:left}.mt td.on{background:#fdf1dc;font-weight:700}.mt th.on{color:#ffd27a}.mt .s{font-size:14px;color:var(--sub);font-weight:400}.mnote{font-size:14px;margin-top:8px}.cat{font-size:15px;margin:18px 0 2px;color:var(--navy);font-weight:700}
+.fix{position:fixed;inset:auto 0 0;background:var(--navy);color:#fff;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.fix .w{display:flex;align-items:center;gap:14px;height:68px}
+.fix p{margin:0;flex:1;line-height:1.3;font-size:14px;color:#c9dbf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fix b{display:block;font-size:22px;color:#ffd27a}
+.fix button{border:0;background:var(--gold);color:#2a1900;font-weight:700;border-radius:10px;height:46px;padding:0 16px;flex:none}
+</style>
+<section class="refs"><h2 style="margin-top:12px">商品資料</h2><h3>保什麼</h3><div class="acc"><details id="sec0"><summary><span><b>保障哪些疾病</b><small>29 項，可搜尋，點開看理賠金額</small></span></summary><div class="bd"><input type="search" id="dq" placeholder="搜尋疾病，例如：中風、失智、洗腎" aria-label="搜尋疾病"><p class="none" id="dnone" hidden>找不到符合的項目。換個說法再試，或查保單條款。</p>
+<div class="note" style="margin:4px 0 8px;"><b>點選任一項目</b>，會展開該項目的定義與依您目前輸入的保額試算的理賠金額。</div><div style="font-weight:700;color:#0b2e5c;font-size:14px;margin:4px 0 6px;">第一類：11 項（提供 10 年生活照護保險金）</div><div class="chips"><button type="button" class="chip sp" data-c="1" data-i="0"><b class="n">1</b>腦中風後障礙(重度)</button><button type="button" class="chip sp" data-c="1" data-i="1"><b class="n">2</b>癱瘓(重度)</button><button type="button" class="chip sp" data-c="1" data-i="2"><b class="n">3</b>急性腦炎併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="3"><b class="n">4</b>嚴重阿茲海默氏症</button><button type="button" class="chip sp" data-c="1" data-i="4"><b class="n">5</b>嚴重巴金森氏症</button><button type="button" class="chip sp" data-c="1" data-i="5"><b class="n">6</b>嚴重運動神經元疾病</button><button type="button" class="chip sp" data-c="1" data-i="6"><b class="n">7</b>嚴重肌肉失養症</button><button type="button" class="chip sp" data-c="1" data-i="7"><b class="n">8</b>脊髓灰質炎併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="8"><b class="n">9</b>良性腦腫瘤併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="9"><b class="n">10</b>嚴重頭部創傷</button><button type="button" class="chip sp" data-c="1" data-i="10"><b class="n">11</b>深度昏迷</button></div><div style="font-weight:700;color:#0b2e5c;font-size:14px;margin:14px 0 6px;">第二類：18 項</div><div class="chips"><button type="button" class="chip" data-c="2" data-i="0"><b class="n">1</b>急性心肌梗塞(重度)</button><button type="button" class="chip" data-c="2" data-i="1"><b class="n">2</b>冠狀動脈繞道手術</button><button type="button" class="chip" data-c="2" data-i="2"><b class="n">3</b>末期腎病變</button><button type="button" class="chip" data-c="2" data-i="3"><b class="n">4</b>癌症(重度)</button><button type="button" class="chip" data-c="2" data-i="4"><b class="n">5</b>重大器官移植或造血幹細胞移植</button><button type="button" class="chip" data-c="2" data-i="5"><b class="n">6</b>嚴重再生不良性貧血</button><button type="button" class="chip" data-c="2" data-i="6"><b class="n">7</b>腦血管動脈瘤開顱手術</button><button type="button" class="chip" data-c="2" data-i="7"><b class="n">8</b>多發性硬化症</button><button type="button" class="chip" data-c="2" data-i="8"><b class="n">9</b>嚴重原發性肺動脈高血壓</button><button type="button" class="chip" data-c="2" data-i="9"><b class="n">10</b>心臟瓣膜開心手術</button><button type="button" class="chip" data-c="2" data-i="10"><b class="n">11</b>主動脈外科置換手術</button><button type="button" class="chip" data-c="2" data-i="11"><b class="n">12</b>慢性肝病合併肝衰竭</button><button type="button" class="chip" data-c="2" data-i="12"><b class="n">13</b>病毒性猛暴性肝炎合併肝衰竭</button><button type="button" class="chip" data-c="2" data-i="13"><b class="n">14</b>嚴重肝硬化症</button><button type="button" class="chip" data-c="2" data-i="14"><b class="n">15</b>嚴重克隆氏病或潰瘍性結腸炎</button><button type="button" class="chip" data-c="2" data-i="15"><b class="n">16</b>嚴重全身性紅斑性狼瘡腎病變</button><button type="button" class="chip" data-c="2" data-i="16"><b class="n">17</b>嚴重類風濕性關節炎</button><button type="button" class="chip" data-c="2" data-i="17"><b class="n">18</b>嚴重第三度燒燙傷</button></div><div class="note">特定重大傷病自本契約生效日起持續有效第 31 日開始（癌症為第 91 日開始）經診斷確定符合保單條款附表一定義者；因意外傷害事故所致者，不受第 31 日之限制。定義詳條款附表一。</div>
+  </div></details><details id="secH"><summary><span><b>健檢體位標準</b><small>A++、A+ 級五項都要符合</small></span></summary><div class="bd">
+    <p class="cap" id="health-badge"></p>
+    <div class="note" style="margin:0 0 12px;">依你目前設定的<b>性別／投保年齡</b>，下表自動標示對應的判定欄位（金色框）。A++、A+ 級皆須<b>①至⑤全部符合</b>；前 2 保單年度一律適用 A 級。<span style="color:#4b5a70;">※詳細內容請參閱保單條款。</span></div>
     <div class="table-scroll" style="max-height:none;"><table class="health-table">
       <thead>
         <tr><th rowspan="2" class="l">身體健康檢查之項目與數值</th><th rowspan="2" class="l">體位類型</th><th colspan="2">A++ 級</th><th colspan="2">A+ 級</th><th rowspan="2">A 級</th></tr>
@@ -405,58 +188,16 @@
       </tbody>
     </table></div>
     <div class="hnote"><b>說明</b>：您需每 2 年提供 1 次健康檢查報告（於偶數保單年度第 8 個月起），供判斷次一保單年度起二個保單年度之健康促進係數使用；逾期未提供者適用 A 級。在您意思表達同意之前，不會為本契約權利義務以外之利用。</div>
-  </div>
-  <details open>
-    <summary>▸ 29 項特定重大傷病（DM 第5頁）</summary>
-<div class="note" style="margin:4px 0 8px;"><b>點選任一項目</b>，會跳出該項目的定義與依您目前輸入的保額試算的理賠金額。</div><div style="font-weight:700;color:#c23b3b;font-size:13px;margin:4px 0 6px;">第一類：11 項（提供 10 年生活照護保險金）</div><div class="chips"><button type="button" class="chip sp" data-c="1" data-i="0"><b class="n">1</b>腦中風後障礙(重度)</button><button type="button" class="chip sp" data-c="1" data-i="1"><b class="n">2</b>癱瘓(重度)</button><button type="button" class="chip sp" data-c="1" data-i="2"><b class="n">3</b>急性腦炎併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="3"><b class="n">4</b>嚴重阿茲海默氏症</button><button type="button" class="chip sp" data-c="1" data-i="4"><b class="n">5</b>嚴重巴金森氏症</button><button type="button" class="chip sp" data-c="1" data-i="5"><b class="n">6</b>嚴重運動神經元疾病</button><button type="button" class="chip sp" data-c="1" data-i="6"><b class="n">7</b>嚴重肌肉失養症</button><button type="button" class="chip sp" data-c="1" data-i="7"><b class="n">8</b>脊髓灰質炎併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="8"><b class="n">9</b>良性腦腫瘤併神經障礙後遺症</button><button type="button" class="chip sp" data-c="1" data-i="9"><b class="n">10</b>嚴重頭部創傷</button><button type="button" class="chip sp" data-c="1" data-i="10"><b class="n">11</b>深度昏迷</button></div><div style="font-weight:700;color:#c9860f;font-size:13px;margin:14px 0 6px;">第二類：18 項</div><div class="chips"><button type="button" class="chip" data-c="2" data-i="0"><b class="n">1</b>急性心肌梗塞(重度)</button><button type="button" class="chip" data-c="2" data-i="1"><b class="n">2</b>冠狀動脈繞道手術</button><button type="button" class="chip" data-c="2" data-i="2"><b class="n">3</b>末期腎病變</button><button type="button" class="chip" data-c="2" data-i="3"><b class="n">4</b>癌症(重度)</button><button type="button" class="chip" data-c="2" data-i="4"><b class="n">5</b>重大器官移植或造血幹細胞移植</button><button type="button" class="chip" data-c="2" data-i="5"><b class="n">6</b>嚴重再生不良性貧血</button><button type="button" class="chip" data-c="2" data-i="6"><b class="n">7</b>腦血管動脈瘤開顱手術</button><button type="button" class="chip" data-c="2" data-i="7"><b class="n">8</b>多發性硬化症</button><button type="button" class="chip" data-c="2" data-i="8"><b class="n">9</b>嚴重原發性肺動脈高血壓</button><button type="button" class="chip" data-c="2" data-i="9"><b class="n">10</b>心臟瓣膜開心手術</button><button type="button" class="chip" data-c="2" data-i="10"><b class="n">11</b>主動脈外科置換手術</button><button type="button" class="chip" data-c="2" data-i="11"><b class="n">12</b>慢性肝病合併肝衰竭</button><button type="button" class="chip" data-c="2" data-i="12"><b class="n">13</b>病毒性猛暴性肝炎合併肝衰竭</button><button type="button" class="chip" data-c="2" data-i="13"><b class="n">14</b>嚴重肝硬化症</button><button type="button" class="chip" data-c="2" data-i="14"><b class="n">15</b>嚴重克隆氏病或潰瘍性結腸炎</button><button type="button" class="chip" data-c="2" data-i="15"><b class="n">16</b>嚴重全身性紅斑性狼瘡腎病變</button><button type="button" class="chip" data-c="2" data-i="16"><b class="n">17</b>嚴重類風濕性關節炎</button><button type="button" class="chip" data-c="2" data-i="17"><b class="n">18</b>嚴重第三度燒燙傷</button></div><div class="note">特定重大傷病自本契約生效日起持續有效第 31 日開始（癌症為第 91 日開始）經診斷確定符合保單條款附表一定義者；因意外傷害事故所致者，不受第 31 日之限制。定義詳條款附表一。</div>
-  </details>
-  
-  <details>
-    <summary>▸ 投保規範與重要提醒</summary>
+  </div></details></div><h3>怎麼跟客戶談</h3><div class="acc"><details id="secR"><summary><span><b>續保保費明細</b><small>每 10 年保費與累計總保費</small></span></summary><div class="bd"><div class="table-scroll"><table id="renewBox" class="renew"></table></div><div class="note">本契約保險期間為 10 年，期滿後 30 日內交付續保保險費，本公司不得拒絕；每次續保期間為 10 年，續保時被保險人保險年齡不得超過 70 歲。續保時依續保生效當時陳報主管機關之費率及被保險人年齡重新計算保險費（不得針對個別被保險人身體狀況調整）。上表以現行費率表示意，實際以續保時費率為準。</div></div></details></div><h3>送件前確認</h3><div class="acc"><details id="sec1"><summary><span><b>投保規範與等待期</b><small>一般 30 日，癌症 90 日</small></span></summary><div class="bd">
 <div class="table-scroll" style="max-height:none;"><table class="bt"><thead><tr><th class="left">項目</th><th class="left">內容</th></tr></thead><tbody><tr><td>投保年齡／繳費年期／保障期間</td><td>20～70 歲；繳費 10 年、保障 10 年，期滿保證續保（續保時保險年齡不得超過 70 歲）</td></tr><tr><td>投保金額</td><td>20～40 歲最低 20 萬；41～70 歲最低 10 萬；累計最高 300 萬</td></tr><tr><td>等待期</td><td>特定重大傷病（不含癌症）30 日；癌症 90 日</td></tr><tr><td>解約金</td><td>本險因費率計算考慮脫退率，無解約金。</td></tr><tr><td>繳費管道與折扣</td><td>金融機構自動轉帳／南山人壽聯名卡／信用卡／自行繳費；自動轉帳／聯名卡享 1% 折扣；集體投保另有彙繳費率。範例：35 歲 100 萬年繳 12,950 元，折扣後 12,820 元。</td></tr><tr><td>備查資訊</td><td>(108)南壽研字第135號函備查，111 年 12 月依金管保壽字第1110445485號函修正（PA-01-395／2025年7月版）；受保險安定基金保障，非存款項目。</td></tr></tbody></table></div><div class="note">投保後解約或不繼續繳費可能不利消費者，請慎選符合需求之保險商品。本內容僅供參考，詳細內容請參閱保單條款之規定；南山人壽保留最終承保與否之權利。</div>
-  </details>
-
-  <div id="itemModal" class="modal"><div class="modalbox"><button type="button" id="mClose" aria-label="關閉">✕</button><div id="mBody"></div></div></div>
-
-
-</div>
-
+  </div></details></div></section>
 <footer>南山人壽 10TSDD 活力洋溢特定重大傷病定期健康保險 試算 · 內部試算工具，僅供業務員參考說明使用，不得作為正式要保文件<br>本資料由 順可通訊處 吳約翰主任 製作</footer>
-
+</main>
+<div class="fix"><div class="w"><p><b id="fP"></b><span id="fC"></span></p><button type="button" id="edit">改條件</button></div></div>
 <script>
+{
+/* 費率、給付模型與詳細圖：取自舊版試算頁，計算未更動 */
 const RATES = {"male": {"20": 370, "21": 419, "22": 468, "23": 517, "24": 566, "25": 615, "26": 664, "27": 713, "28": 762, "29": 811, "30": 860, "31": 974, "32": 1088, "33": 1202, "34": 1316, "35": 1430, "36": 1544, "37": 1658, "38": 1772, "39": 1886, "40": 2000, "41": 2190, "42": 2380, "43": 2570, "44": 2760, "45": 2950, "46": 3140, "47": 3330, "48": 3520, "49": 3710, "50": 3900, "51": 4337, "52": 4774, "53": 5211, "54": 5648, "55": 6085, "56": 6522, "57": 6959, "58": 7396, "59": 7833, "60": 8270, "61": 8807, "62": 9344, "63": 9881, "64": 10418, "65": 10955, "66": 11492, "67": 12029, "68": 12566, "69": 13103, "70": 13640}, "female": {"20": 400, "21": 444, "22": 488, "23": 532, "24": 576, "25": 620, "26": 664, "27": 708, "28": 752, "29": 796, "30": 840, "31": 931, "32": 1022, "33": 1113, "34": 1204, "35": 1295, "36": 1386, "37": 1477, "38": 1568, "39": 1659, "40": 1750, "41": 1880, "42": 2010, "43": 2140, "44": 2270, "45": 2400, "46": 2530, "47": 2660, "48": 2790, "49": 2920, "50": 3050, "51": 3354, "52": 3658, "53": 3962, "54": 4266, "55": 4570, "56": 4874, "57": 5178, "58": 5482, "59": 5786, "60": 6090, "61": 6480, "62": 6870, "63": 7260, "64": 7650, "65": 8040, "66": 8430, "67": 8820, "68": 9210, "69": 9600, "70": 9990}};
-const DEFS = {"1": [["腦中風後障礙（重度）", "腦血管突發病變致出血、栓塞或梗塞，事故 6 個月後仍有永久性神經機能障礙（植物人狀態、肢體功能喪失、無法自理日常生活、喪失言語或咀嚼機能）。"], ["癱瘓（重度）", "兩上肢、兩下肢或一上肢及一下肢，各有兩個以上三大關節機能障礙，6 個月後仍無法復原或改善。"], ["急性腦炎併神經障礙後遺症", "病毒、細菌感染或自體免疫導致腦部急性發炎，治療 6 個月以上仍殘留特定神經障礙（肢體機能永久喪失、單眼失明、雙耳聽力喪失、喪失言語機能、認知與日常生活能力障礙）。"], ["嚴重阿茲海默氏症", "慢性進行性腦病變致認知功能障礙，CDR 評估達重度（3 分）並持續至少 6 個月，經影像確認廣泛腦組織萎縮。"], ["嚴重巴金森氏症", "藥物治療 1 年以上無法控制，達 Hoehn-Yahr 第四級，且六項日常生活自理能力有三項以上障礙。<b>除外：</b>藥物濫用或毒品引起者。"], ["嚴重運動神經元疾病", "原因不明的運動神經元病變（含肌萎縮性側索硬化症、原發性側索硬化症、脊柱肌肉萎縮症、進行性延髓癱瘓），治療 6 個月以上證實不可恢復，且六項日常生活自理能力有三項以上障礙。"], ["嚴重肌肉失養症", "基因變異導致的肌肉變性，經檢查確診，且六項日常生活自理能力有三項以上障礙。"], ["脊髓灰質炎併神經障礙後遺症", "脊髓灰質炎病毒感染導致痲痺，治療 6 個月以上仍殘留長期使用呼吸器，或肢體關節機能完全喪失。"], ["良性腦腫瘤併神經障礙後遺症", "確認為良性腦腫瘤，並合併永久神經機能障礙（植物人狀態、肢體機能喪失、無法自理日常生活、喪失言語或咀嚼機能）。部分腦部良性病變不在此限。"], ["嚴重頭部創傷", "意外事故導致腦部損傷，6 個月後仍有永久神經機能缺損。<b>除外：</b>飲酒後駕（騎）車、吐氣或血液酒精超過法定標準所致者。"], ["深度昏迷", "腦部功能衰竭致意識喪失，使用生命維持系統連續超過 30 天，且格拉斯哥昏迷指數持續 8 分以下。<b>除外：</b>酒精、藥物濫用或醫療鎮定劑所致者。"]], "2": [["急性心肌梗塞（重度）", "冠狀動脈阻塞致部分心肌壞死，發病 90 天後影像檢查顯示左心室射出分率低於 50%，並同時具備特定條件中至少兩項。"], ["冠狀動脈繞道手術", "因冠狀動脈疾病致心絞痛或心臟衰竭而接受繞道手術；其他手術不包括。"], ["末期腎病變", "腎臟慢性不可復原衰竭，已開始長期規則透析治療。"], ["癌症（重度）", "惡性腫瘤經病理確認；<b>不含</b>原位癌／零期癌、第一期惡性類癌、第二期以下非惡性黑色素瘤皮膚癌，以及第一期乳癌、前列腺癌等十項輕度癌症（即初期／輕度癌症本險不給付）。"], ["重大器官移植或造血幹細胞移植", "心、肺、肝、胰、腎因功能衰竭接受異體移植；或因造血功能損害、造血系統惡性腫瘤接受造血幹細胞異體移植。"], ["嚴重再生不良性貧血", "骨髓造血功能慢性永久衰竭，並接受造血幹細胞移植，或符合特定血液指數條件且經治療 90 天以上未改善。"], ["腦血管動脈瘤開顱手術", "以開顱方式進行動脈瘤夾閉、包裹、母血管阻塞或切開修補；單純介入性導管術除外。"], ["多發性硬化症", "中樞神經系統內兩個以上脫髓鞘病灶，並有兩次以上神經缺損發作，經檢查證實並由神經專科醫師確診。"], ["嚴重原發性肺動脈高血壓", "原因不明的肺動脈血壓過高，肺動脈收縮壓超過 90 mmHg，經心導管證實及心臟專科醫師確診。"], ["心臟瓣膜開心手術", "以體外循環經胸開心手術置換或矯正一個以上心臟瓣膜；單純介入性心導管術除外。"], ["主動脈外科置換手術", "經胸或腹部切開，對主動脈血管疾病施行切除並修補置換的外科手術；單純套膜支架或其他介入性導管術除外。"], ["慢性肝病合併肝衰竭", "慢性肝病同時合併黃疸、無法控制的腹水及肝性腦病變。<b>除外：</b>酒精、藥物濫用或誤用所致續發性肝病變。"], ["病毒性猛暴性肝炎合併肝衰竭", "肝炎病毒導致肝臟急性壞死衰竭，並符合四項指標中至少三項。<b>除外：</b>酒精、藥物濫用或誤用所致者。"], ["嚴重肝硬化症", "肝臟瀰漫性纖維化，並符合無法控制的腹水、食道或胃靜脈曲張、肝性腦病變三項中至少兩項。<b>除外：</b>酒精、藥物濫用或誤用所致者。"], ["嚴重克隆氏病或潰瘍性結腸炎", "經病理確認，並接受全結腸切除，或因此在不同住院期間接受兩次以上部分腸道切除手術。"], ["嚴重全身性紅斑性狼瘡腎病變", "狼瘡性腎炎第三至第六級病理分類，合併蛋白尿，經專科醫師確診。<b>除外：</b>盤狀狼瘡或僅有血液、關節病變者。"], ["嚴重類風濕性關節炎", "三個以上重要關節嚴重破壞變形致機能喪失，且六項日常生活自理能力有三項以上障礙。"], ["嚴重第三度燒燙傷", "意外事故致第三度燒燙傷面積達全身 20% 以上，經醫師確診。"]]};
-
-let openItem = null;
-function showItem(cl, i){ openItem = [cl, i]; paintItem(); document.getElementById('itemModal').classList.add('show'); }
-function closeItem(){ openItem = null; document.getElementById('itemModal').classList.remove('show'); }
-function paintItem(){
-  if(!openItem) return;
-  const cl = openItem[0], d = DEFS[cl][openItem[1]], c = window.__c;
-  let h = '<div class="mtag ' + (cl == 1 ? 'c1' : 'c2') + '">第' + (cl == 1 ? '一' : '二') + '類・第 ' + (openItem[1]+1) + ' 項</div><h3>' + d[0] + '</h3><div class="mdef">' + d[1] + '</div>';
-  if(!c || !c.has){
-    h += '<div class="mnote">請先在左側輸入投保金額，即顯示此項目的理賠金額。</div>';
-  } else {
-    const levels = [['A', 1], ['A+', 1.05], ['A++', 1.1]];
-    const row = (lab, f) => '<tr><td class="l">' + lab + '</td>' + levels.map(l => '<td' + (l[0] === state.cls ? ' class="on"' : '') + '>' + f(c.amount * l[1]) + '</td>').join('') + '</tr>';
-    h += '<div class="mtt">依您輸入的投保金額 <b>' + fmtW(c.amount) + ' 萬元</b> 試算（單位：萬元）</div><table class="mt"><thead><tr><th class="l">給付項目</th>' + levels.map(l => '<th' + (l[0] === state.cls ? ' class="on"' : '') + '>' + l[0] + ' 級 ×' + l[1] + '</th>').join('') + '</tr></thead><tbody>' +
-      row('特定重大傷病保險金', b => fmtW(b)) +
-      row('預備門診醫療保險金（20%）', b => fmtW(b*0.2)) +
-      row('預備住院醫療保險金（20%）', b => fmtW(b*0.2)) +
-      row('預備居家療養保險金（20%）', b => fmtW(b*0.2)) +
-      (cl == 1 ? row('生活照護保險金（24%／年，共 10 年）', b => fmtW(b*0.24) + ' ／年<br><span class="s">10 年共 ' + fmtW(b*2.4) + '</span>') : '') +
-      row('<b>合計</b>', b => '<b>' + fmtW(b * (cl == 1 ? 4.0 : 1.6)) + '</b>') + '</tbody></table>' +
-      '<div class="mnote">' + (cl == 1 ? '第一類：特定重大傷病金＋三項預備金（共 160%）＋10 年生活照護（240%），累計最高 4.0 倍。' : '第二類：特定重大傷病金＋三項預備金，累計最高 1.6 倍（無生活照護保險金）。') + '給付前 4 項後契約終止。前 2 保單年度一律適用 A 級，第 3 保單年度起依健檢體位；目前所選：<b>' + state.cls + ' 級</b>。</div>';
-  }
-  document.getElementById('mBody').innerHTML = h;
-}
-document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest('.chip[data-i]');
-  if(t){ showItem(+t.dataset.c, +t.dataset.i); return; }
-  if(e.target.id === 'itemModal' || e.target.id === 'mClose') closeItem();
-});
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeItem(); });
-
 const COEF = {'A':1,'A+':1.05,'A++':1.1};
 const PRODUCT = {
   defAge:35, defAmount:300, terms:[10], ageMax:{10:70}, ageMin:20,
@@ -470,9 +211,9 @@ const PRODUCT = {
     const coefAt = k => k >= 3 ? cf : 1;
     const sev = k => c.amount * coefAt(k);
     c.series = [
-      { name:'原始保額（保險金額）', short:'原始保額', color:'#c9860f', fn:k => c.amount },
-      { name:'累計最高給付：第一類（含預備金、10年生活照護）', short:'第一類累計', color:'#c23b3b', fn:k => sev(k) * 4.0, w:2.6 },
-      { name:'累計最高給付：第二類（含預備金）', short:'第二類累計', color:'#2f9e9e', fn:k => sev(k) * 1.6, w:2.6 }
+      { name:'原始保額（保險金額）', short:'原始保額', color:'#0b2e5c', fn:k => c.amount },
+      { name:'累計最高給付：第一類（含預備金、10年生活照護）', short:'第一類累計', color:'#c9860f', fn:k => sev(k) * 4.0, w:2.6 },
+      { name:'累計最高給付：第二類（含預備金）', short:'第二類累計', color:'#1f7a4d', fn:k => sev(k) * 1.6, w:2.6 }
     ];
     c.endLabel = '最後一期屆滿（保險年齡 '+(c.age+c.span-1)+' 歲）';
     c.chartHint = '每 10 年為一期、期滿保證續保，續保時保險年齡不得超過 70 歲，本圖計算到無法續保為止；藍色長條為每 10 年期滿時的累計保費（續保保費依當時年齡費率）。以「保險金額×健康促進係數」為基準：預備門診、預備住院、預備居家療養各 20%；第一類另有每年 24%、共 10 年的生活照護保險金。前 2 保單年度一律適用 A 級，第 3 保單年度起依體位。';
@@ -486,7 +227,7 @@ const PRODUCT = {
     ]; };
     c.chip = k => {
       if(k <= 0) return ['paying','保單剛生效：特定重大傷病（不含癌症）等待期 30 日、癌症 90 日；拖曳以 10 年為一期查看累計總保費'];
-      if(k >= c.span) return ['mature','最後一期屆滿（保險年齡 '+(c.age+c.span-1)+' 歲）：續保時保險年齡將超過 70 歲，無法再續保；10 年共繳 '+c.periods.length+' 期，累計總保費 '+fmt(c.cum(c.span)*10000)+' 元'];
+      if(k >= c.span) return ['mature','最後一期屆滿（保險年齡 '+(c.age+c.span-1)+' 歲）：續保時保險年齡將超過 70 歲，無法再續保；共 '+c.periods.length+' 期，累計總保費 '+fmt(c.cum(c.span)*10000)+' 元'];
       if(k % 10 === 0) return ['paying','第 '+(k/10)+' 期屆滿，可保證續保：下一期保險年齡 '+(c.age+k)+' 歲，年繳 '+fmt(c.premAt(k+1))+' 元；目前累計已繳 '+fmt(c.cum(k)*10000)+' 元'];
       return ['paying','第 '+(Math.floor((k-1)/10)+1)+' 期繳費中：累計已繳 '+fmt(c.cum(k)*10000)+' 元（第 '+k+' 年）；健康促進係數 '+coefAt(k)];
     };
@@ -502,9 +243,29 @@ function textW(str, cjk, other){ let w = 0; for(const ch of str){ w += /[　-鿿
 
 const P = PRODUCT;
 let state = Object.assign({ age:P.defAge, gender:'male', term:P.terms[P.terms.length-1], amount:P.defAmount, cls:P.classes ? P.classes[0].v : null, opt:false, policyYear:0 }, P.defState || {});
-let playTimer = null;
-{ const fb = document.querySelector('#clsToggle button'); if(fb) state.cls = fb.dataset.v; }
+const DEFS = {"1": [["腦中風後障礙（重度）", "腦血管突發病變致出血、栓塞或梗塞，事故 6 個月後仍有永久性神經機能障礙（植物人狀態、肢體功能喪失、無法自理日常生活、喪失言語或咀嚼機能）。"], ["癱瘓（重度）", "兩上肢、兩下肢或一上肢及一下肢，各有兩個以上三大關節機能障礙，6 個月後仍無法復原或改善。"], ["急性腦炎併神經障礙後遺症", "病毒、細菌感染或自體免疫導致腦部急性發炎，治療 6 個月以上仍殘留特定神經障礙（肢體機能永久喪失、單眼失明、雙耳聽力喪失、喪失言語機能、認知與日常生活能力障礙）。"], ["嚴重阿茲海默氏症", "慢性進行性腦病變致認知功能障礙，CDR 評估達重度（3 分）並持續至少 6 個月，經影像確認廣泛腦組織萎縮。"], ["嚴重巴金森氏症", "藥物治療 1 年以上無法控制，達 Hoehn-Yahr 第四級，且六項日常生活自理能力有三項以上障礙。<b>除外：</b>藥物濫用或毒品引起者。"], ["嚴重運動神經元疾病", "原因不明的運動神經元病變（含肌萎縮性側索硬化症、原發性側索硬化症、脊柱肌肉萎縮症、進行性延髓癱瘓），治療 6 個月以上證實不可恢復，且六項日常生活自理能力有三項以上障礙。"], ["嚴重肌肉失養症", "基因變異導致的肌肉變性，經檢查確診，且六項日常生活自理能力有三項以上障礙。"], ["脊髓灰質炎併神經障礙後遺症", "脊髓灰質炎病毒感染導致痲痺，治療 6 個月以上仍殘留長期使用呼吸器，或肢體關節機能完全喪失。"], ["良性腦腫瘤併神經障礙後遺症", "確認為良性腦腫瘤，並合併永久神經機能障礙（植物人狀態、肢體機能喪失、無法自理日常生活、喪失言語或咀嚼機能）。部分腦部良性病變不在此限。"], ["嚴重頭部創傷", "意外事故導致腦部損傷，6 個月後仍有永久神經機能缺損。<b>除外：</b>飲酒後駕（騎）車、吐氣或血液酒精超過法定標準所致者。"], ["深度昏迷", "腦部功能衰竭致意識喪失，使用生命維持系統連續超過 30 天，且格拉斯哥昏迷指數持續 8 分以下。<b>除外：</b>酒精、藥物濫用或醫療鎮定劑所致者。"]], "2": [["急性心肌梗塞（重度）", "冠狀動脈阻塞致部分心肌壞死，發病 90 天後影像檢查顯示左心室射出分率低於 50%，並同時具備特定條件中至少兩項。"], ["冠狀動脈繞道手術", "因冠狀動脈疾病致心絞痛或心臟衰竭而接受繞道手術；其他手術不包括。"], ["末期腎病變", "腎臟慢性不可復原衰竭，已開始長期規則透析治療。"], ["癌症（重度）", "惡性腫瘤經病理確認；<b>不含</b>原位癌／零期癌、第一期惡性類癌、第二期以下非惡性黑色素瘤皮膚癌，以及第一期乳癌、前列腺癌等十項輕度癌症（即初期／輕度癌症本險不給付）。"], ["重大器官移植或造血幹細胞移植", "心、肺、肝、胰、腎因功能衰竭接受異體移植；或因造血功能損害、造血系統惡性腫瘤接受造血幹細胞異體移植。"], ["嚴重再生不良性貧血", "骨髓造血功能慢性永久衰竭，並接受造血幹細胞移植，或符合特定血液指數條件且經治療 90 天以上未改善。"], ["腦血管動脈瘤開顱手術", "以開顱方式進行動脈瘤夾閉、包裹、母血管阻塞或切開修補；單純介入性導管術除外。"], ["多發性硬化症", "中樞神經系統內兩個以上脫髓鞘病灶，並有兩次以上神經缺損發作，經檢查證實並由神經專科醫師確診。"], ["嚴重原發性肺動脈高血壓", "原因不明的肺動脈血壓過高，肺動脈收縮壓超過 90 mmHg，經心導管證實及心臟專科醫師確診。"], ["心臟瓣膜開心手術", "以體外循環經胸開心手術置換或矯正一個以上心臟瓣膜；單純介入性心導管術除外。"], ["主動脈外科置換手術", "經胸或腹部切開，對主動脈血管疾病施行切除並修補置換的外科手術；單純套膜支架或其他介入性導管術除外。"], ["慢性肝病合併肝衰竭", "慢性肝病同時合併黃疸、無法控制的腹水及肝性腦病變。<b>除外：</b>酒精、藥物濫用或誤用所致續發性肝病變。"], ["病毒性猛暴性肝炎合併肝衰竭", "肝炎病毒導致肝臟急性壞死衰竭，並符合四項指標中至少三項。<b>除外：</b>酒精、藥物濫用或誤用所致者。"], ["嚴重肝硬化症", "肝臟瀰漫性纖維化，並符合無法控制的腹水、食道或胃靜脈曲張、肝性腦病變三項中至少兩項。<b>除外：</b>酒精、藥物濫用或誤用所致者。"], ["嚴重克隆氏病或潰瘍性結腸炎", "經病理確認，並接受全結腸切除，或因此在不同住院期間接受兩次以上部分腸道切除手術。"], ["嚴重全身性紅斑性狼瘡腎病變", "狼瘡性腎炎第三至第六級病理分類，合併蛋白尿，經專科醫師確診。<b>除外：</b>盤狀狼瘡或僅有血液、關節病變者。"], ["嚴重類風濕性關節炎", "三個以上重要關節嚴重破壞變形致機能喪失，且六項日常生活自理能力有三項以上障礙。"], ["嚴重第三度燒燙傷", "意外事故致第三度燒燙傷面積達全身 20% 以上，經醫師確診。"]]};
 
+let openItem = null;
+function paintItem(){
+  if(!openItem) return;
+  const cl = openItem[0], d = DEFS[cl][openItem[1]], c = window.__c;
+  let h = '<div class="mtag ' + (cl == 1 ? 'c1' : 'c2') + '">第' + (cl == 1 ? '一' : '二') + '類・第 ' + (openItem[1]+1) + ' 項</div><h3>' + d[0] + '</h3><div class="mdef">' + d[1] + '</div>';
+  if(!c || !c.has){
+    h += '<div class="mnote">請先在上方輸入投保金額，即顯示此項目的理賠金額。</div>';
+  } else {
+    const levels = [['A', 1], ['A+', 1.05], ['A++', 1.1]];
+    const row = (lab, f) => '<tr><td class="l">' + lab + '</td>' + levels.map(l => '<td' + (l[0] === state.cls ? ' class="on"' : '') + '>' + f(c.amount * l[1]) + '</td>').join('') + '</tr>';
+    h += '<div class="mtt">依您輸入的投保金額 <b>' + fmtW(c.amount) + ' 萬元</b> 試算（單位：萬元）</div><table class="mt"><thead><tr><th class="l">給付項目</th>' + levels.map(l => '<th' + (l[0] === state.cls ? ' class="on"' : '') + '>' + l[0] + ' 級 ×' + l[1] + '</th>').join('') + '</tr></thead><tbody>' +
+      row('特定重大傷病保險金', b => fmtW(b)) +
+      row('預備門診醫療保險金（20%）', b => fmtW(b*0.2)) +
+      row('預備住院醫療保險金（20%）', b => fmtW(b*0.2)) +
+      row('預備居家療養保險金（20%）', b => fmtW(b*0.2)) +
+      (cl == 1 ? row('生活照護保險金（24%／年，共 10 年）', b => fmtW(b*0.24) + ' ／年<br><span class="s">10 年共 ' + fmtW(b*2.4) + '</span>') : '') +
+      row('<b>合計</b>', b => '<b>' + fmtW(b * (cl == 1 ? 4.0 : 1.6)) + '</b>') + '</tbody></table>' +
+      '<div class="mnote">' + (cl == 1 ? '第一類：特定重大傷病金＋三項預備金（共 160%）＋10 年生活照護（240%），累計最高 4.0 倍。' : '第二類：特定重大傷病金＋三項預備金，累計最高 1.6 倍（無生活照護保險金）。') + '給付前 4 項後契約終止。前 2 保單年度一律適用 A 級，第 3 保單年度起依健檢體位；目前所選：<b>' + state.cls + ' 級</b>。</div>';
+  }
+  return h;
+}
 function rateOf(g, term, age){
   const t = P.rates[g]; if(!t) return 0;
   const a = P.rateByTerm ? (t[String(term)] || {}) : t;
@@ -535,38 +296,6 @@ function calc(){
 }
 
 
-let pvKey = null;
-function premViz(c){
-  const el = document.getElementById('premViz'); if(!el || !c.periods) return;
-  if(!c.has){ el.innerHTML = '<div class="pv-sub">請先輸入投保金額</div>'; pvKey = null; return; }
-  const py = state.policyYear, P_ = c.periods, N = P_.length;
-  const cur = Math.min(N-1, Math.floor(Math.max(py-1,0)/10));
-  const totals = P_.map((p,n) => c.cum((n+1)*10)*10000);
-  const maxT = totals[N-1] || 1, maxP = Math.max(...P_.map(p=>p.prem)) || 1;
-  const w = v => (v/10000 >= 100 ? Math.round(v/10000) : (Math.round(v/1000)/10)).toLocaleString('en-US');
-  const reached = n => py >= (n+1)*10 || (n === 0 && py > 0);
-  const key = totals.join(',') + '|' + P_.map(p=>p.age).join(',');
-  if(key !== pvKey){
-    pvKey = key;
-    el.innerHTML = `<h4>10TSDD 累積繳了多少錢</h4><div class="pv-sub" id="pvSub"></div>`
-      + '<div class="pv-bars">' + P_.map((p,n) => `<div class="pv-col future" data-n="${n}"><div class="pv-val">${w(totals[n])}萬</div><div class="pv-bar" style="height:0"></div></div>`).join('') + '</div>'
-      + '<div class="pv-x">' + P_.map(p => `<div>${p.age+9} 歲<small>${p.age}～${p.age+9}</small></div>`).join('') + '</div>'
-      + `<div class="pv-step-t">10TSDD 每年保費（${fmtW(c.amount)} 萬）</div><div class="pv-steps">`
-      + P_.map((p,n) => `<div class="pv-step future" data-n="${n}" style="height:${Math.max(34, p.prem/maxP*100)}%"><b>${fmt(p.prem)}</b><span>${p.age}–${p.age+9} 歲</span></div>`).join('') + '</div>'
-      + '<div class="pv-foot">依目前費率試算；續保時以當時公司費率重新計算。按「▶ 播放」可逐期看累計保費長出來。</div>';
-    el.offsetHeight; // 讓長條從 0 開始長
-  }
-  document.getElementById('pvSub').innerHTML = `保額 ${fmtW(c.amount)} 萬・每 10 年依當時年齡調整保費。目前第 ${py} 保單年度，累計已繳 <b style="color:#b4461f">${fmt(c.cum(py)*10000)}</b> 元；繳到 ${P_[N-1].age+9} 歲共 ${fmt(maxT)} 元。`;
-  el.querySelectorAll('.pv-col').forEach(col => {
-    const n = +col.dataset.n, r = reached(n);
-    col.className = 'pv-col ' + (r ? (n === cur ? 'now' : '') : 'future');
-    col.querySelector('.pv-bar').style.height = (r ? Math.max(2, totals[n]/maxT*100) : 0) + '%';
-  });
-  el.querySelectorAll('.pv-step').forEach(st => {
-    const n = +st.dataset.n;
-    st.className = 'pv-step ' + (n === cur && py > 0 ? 'now' : (reached(n) ? '' : 'future'));
-  });
-}
 
 function renewTable(c){
   const strip = document.getElementById('periodStrip');
@@ -587,20 +316,56 @@ function renewTable(c){
   el.innerHTML = h + '</tbody>';
 }
 
-function clampAge(){
-  const mx = maxAgeOf(state.term), mn = P.ageMin || 0;
-  state.age = Math.max(mn, Math.min(mx, state.age));
-  const el = document.getElementById('age'); el.min = mn; el.max = mx; el.value = state.age;
-  setText('ageVal', state.age);
-}
-function syncPolicyYearMax(c){
-  const el = document.getElementById('policyYear');
-  el.max = c.span; el.step = P.pyStep || 1;
-  if(state.policyYear > c.span) state.policyYear = c.span;
-  if(P.pyStep) state.policyYear = Math.round(state.policyYear / P.pyStep) * P.pyStep;
-  el.value = state.policyYear;
+function updateHealthHighlight(){
+  const col = state.age <= 39 ? 'young' : 'old';
+  document.querySelectorAll('.health-table .crit-cell').forEach(td => td.classList.toggle('hl', (!td.dataset.gender || td.dataset.gender === state.gender) && td.dataset.col === col));
+  document.querySelectorAll('.health-table .gender-label').forEach(td => td.classList.toggle('active', td.dataset.gender === state.gender));
+  const b = document.getElementById('health-badge');
+  if(b) b.textContent = `${state.gender==='male'?'男性':'女性'} · ${state.age}歲 → ${col==='young'?'≦39歲':'≧40歲'}級距`;
 }
 
+const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+  const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+  // 某年的生日（2/29 出生遇平年視為 2/28）
+  const bdayIn = (b, y) => new Date(y, b.getMonth(), Math.min(b.getDate(), dim(y, b.getMonth())));
+  // 加月份，月底自動對齊（例：8/31 + 6 個月 = 2/28 或 2/29）
+  const addM = (d, n) => { const y = d.getFullYear(), m = d.getMonth() + n, Y = y + Math.floor(m / 12), M = ((m % 12) + 12) % 12; return new Date(Y, M, Math.min(d.getDate(), dim(Y, M))); };
+
+  function insAge(b, ref) {
+    let full = ref.getFullYear() - b.getFullYear();
+    let last = bdayIn(b, ref.getFullYear());
+    if (last > ref) { full--; last = bdayIn(b, ref.getFullYear() - 1); }
+    let months = 0; while (addM(last, months + 1) <= ref) months++;
+    const days = Math.round((ref - addM(last, months)) / 864e5);
+    const plus = ref > addM(last, 6) ? 1 : 0;
+    // 保險年齡只在「生日後滿六個月的隔天」才會加一歲
+    const mark = plus ? addM(bdayIn(b, last.getFullYear() + 1), 6) : addM(last, 6);
+    return { full, months, days, age: full + plus, plus, nextChange: new Date(mark.getFullYear(), mark.getMonth(), mark.getDate() + 1) };
+  }
+
+  // 解析：民國 79/5/12、79.05.12、0790512、790512；西元 1990/5/12、1990-05-12、19900512
+  function parse(str) {
+    const s = String(str || '').trim(); if (!s) return null;
+    let y, m, d;
+    const parts = s.split(/[^0-9]+/).filter(Boolean);
+    if (parts.length >= 3) [y, m, d] = parts.map(Number);
+    else if (parts.length === 1) {
+      const t = parts[0];
+      if (t.length === 8) { y = +t.slice(0, 4); m = +t.slice(4, 6); d = +t.slice(6); }
+      else if (t.length === 7) { y = +t.slice(0, 3); m = +t.slice(3, 5); d = +t.slice(5); }
+      else if (t.length === 6) { y = +t.slice(0, 2); m = +t.slice(2, 4); d = +t.slice(4); }
+      else return null;
+    } else return null;
+    if (y < 1000) y += 1911;
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  const roc = d => `民國 ${d.getFullYear() - 1911} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+
+  
 function niceMax(v){
   const pow = Math.pow(10, Math.floor(Math.log10(v)));
   const m = v / pow;
@@ -609,7 +374,7 @@ function niceMax(v){
 }
 
 function drawChart(c){
-  const svg = document.getElementById('chart');
+  const svg = document.getElementById('chartD');
   const W = 900, H = P.stages ? 530 : 470, padL = 66, padR = 150, padT = 36, padB = P.stages ? 124 : 64;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const baseY = H - padB, topY = padT;
@@ -631,7 +396,7 @@ function drawChart(c){
   // y grid
   for(let i = 0; i <= yn; i++){
     const v = yTop * i / yn, yy = y(v);
-    s += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#e3e9f2" stroke-width="1"/>`;
+    s += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#dbe5f1" stroke-width="1"/>`;
     s += `<text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#1c63b3" font-family="DM Mono,monospace">${fmtW(v)}萬</text>`;
   }
   s += `<text x="16" y="${(topY+baseY)/2}" transform="rotate(-90 16 ${(topY+baseY)/2})" text-anchor="middle" font-size="11.5" fill="#1c63b3" font-weight="700">保障／給付金額（萬元）</text>`;
@@ -645,19 +410,19 @@ function drawChart(c){
     const xx = x(k);
     s += `<line x1="${xx}" y1="${baseY}" x2="${xx}" y2="${baseY+5}" stroke="#7d8fae"/>`;
     s += `<text x="${xx}" y="${baseY+19}" text-anchor="middle" font-size="11" fill="#1c63b3" font-family="DM Mono,monospace">${k === 0 ? '投保' : '第'+k+'年'}</text>`;
-    s += `<text x="${xx}" y="${baseY+33}" text-anchor="middle" font-size="9.5" fill="#8a97ad">${k === 0 ? c.age : c.age + k - 1}歲</text>`;
+    s += `<text x="${xx}" y="${baseY+33}" text-anchor="middle" font-size="9.5" fill="#4b5a70">${k === 0 ? c.age : c.age + k - 1}歲</text>`;
   }
   // 繳費期滿
   if(c.term < span && !P.renewal){
     const xx = x(c.term);
     s += `<line x1="${xx}" y1="${topY}" x2="${xx}" y2="${baseY}" stroke="#9fb7d8" stroke-dasharray="3,4"/>`;
-    s += `<rect x="${xx-34}" y="${baseY+40}" width="68" height="18" rx="9" fill="#5b9bd5"/><text x="${xx}" y="${baseY+53}" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">繳費期滿</text>`;
+    s += `<rect x="${xx-34}" y="${baseY+40}" width="68" height="18" rx="9" fill="#1c63b3"/><text x="${xx}" y="${baseY+53}" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">繳費期滿</text>`;
   }
   if(P.renewal && c.periods){
     c.periods.forEach((p, n) => { if(n === 0) return;
       const xx = x(n * 10);
       s += `<line x1="${xx}" y1="${topY}" x2="${xx}" y2="${baseY}" stroke="#9fb7d8" stroke-dasharray="3,4"/>`;
-      s += `<rect x="${xx-38}" y="${baseY+40}" width="76" height="18" rx="9" fill="#5b9bd5"/><text x="${xx}" y="${baseY+53}" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">第${n}次續保</text>`;
+      s += `<rect x="${xx-38}" y="${baseY+40}" width="76" height="18" rx="9" fill="#1c63b3"/><text x="${xx}" y="${baseY+53}" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">第${n}次續保</text>`;
     });
   }
   if(P.stages){
@@ -665,7 +430,7 @@ function drawChart(c){
     const start = c.age, end = c.age + span, payLen = c.term;
     let b1 = start + Math.round(payLen/2); b1 = Math.max(start+1, Math.min(b1, 64));
     let b2 = Math.min(65, end-1); if(b2 <= b1) b2 = Math.min(b1+1, end-1); if(b2 <= b1) b2 = end;
-    const zones = [{f:start,t:b1,l:'責任重大期',col:'#c9860f'},{f:b1,t:b2,l:'資產累積期',col:'#3f9e6d'},{f:b2,t:end,l:'退休養老期',col:'#1c63b3'}];
+    const zones = [{f:start,t:b1,l:'責任重大期',col:'#0b2e5c'},{f:b1,t:b2,l:'資產累積期',col:'#3d6596'},{f:b2,t:end,l:'退休養老期',col:'#587493'}];
     const trackY = baseY + 74;
     for(const z of zones){
       const x1 = x(z.f - start), x2 = x(z.t - start);
@@ -681,13 +446,13 @@ function drawChart(c){
     const N = c.periods.length, bw = Math.min(30, (x(10)-x(0)) * 0.28);
     c.periods.forEach((p, n) => {
       const k = (n+1)*10, v = c.cum(k), xx = x(k) - bw/2 - (n === N-1 ? bw*0.15 : 0), yy = y(v), r = py >= k;
-      s += `<rect class="${r && py === k ? 'pvg' : ''}" x="${xx}" y="${yy}" width="${bw}" height="${baseY-yy}" rx="3" fill="#5b9bd5" opacity="${r ? 0.85 : 0.12}"/>`;
+      s += `<rect class="${r && py === k ? 'pvg' : ''}" x="${xx}" y="${yy}" width="${bw}" height="${baseY-yy}" rx="3" fill="#1c63b3" opacity="${r ? 0.85 : 0.12}"/>`;
       if(r) barLab.push(`<text x="${xx+bw/2}" y="${yy-7}" text-anchor="middle" font-size="11" font-weight="600" fill="#1c63b3" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="DM Mono,monospace">${fmtW(Math.round(v*10)/10)}萬</text>`);
     });
   } else {
     let d = `M ${x(0)} ${y(0)}`;
     for(let k = 1; k <= span; k++){ d += ` L ${x(k)} ${y(c.cum(k))}`; }
-    s += `<path d="${d}" fill="none" stroke="#5b9bd5" stroke-width="2.2" stroke-dasharray="4,4"/>`;
+    s += `<path d="${d}" fill="none" stroke="#1c63b3" stroke-width="2.2" stroke-dasharray="4,4"/>`;
   }
   // 給付線（階梯）
   const labels = [];
@@ -711,109 +476,132 @@ function drawChart(c){
   // 目前保單年度
   if(py >= 1){
     const xx = x(Math.min(py, span));
-    s += `<line x1="${xx}" y1="${topY}" x2="${xx}" y2="${baseY}" stroke="#c23b3b" stroke-width="1.4" stroke-dasharray="2,3"/>`;
+    s += `<line x1="${xx}" y1="${topY}" x2="${xx}" y2="${baseY}" stroke="#0b2e5c" stroke-width="1.4" stroke-dasharray="2,3"/>`;
     for(const se of ser){ s += `<circle cx="${xx}" cy="${y(se.fn(Math.min(py, span)))}" r="4.5" fill="${se.color}" stroke="#fff" stroke-width="1.5"/>`; }
-    if(!P.renewal) s += `<circle cx="${xx}" cy="${y(c.cum(py))}" r="4" fill="#5b9bd5" stroke="#fff" stroke-width="1.5"/>`;
+    if(!P.renewal) s += `<circle cx="${xx}" cy="${y(c.cum(py))}" r="4" fill="#1c63b3" stroke="#fff" stroke-width="1.5"/>`;
   }
   // 起點、終點
   s += `<circle cx="${x(0)}" cy="${y(0)}" r="5" fill="#fff" stroke="#c9860f" stroke-width="2.5"/>`;
   if(c.endLabel){
-    s += `<line x1="${x(span)}" y1="${topY}" x2="${x(span)}" y2="${baseY}" stroke="#d8b46a" stroke-dasharray="3,3"/>`;
-    s += `<text x="${x(span)}" y="${topY-10}" text-anchor="end" font-size="11.5" font-weight="700" fill="#a8710c">${c.endLabel}</text>`;
+    s += `<line x1="${x(span)}" y1="${topY}" x2="${x(span)}" y2="${baseY}" stroke="#7f93b0" stroke-dasharray="3,3"/>`;
+    s += `<text x="${x(span)}" y="${topY-10}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8a5a05">${c.endLabel}</text>`;
   }
   svg.innerHTML = s;
 }
 
 function legendHTML(c){
   return c.series.map(se => `<span><span class="dot" style="background:${se.color}"></span>${se.name}</span>`).join('') +
-    `<span><span class="dot" style="background:#5b9bd5;border-radius:2px"></span>累計保費長條：每 10 年期滿時已繳保費合計（同一縱軸，未扣折扣）</span>`;
+    `<span><span class="dot" style="background:#1c63b3;border-radius:2px"></span>累計保費長條：每 10 年期滿時已繳保費合計（同一縱軸，未扣折扣）</span>`;
 }
 
-function updateHealthHighlight(){
-  const col = state.age <= 39 ? 'young' : 'old';
-  document.querySelectorAll('.health-table .crit-cell').forEach(td => td.classList.toggle('hl', (!td.dataset.gender || td.dataset.gender === state.gender) && td.dataset.col === col));
-  document.querySelectorAll('.health-table .gender-label').forEach(td => td.classList.toggle('active', td.dataset.gender === state.gender));
-  const b = document.getElementById('health-badge');
-  if(b) b.textContent = `${state.gender==='male'?'男性':'女性'} · ${state.age}歲 → ${col==='young'?'≦39歲':'≧40歲'}級距`;
+
+const $ = id => document.getElementById(id);
+state.cls='A';
+const st = Object.assign(state,{bday:'',ref:iso(today())});
+const CF = {key:'tsddChart',main:[1,2],names:['第一類最高','第二類最高'],need:'請輸入投保金額。',cap:c=>'第一類含 10 年生活照護，最高 4 倍；第二類最高 1.6 倍。每 10 年為一期，期滿保證續保，續保時保險年齡不得超過 70 歲；保費依續保當時的年齡與費率重新計算。最後一期保障到 '+(c.age+c.span-1)+' 歲。'};
+const AMT = [...document.querySelectorAll('.amt')].map(d=>d.dataset.k);
+const lim = () => [P.ageMin||0, maxAgeOf(st.term)];
+const rng = () => `本商品可投保 ${lim()[0]}～${lim()[1]} 歲`;
+let timer = null;
+function say(t, err){ const m=$('ageMsg'); m.hidden=!t; m.textContent=t||''; m.classList.toggle('err',!!err); }
+function fromBday(){
+  const raw = st.bday.trim(); if(!raw) return say('');
+  const b = parse(raw), r = st.ref ? new Date(st.ref+'T00:00') : today();
+  if(!b) return say('請輸入像 79/5/12 或 1990/5/12 的日期。', true);
+  if(b > r) return say('出生日期晚於投保日，請再確認。', true);
+  const A = insAge(b, r), n = A.nextChange, [lo,hi]=lim();
+  if(A.age<lo || A.age>hi) return say(`保險年齡 ${A.age} 歲，${rng()}，未帶入。目前仍以 ${st.age} 歲試算。`, true);
+  st.age = A.age;
+  say(`足歲 ${A.full} 歲 ${A.months} 個月，保險年齡 ${A.age} 歲。民國 ${n.getFullYear()-1911}/${n.getMonth()+1}/${n.getDate()} 起變 ${A.age+1} 歲。`);
 }
+function setAge(v){ st.bday=''; $('bday').value=''; const [lo,hi]=lim(); v=Math.round(v)||0;
+  st.age=Math.max(lo,Math.min(hi,v)); say(st.age!==v?`${rng()}，已改為 ${st.age} 歲。`:'',true); render(); }
+function stop(){ clearInterval(timer); timer=null; $('playBtn').textContent='播放'; }
+
 function render(){
-  clampAge();
+  const c = calc(); window.__c = c;
+  const step = P.pyStep||1; st.policyYear = Math.min(c.span, Math.round(Math.min(st.policyYear,c.span)/step)*step);
+  const py = st.policyYear;
+  if(document.activeElement!==$('age')) $('age').value = st.age;
+  for(const k of ['gender','cls']) $(k).querySelectorAll('button').forEach(b=>{
+    const y=b.dataset.v===(k==='cls'&&st.age<16?'A':st[k]); b.classList.toggle('on',y); b.setAttribute('aria-pressed',y); if(k==='cls') b.disabled=st.age<16; });
+  document.querySelectorAll('.amt').forEach(d=>d.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.a===st[d.dataset.k])));
+  const w = c.has ? P.amountWarn(st) : CF.need;
+  $('amountWarn').textContent=w; $('amountWarn').hidden=!w;
+  const S = c.stats(py);
+  $('rLab').textContent=S[0][0]; $('rPremium').textContent=c.has?S[0][1].replace(' 元',''):'—'; $('rDisc').textContent=c.has?S[0][2]:'';
+  $('rOff').textContent=c.has?`自動轉帳或聯名卡 1% 折扣後約 ${fmt((c.periods?c.premAt(Math.max(py,1)):c.premium)*.99)} 元`:'';
+  $('rList').innerHTML=S.slice(1).map(r=>`<div><dt>${r[0]}<small>${r[2]||''}</small></dt><dd>${c.has?r[1]:'—'}</dd></div>`).join('');
+  $('fP').textContent = c.has?`年繳 ${S[0][1]}`:'請輸入保額';
+  $('fC').textContent = `${c.age} 歲${st.gender==='male'?'男':'女'}，`+(AMT.length>1&&st.amount2?`${fmtW(st.amount)}＋${fmtW(st.amount2)} 萬`:`${fmtW(st.amount)} 萬`)+(c.periods&&py>10?`，第 ${Math.ceil(py/10)} 期`:'');
+  const p=$('py'); p.max=c.span; p.step=step; p.value=py; p.disabled=$('playBtn').disabled=!c.has;
+  $('nY').textContent = py?`第 ${py} 年${py>=c.span?'末':''}`:'剛生效'; $('nA').textContent=Math.min(c.age+py,c.age+c.span-1)+' 歲';
+  $('nV').textContent=c.has?fmtW(c.series[CF.main[0]].fn(Math.max(py,1)))+' 萬':'—'; $('nP').textContent=c.has?fmtW(c.cum(py))+' 萬':'—';
+  $('cap').textContent=CF.cap(c);
+  draw(c); if(P.afterRender&&c.has) P.afterRender(c); if(window.__after) window.__after();
   updateHealthHighlight();
-  const c = calc();
-  window.__c = c;
-  syncPolicyYearMax(c);
-  const py = state.policyYear;
-  const warn = P.amountWarn ? P.amountWarn(state) : '';
-  setText('amountWarn', warn);
-  if(!c.has){
-    setHTML('statsGrid', '');
-    setHTML('legendBox', '');
-    setText('statusChip', '請先輸入投保金額');
-    document.getElementById('statusChip').className = 'status-chip paying';
-    setText('pyVal', 0); setText('pyAge', '—');
-    document.getElementById('chart').innerHTML = `<rect width="900" height="470" fill="#fff"/><text x="450" y="235" text-anchor="middle" font-size="16" fill="#a9bcd6">請輸入投保金額以顯示試算圖表</text>`;
-    return;
-  }
-  setText('pyVal', py);
-  setText('pyAge', c.age + py);
-  setHTML('statsGrid', c.stats(py).map(r => `<div class="stat ${r[3]||''}"><div class="label">${r[0]}</div><div class="num">${r[1]}</div><div class="sub">${r[2]||''}</div></div>`).join(''));
-  setHTML('legendBox', legendHTML(c));
-  setHTML('chartHint', c.chartHint || '');
-  const ch = c.chip(py);
-  const chip = document.getElementById('statusChip'); chip.className = 'status-chip ' + ch[0]; chip.textContent = ch[1];
+}
+function drawDetail(c){
+  if(!c.has){ $('chartD').innerHTML=''; $('legendBox').innerHTML=''; $('chartHint').textContent=''; $('statusChip').className='status-chip'; $('statusChip').textContent='請先輸入投保金額'; return; }
+  const ch=c.chip(st.policyYear); $('statusChip').className='status-chip '+ch[0]; $('statusChip').textContent=ch[1];
+  $('legendBox').innerHTML=legendHTML(c); $('chartHint').innerHTML=c.chartHint||'';
   drawChart(c);
-  if(P.afterRender) P.afterRender(c);
+  const w=$('dwrap'); if(w.scrollWidth>w.clientWidth) w.scrollLeft=(66+684*st.policyYear/c.span)*$('chartD').clientWidth/900-w.clientWidth/2;
 }
-
-// ---- 事件 ----
-function toggleGroup(id, cb){
-  const g = document.getElementById(id); if(!g) return;
-  g.addEventListener('click', e => {
-    const b = e.target.closest('button'); if(!b || b.disabled) return;
-    g.querySelectorAll('button').forEach(x => x.classList.remove('active')); b.classList.add('active');
-    cb(b.dataset.v);
-  });
+let view='simple'; try{ if(localStorage.getItem(CF.key)==='detail') view='detail'; }catch(e){}
+function setView(v){ view=v; try{ localStorage.setItem(CF.key,v); }catch(e){}
+  $('view').querySelectorAll('button').forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  $('chart').style.display=$('legS').style.display=v==='simple'?'':'none'; $('detail').hidden=v!=='detail'; render(); }
+$('view').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('zoomBtn').onclick=()=>{ const z=$('dwrap').classList.toggle('zoom'); $('zoomBtn').textContent=z?'縮回全圖':'放大看圖'; render(); };
+function draw(c){
+  if(view==='detail') return drawDetail(c);
+  const s=$('chart'), W=s.clientWidth||360, H=260, L=8, R=14, T=34, B=H-30, N=c.span, py=st.policyYear;
+  if(!c.has){ s.innerHTML=''; $('legS').innerHTML=''; return; }
+  const col=['#c9860f','#1f7a4d'], area=['#fdf1dc','#dcf1e6'], se=CF.main.map(i=>c.series[i].fn), paid=c.cum(N);
+  $('legS').innerHTML=CF.names.map((n,i)=>[col[i],n]).concat([['#1c63b3','累計已繳保費']]).map(([k,n])=>`<span><i class="dot" style="background:${k}"></i>${n}</span>`).join('');
+  let top=paid; for(const f of se) for(let k=1;k<=N;k++) top=Math.max(top,f(k)); top*=1.08;
+  const x=n=>L+(W-L-R)*n/N, y=v=>B-(B-T)*v/top;
+  const path=a=>a.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+  const ln=f=>{ const a=[]; for(let k=1;k<=N;k++) a.push([k-1,f(k)],[k,f(k)]); return path(a); }, pd=path(Array.from({length:N+1},(_,n)=>[n,c.cum(n)])), X=x(py);
+  const lab=se.map((f,i)=>({y:y(f(N))-10,t:`${CF.names[i]} ${fmtW(f(N))} 萬`,k:['#8a5a05','#1f7a4d'][i]})).concat([{y:y(paid)-10,t:`已繳 ${fmtW(Math.round(paid*10)/10)} 萬`,k:'#134a8c'}]).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<lab.length;i++) if(lab[i].y-lab[i-1].y<19) lab[i].y=lab[i-1].y+(lab[i].y-lab[i-1].y<0?0:19);
+  const ticks=[]; const tick=(n,t,a,w)=>{ const cx=x(n), l=a==='start'?cx:a==='end'?cx-w:cx-w/2; if(ticks.every(k=>l>k.r+6||l+w<k.l-6)) ticks.push({l,r:l+w,cx,t,a}); };
+  tick(0,c.age+' 歲','start',38); tick(N,c.age+N-1+' 歲末','end',52);
+  if(c.periods) for(let i=1;i<c.periods.length;i++) tick(i*10,`${c.age+i*10} 歲`,'middle',38); else tick(c.term,c.age+c.term+' 歲繳完','middle',72);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=se.map((f,i)=>`<path d="${ln(f)}L${x(N)} ${B}L${x(0)} ${B}Z" fill="${area[i]}"/>`).join('')+
+  `<path d="${pd}L${x(N)} ${B}Z" fill="#cfe0f5"/><line x1="${L}" x2="${W-R}" y1="${B}" y2="${B}" stroke="#4b5a70"/>`+
+  (c.periods||[]).slice(1).map((_,i)=>`<line x1="${x(i*10+10)}" x2="${x(i*10+10)}" y1="${T}" y2="${B}" stroke="#7f93b0" stroke-dasharray="3 4"/>`).join('')+
+  se.map((f,i)=>`<path d="${ln(f)}" fill="none" stroke="${col[i]}" stroke-width="3.5"/>`).join('')+`<path d="${pd}" fill="none" stroke="#1c63b3" stroke-width="2.5"/>`+
+  ticks.map(k=>`<text x="${k.cx}" y="${H-9}" text-anchor="${k.a}" fill="#4b5a70">${k.t}</text>`).join('')+
+  lab.map(l=>`<text x="${W-R-4}" y="${l.y}" text-anchor="end" fill="${l.k}" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${l.t}</text>`).join('')+
+  `<line x1="${X}" x2="${X}" y1="${T-8}" y2="${B}" stroke="#0b2e5c" stroke-width="1.5"/>`+se.map((f,i)=>`<circle cx="${X}" cy="${y(f(Math.max(py,1)))}" r="7" fill="#fff" stroke="${col[i]}" stroke-width="4"/>`).join('')+`<circle cx="${X}" cy="${y(c.cum(py))}" r="5" fill="#fff" stroke="#1c63b3" stroke-width="3"/>`;
 }
-document.getElementById('age').addEventListener('input', e => { state.age = parseInt(e.target.value, 10) || 0; render(); });
-document.getElementById('amount').addEventListener('input', e => { state.amount = parseFloat(e.target.value) || 0; render(); });
-document.getElementById('policyYear').addEventListener('input', e => { state.policyYear = parseInt(e.target.value, 10) || 0; render(); });
-toggleGroup('genderToggle', v => { state.gender = v; render(); });
-toggleGroup('termToggle', v => { state.term = parseInt(v, 10); render(); });
-toggleGroup('clsToggle', v => { state.cls = v; render(); });
-const optEl = document.getElementById('optBox');
-if(optEl) optEl.addEventListener('change', e => { state.opt = e.target.checked; render(); });
-document.getElementById('playBtn').addEventListener('click', () => {
-  const btn = document.getElementById('playBtn');
-  if(playTimer){ clearInterval(playTimer); playTimer = null; btn.textContent = '▶ 播放'; return; }
-  const c = calc(); if(!c.has) return;
-  if(state.policyYear >= c.span) state.policyYear = 0;
-  btn.textContent = '⏸ 暫停';
-  playTimer = setInterval(() => {
-    const cc = calc();
-    if(state.policyYear >= cc.span){ clearInterval(playTimer); playTimer = null; btn.textContent = '▶ 播放'; return; }
-    state.policyYear = Math.min(cc.span, state.policyYear + (P.pyStep || 1)); render();
-  }, 380);
-});
+/* 29 項：點選展開定義與理賠金額，改保額會同步更新 */
+const chips=[...document.querySelectorAll('.chip[data-c]')];
+const AL={'1-0':'中風','1-3':'失智 阿茲海默','1-4':'帕金森','1-5':'漸凍人','1-9':'車禍','1-10':'植物人','2-0':'心肌梗塞 心梗','2-1':'心臟繞道','2-2':'洗腎 尿毒症','2-3':'肺癌 肝癌 乳癌 大腸癌 胃癌 血癌','2-4':'換肝 換腎 骨髓移植','2-15':'狼瘡','2-16':'類風溼','2-17':'燒傷 燙傷'};
+const fill=b=>{ openItem=[+b.dataset.c,+b.dataset.i]; b.nextElementSibling.innerHTML=paintItem(); openItem=null; };
+const fold=(b,v)=>{ if(!v) fill(b); b.nextElementSibling.hidden=v; b.setAttribute('aria-expanded',String(!v)); };
+chips.forEach(b=>{ const d=document.createElement('div'); d.className='chipdetail'; d.hidden=true; b.after(d); b.setAttribute('aria-expanded','false');
+  const k=b.dataset.c+'-'+b.dataset.i; b.dataset.q=(b.textContent+DEFS[b.dataset.c][b.dataset.i].join('')+(AL[k]||'')).replace(/<[^>]+>/g,'').toLowerCase(); b.addEventListener('click',()=>fold(b,!d.hidden)); });
+window.__after=()=>chips.forEach(b=>{ if(!b.nextElementSibling.hidden) fill(b); });
+$('dq').addEventListener('input',e=>{ const q=e.target.value.trim().toLowerCase(); let n=0; chips.forEach(b=>{ const ok=!q||b.dataset.q.includes(q); b.hidden=!ok; if(!ok||!q) fold(b,true); n+=ok; }); $('dnone').hidden=n>0; });
+for(const k of ['gender','cls']) $(k).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ st[k]=b.dataset.v; render(); }));
+$('am').onclick=()=>setAge(st.age-1); $('ap').onclick=()=>setAge(st.age+1);
+$('age').addEventListener('input',e=>{ const v=e.target.value,[lo,hi]=lim(); if(v!==''&&+v>=lo&&+v<=hi) setAge(+v); });
+$('age').addEventListener('change',e=>{ e.target.blur(); setAge(e.target.value===''?st.age:+e.target.value); $('age').value=st.age; });
+$('bday').addEventListener('input',e=>{ st.bday=e.target.value; fromBday(); render(); });
+$('ref').value=st.ref; $('ref').addEventListener('change',e=>{ st.ref=e.target.value; fromBday(); render(); });
+document.querySelectorAll('.amt').forEach(d=>{ const k=d.dataset.k;
+  $(k).addEventListener('input',e=>{ st[k]=Math.max(0,parseFloat(e.target.value)||0); render(); });
+  d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ st[k]=+b.dataset.a; $(k).value=st[k]||''; render(); })); });
+$('py').addEventListener('input',e=>{ stop(); st.policyYear=+e.target.value; render(); });
+$('playBtn').onclick=()=>{ if(timer) return stop(); if(st.policyYear>=+$('py').max) st.policyYear=0; $('playBtn').textContent='暫停';
+  timer=setInterval(()=>{ st.policyYear+=P.pyStep||1; render(); if(st.policyYear>=+$('py').max) stop(); },380); };
+$('edit').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const ro=new ResizeObserver(()=>draw(calc())); ro.observe($('chart'));
+setView(view);
 
-// 年繳費率表
-(function rateTable(){
-  const el = document.getElementById('rateTable'); if(!el) return;
-  const cols = P.rateCols;            // [{label, g, term}]
-  const ages = new Set();
-  cols.forEach(c => { const t = P.rateByTerm ? P.rates[c.g][c.term] : P.rates[c.g]; Object.keys(t).forEach(a => ages.add(+a)); });
-  const arr = [...ages].sort((a,b)=>a-b);
-  let h = '<thead><tr><th>年齡</th>' + cols.map(c => `<th>${c.label}</th>`).join('') + '</tr></thead><tbody>';
-  for(const a of arr){
-    h += `<tr><td>${a}</td>` + cols.map(c => { const t = P.rateByTerm ? P.rates[c.g][c.term] : P.rates[c.g]; return `<td>${t[a] !== undefined ? t[a].toLocaleString('en-US') : '—'}</td>`; }).join('') + '</tr>';
-  }
-  el.innerHTML = h + '</tbody>';
-})();
-
-if(P.init) P.init();
-render();
-
-</script>
-<script src="./assets/v2.js"></script>
-<script src="./assets/age.js"></script>
-</body>
-</html>
+}
+</script></body></html>
