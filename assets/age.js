@@ -77,7 +77,14 @@
     <div class="bday-ref" id="bdayRefRow"><span>投保日</span><input type="date" id="bdayRef" aria-label="投保日"></div>`;
 
   const anchor = target.closest('.field, .field-row, .fl-row') || target.parentElement;
-  anchor.parentElement.insertBefore(box, anchor);
+  // 年齡欄若排在多欄格線裡，生日框放到格線最上方並佔滿整列，避免把年齡欄擠扁或擠出手機畫面
+  const host = anchor.parentElement;
+  if (getComputedStyle(host).display.includes('grid')) {
+    box.style.gridColumn = '1 / -1';
+    box.style.marginBottom = '0';
+    [...host.children].forEach(el => { el.style.minWidth = '0'; });
+    host.insertBefore(box, host.firstElementChild);
+  } else host.insertBefore(box, anchor);
 
   const $ = id => document.getElementById(id);
   const ref = $('bdayRef'); ref.value = iso(today());
