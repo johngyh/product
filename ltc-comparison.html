@@ -306,14 +306,52 @@ nav.sec a.home,nav.sec a.on{background:var(--navy);color:var(--gold2);border-col
   </div>
 </header>
 <nav class="sec"><div id="nav">
-  <a class="home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a><a href="#s-prod">選商品</a><a href="#s-in">投保條件</a><a href="#s-prem">保費</a><a href="#s-ben">保障</a><a href="#s-detail">給付明細</a><a href="#s-cost">長照費用</a><a href="#s-crit">啟動標準</a>
+  <a class="home" href="./" aria-label="回工具箱首頁">⌂ 工具箱</a><a class="n-only" href="#n-1">怎麼照顧</a><a class="n-only" href="#n-2">每月支出</a><a class="n-only" href="#n-3">已有準備</a><a class="n-only" href="#n-4">保費退還</a><a class="d-only" href="#s-prod">選商品</a><a href="#s-in">投保條件</a><a class="n-only" href="#n-r">建議保額</a><a class="d-only" href="#s-prem">保費</a><a class="d-only" href="#s-ben">保障</a><a class="d-only" href="#s-detail">給付明細</a><a href="#s-cost">長照費用</a><a href="#s-crit">啟動標準</a>
 </div></nav>
 
 <div class="container">
 
+  <style>
+  .nm{display:flex;gap:4px;background:#dfe9f6;border-radius:14px;padding:4px;margin:4px 0 20px}
+  .nm button{flex:1;border:0;background:none;border-radius:11px;padding:10px 6px;font:700 17px/1.3 var(--sans);color:#0b2e5c;cursor:pointer}.nm small{display:block;font-size:14px;font-weight:400}
+  .nm .on{background:#134a8c;color:#fff}
+  body.need .d-only,body:not(.need) .n-only{display:none!important}body.need{padding-bottom:84px}
+  .nq{background:#fff;border:1px solid #d9e3f0;border-radius:16px;padding:18px 16px;margin-bottom:14px;color:#101826;font-size:16px;line-height:1.55;scroll-margin-top:80px}
+  .nq h2{font:700 20px/1.4 var(--sans);color:#0b2e5c;margin:0 0 4px}.nq>p{font-size:15px;color:#4b5a70;margin:0 0 14px}
+  .no{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.no.v{grid-template-columns:minmax(0,1fr)}
+  .no button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:2px solid #d3ddeb;background:#fff;border-radius:14px;padding:12px;font:700 16px/1.35 var(--sans);color:#0b2e5c;cursor:pointer}
+  .no small{display:block;font-size:14px;font-weight:400;color:#4b5a70;margin-top:3px}.no .on{border-color:#134a8c;background:#e7f0fb}.no .on .li{background:#134a8c;stroke:#fff}
+  .nr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e3eaf4}.nr:first-of-type{border-top:0}
+  .nr label{flex:1;min-width:0;font-weight:600;line-height:1.4}.nr small{display:block;font-size:14px;font-weight:400;color:#4b5a70}
+  .ns{flex:none;display:flex;border:1.5px solid #c8d5e7;border-radius:10px;overflow:hidden;background:#fff}.ns button{width:40px;border:0;background:#e7f0fb;color:#0b2e5c;font-size:20px;font-weight:700;cursor:pointer}
+  .ns input{width:82px;height:44px;border:0;text-align:center;font:700 16px var(--sans);color:#101826;background:#fff;border-radius:0;-moz-appearance:textfield;appearance:textfield}.ns input::-webkit-inner-spin-button{appearance:none}
+  .nt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid #0b2e5c;padding-top:12px;margin-top:4px;font-weight:700;color:#0b2e5c}.nt b{font-size:24px;color:#8a5a05;white-space:nowrap}
+  .nk{background:#134a8c;color:#fff;border-radius:16px;padding:20px 16px;margin-bottom:14px;line-height:1.5}.nk .k{font-size:clamp(38px,11vw,54px);font-weight:700;line-height:1.15;color:#ffd27a}.nk .k small{font-size:20px;margin-left:4px}
+  .nk p{margin:0;font-size:15px;color:#e1ebf9}.nk .np{display:flex;gap:6px;margin-top:8px}.nk .np button{flex:1;min-height:44px;border:1.5px solid #8fb0d8;background:none;color:#fff;border-radius:10px;font:600 15px var(--sans);cursor:pointer}.nk .np .on{background:#e3a635;border-color:#e3a635;color:#2a1900}
+  .nk .t{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff40}
+  .nc{background:#fff;border:1px solid #d9e3f0;border-radius:16px;padding:16px;margin-bottom:12px;color:#101826;font-size:16px;line-height:1.5}
+  .nc .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.nc h3{margin:0;font:700 18px/1.35 var(--sans);color:#0b2e5c}.nc h3 small{display:block;font-size:14px;font-weight:400;color:#4b5a70}
+  .tg{flex:none;font-size:14px;font-weight:700;border-radius:8px;padding:3px 9px;background:#dcf1e6;color:#17603c}.tg.no-r{background:#e7f0fb;color:#134a8c}
+  .nc .pr{font-size:28px;font-weight:700;color:#8a5a05;line-height:1.25;margin-top:8px}.nc .pr small{font-size:15px;font-weight:400;color:#4b5a70;margin-left:6px}
+  .nc dl{margin:10px 0 0}.nc dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e3eaf4;padding:8px 0}.nc dt{color:#4b5a70}.nc dd{margin:0;font-weight:700;text-align:right}
+  .nc .w{margin:8px 0 0;font-size:14px;color:#8a3d05}.nc.off{background:#f4f6fa;color:#4b5a70}
+  .nb{width:100%;min-height:48px;border:1.5px solid #134a8c;background:#fff;color:#134a8c;border-radius:12px;font:700 16px var(--sans);cursor:pointer;margin-top:8px}.nb.p{background:#134a8c;color:#fff}
+  .nf{position:fixed;inset:auto 0 0;z-index:40;background:#0b2e5c;color:#fff;padding-bottom:env(safe-area-inset-bottom)}.nf>div{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}.nf p{flex:1;margin:0;font-size:14px;line-height:1.35;color:#d3e1f4}.nf b{display:block;font-size:20px;color:#ffd27a}.nf button{border:0;background:#e3a635;color:#2a1900;border-radius:10px;font:700 16px var(--sans);min-height:46px;padding:0 16px;cursor:pointer}
+  .nm button:focus-visible,.nq button:focus-visible,.nk button:focus-visible,.nb:focus-visible,.nf button:focus-visible,.ns input:focus-visible{outline:3px solid #e3a635;outline-offset:2px}
+  @media(min-width:700px){.no{grid-template-columns:repeat(4,minmax(0,1fr))}.no.v{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+<div class="nm" role="group" aria-label="選擇模式"><button type="button" data-m="need">先談需求<small>問客戶，算出保額</small></button><button type="button" data-m="direct">直接試算<small>已經知道保額</small></button></div>
+
+<div class="n-only">
+  <section class="nq" id="n-1"><h2>如果有一天需要人照顧，你希望怎麼被照顧？</h2><p>選一種，下面會先帶入行情價。</p><div class="no"><button type="button" data-g="care" data-v="f"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15M11 20v21h26V20"/><path d="M24 34c-9-6-5-12 0-8 5-4 9 2 0 8Z"/></svg><span>在家，請外籍看護<small>每月約 2.6～3.5 萬</small></span></button><button type="button" data-g="care" data-v="o"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 42V9h22v33M31 20h9v22M4 42h40M20 14v8M16 18h8M15 28h3M22 28h3M15 34h3M22 34h3M35 27h1M35 34h1"/></svg><span>住長照機構<small>每月約 3.5～8 萬</small></span></button><button type="button" data-g="care" data-v="l"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M15 12 17 5h14l2 7M24 6v5M21.500 8.500h5M8 42c0-9 7-13 16-13s16 4 16 13Z"/></svg><span>在家，請本籍看護<small>每月約 9～11 萬</small></span></button><button type="button" data-g="care" data-v="h"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h32v26H6zM6 20h32M38 23h5v9h-9a4.500 4.500 0 0 1 0-9Z"/><path d="M12 13l18-7 3 7"/></svg><span>家人自己照顧<small>少一份薪水，約 5.3 萬</small></span></button></div></section>
+  <section class="nq" id="n-2"><h2>一個月會花多少錢？</h2><p>單位是元。先放估計值，請改成客戶自己的數字。</p><div class="nr" id="r-care"><label for="n-care"><span id="l-care">照顧費</span><small id="h-care"></small></label><div class="ns"><button type="button" data-d="-1000" data-i="care" aria-label="減 1,000">−</button><input type="number" id="n-care" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="care" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-meal"><label for="n-meal"><span id="l-meal">看護的伙食費</span><small id="h-meal">同住看護的三餐，估計值</small></label><div class="ns"><button type="button" data-d="-1000" data-i="meal" aria-label="減 1,000">−</button><input type="number" id="n-meal" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="meal" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-live"><label for="n-live"><span id="l-live">本人伙食與生活費</span><small id="h-live"></small></label><div class="ns"><button type="button" data-d="-1000" data-i="live" aria-label="減 1,000">−</button><input type="number" id="n-live" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="live" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-pad"><label for="n-pad"><span id="l-pad">尿布、耗材、營養品</span><small id="h-pad">有管灌的會更高</small></label><div class="ns"><button type="button" data-d="-1000" data-i="pad" aria-label="減 1,000">−</button><input type="number" id="n-pad" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="pad" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-med"><label for="n-med"><span id="l-med">醫療、回診、交通</span><small id="h-med">估計值，依病況差異大</small></label><div class="ns"><button type="button" data-d="-1000" data-i="med" aria-label="減 1,000">−</button><input type="number" id="n-med" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="med" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-oth"><label for="n-oth"><span id="l-oth">其他</span><small id="h-oth">房租、水電、管理費等</small></label><div class="ns"><button type="button" data-d="-1000" data-i="oth" aria-label="減 1,000">−</button><input type="number" id="n-oth" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="oth" aria-label="加 1,000">＋</button></div></div><div class="nt"><span>每月總共需要</span><b id="n-sum"></b></div></section>
+  <section class="nq" id="n-3"><h2>這些錢，現在已經有多少準備？</h2><p>填每個月可以拿來用的金額，沒有就留 0。</p><div class="nr" id="r-ins"><label for="n-ins"><span id="l-ins">已有的長照、失能險</span><small id="h-ins">換算成每月給付</small></label><div class="ns"><button type="button" data-d="-1000" data-i="ins" aria-label="減 1,000">−</button><input type="number" id="n-ins" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="ins" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-gov"><label for="n-gov"><span id="l-gov">政府長照補助</span><small id="h-gov">依失能等級與身分核定</small></label><div class="ns"><button type="button" data-d="-1000" data-i="gov" aria-label="減 1,000">−</button><input type="number" id="n-gov" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="gov" aria-label="加 1,000">＋</button></div></div><div class="nr" id="r-pen"><label for="n-pen"><span id="l-pen">退休金、租金、其他</span><small id="h-pen">真的會用在照顧上的部分</small></label><div class="ns"><button type="button" data-d="-1000" data-i="pen" aria-label="減 1,000">−</button><input type="number" id="n-pen" inputmode="numeric" min="0" step="1000" value="0"><button type="button" data-d="1000" data-i="pen" aria-label="加 1,000">＋</button></div></div><div class="nt"><span>每月還缺</span><b id="n-gap"></b></div></section>
+  <section class="nq" id="n-4"><h2>如果一輩子都沒用到，希望保費退回來嗎？</h2><p>要退還，保費會比較高。</p><div class="no v"><button type="button" data-g="ref" data-v="y"><span>要，留給家人<small>沒領過長照金，身故約拿回所繳保費</small></span></button><button type="button" data-g="ref" data-v="n"><span>不用，保費低比較重要<small>同樣預算可以買到更高保額</small></span></button><button type="button" data-g="ref" data-v="a"><span>還沒決定，都看看<small>比較兩種差多少</small></span></button></div></section>
+</div>
+
 <!-- STEP 1: PRODUCT SELECT -->
-<div class="section-label" id="s-prod">選擇試算險種</div>
-<div class="product-grid">
+<div class="section-label d-only" id="s-prod">選擇試算險種</div>
+<div class="product-grid d-only">
   <div class="prod-card active" data-prod="HRLTC3" style="--prod-color:#c9a84c;overflow:visible" onclick="toggleProd(this)">
     <div class="rank-badge">最全方位的長照保險🏆</div>
     <div class="prod-check">✓</div>
@@ -377,7 +415,7 @@ nav.sec a.home,nav.sec a.on{background:var(--navy);color:var(--gold2);border-col
       <input type="number" id="age" min="15" max="70" placeholder="例：40" inputmode="numeric">
       <div class="input-hint">各險種支援年齡不同，自動判斷</div>
     </div>
-    <div class="field">
+    <div class="field d-only">
       <label>保險金額（萬元）</label>
       <input type="number" id="amount" min="12" placeholder="例：24" inputmode="numeric" step="1">
       <div class="input-hint">最低 12 萬元</div>
@@ -400,15 +438,17 @@ nav.sec a.home,nav.sec a.on{background:var(--navy);color:var(--gold2);border-col
       </div>
     </div>
   </div>
-  <div class="error-msg" id="error-msg"></div>
-  <button class="calc-btn" onclick="calculate()">
+  <div class="error-msg d-only" id="error-msg"></div>
+  <button class="calc-btn d-only" onclick="calculate()">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
     立即試算
   </button>
 </div>
 
 <!-- RESULTS -->
-<div id="results">
+<div class="n-only" id="n-r" style="scroll-margin-top:80px"></div>
+
+<div class="d-only" id="results">
   <div class="section-label" id="s-prem">保費比較</div>
   <div class="summary-table-wrap">
     <table class="summary-table" id="summary-table"></table>
@@ -493,6 +533,7 @@ nav.sec a.home,nav.sec a.on{background:var(--navy);color:var(--gold2);border-col
 </div>
 
 </div><!-- /container -->
+<div class="nf n-only" id="nf"><div><p><b id="nf-a"></b><span id="nf-b"></span></p><button type="button" id="nf-go">看建議</button></div></div>
 
 <script>
 // ── PRODUCT CONFIG ──
@@ -899,10 +940,81 @@ function renderCombo(){
     <div class="summary-table-wrap"><table class="summary-table ctable"><tr><th>次</th>${parts.map(r=>`<th class="prod-header" style="color:${r.cfg.color};border-color:${r.cfg.color}">${r.prodKey}</th>`).join('')}<th class="tot">合計</th></tr>${instRows}</table></div>
     <div class="combo-hint">第 1 期含一次金、輔具補助金；各商品給付條件與次數上限以條款為準。</div>`;
 }
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('#combo'))calculate()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('#combo')&&!document.body.classList.contains('need')&&!e.target.closest('button'))calculate()});
 {const links=[...document.querySelectorAll('#nav a:not(.home)')];
  const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
  links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)navIO.observe(t)});}
+// ── 先談需求：每月缺口 → 保額 → 商品 ──
+{
+const $=i=>document.getElementById(i), yen=n=>Math.round(n).toLocaleString('en-US'), wan=n=>(Math.round(n/100)/100).toLocaleString('en-US');
+// 各照顧方式的預設支出（元／月），依頁面下方「長照要花多少錢」的行情取中間值；伙食、醫療為估計值
+const CARE={
+  f:{t:'請外籍看護',care:30000,meal:6000,live:10000,pad:8000,med:10000,hint:'行情 26,000～35,000 元',lt:'照顧費',lh:'客戶本人的三餐與日用品，估計值'},
+  o:{t:'住長照機構',care:50000,meal:0,live:3000,pad:8000,med:10000,hint:'行情 35,000～80,000 元，多數含三餐',lt:'機構月費',lh:'機構多含三餐，這裡只放零用，估計值'},
+  l:{t:'請本籍看護',care:100000,meal:9000,live:10000,pad:8000,med:10000,hint:'行情 90,000～110,000 元',lt:'照顧費',lh:'客戶本人的三餐與日用品，估計值'},
+  h:{t:'家人照顧',care:53000,meal:0,live:10000,pad:8000,med:10000,hint:'照顧者原本的月薪，預設為全職平均',lt:'家人少掉的收入',lh:'客戶本人的三餐與日用品，估計值'}};
+const OUT=['care','meal','live','pad','med','oth'], HAVE=['ins','gov','pen'];
+const REF={HRLTC3:1,HPLTC:1,HLTC:1,HTLTC:0,FLTC:0};
+const N={care:'f',ref:'a',pct:100};
+const val=i=>Math.max(0,+$('n-'+i).value||0), rad=n=>document.querySelector(`input[name=${n}]:checked`).value;
+function setCare(k){N.care=k;const c=CARE[k];for(const i of ['care','meal','live','pad','med'])$('n-'+i).value=c[i];
+  $('l-care').textContent=c.lt;$('h-care').textContent=c.hint;$('h-live').textContent=c.lh;$('r-meal').style.display=c.meal?'':'none'}
+function need(){const total=OUT.reduce((a,i)=>a+val(i),0),have=HAVE.reduce((a,i)=>a+val(i),0),gap=Math.max(0,total-have);
+  const target=gap*N.pct/100;return{total,have,gap,target,amt:target>0?Math.max(12,Math.ceil(target*12/10000-1e-9)):0}}
+function plans(q){const age=parseInt($('age').value),g=rad('gender'),per=+rad('period'),hl=rad('health'),d=+rad('disc');
+  if(isNaN(age))return null;
+  return Object.keys(PROD_CONFIG).filter(k=>N.ref==='a'||REF[k]===(N.ref==='y'?1:0)).map(k=>{const c=PROD_CONFIG[k],ps=validPeriods(k,age);
+    if(!ps.length)return{k,c,bad:`${age} 歲不在可投保年齡內`};
+    const p=ps.includes(per)?per:ps.reduce((a,b)=>Math.abs(b-per)<Math.abs(a-per)?b:a), amt=c.maxAmount?Math.min(q.amt,c.maxAmount):q.amt, x=calcProd(k,age,g,amt,p,hl,d);
+    return x.ok?{k,c,p,amt,x,chg:p!==per,cap:amt<q.amt}:{k,c,bad:x.reason}}).sort((a,b)=>!!a.bad-!!b.bad||!!a.cap-!!b.cap||(a.x&&b.x?a.x.annualDisc-b.x.annualDisc:0))}
+function card(o,q){
+  const tag=`<span class="tg ${REF[o.k]?'':'no-r'}">${REF[o.k]?'保費退還':'不退還'}</span>`;
+  if(o.bad)return`<div class="nc off"><div class="h"><h3>${o.c.name}<small>${o.k}</small></h3>${tag}</div><p class="w">${o.bad}</p></div>`;
+  const x=o.x,back=!REF[o.k]?'沒有':o.c.hasNoClaim?`約 ${wan(x.deathBase)} 萬<br><small style="font-weight:400">從未領過長照給付才有</small>`:`約 ${wan(x.deathBase)} 萬<br><small style="font-weight:400">會扣掉已領的給付</small>`;
+  return`<div class="nc"><div class="h"><h3>${o.c.name}<small>${o.k}，${o.p} 年期，保障至 ${o.c.coverageAge}</small></h3>${tag}</div>
+  <div class="pr">${yen(x.annualDisc)} 元<small>每年，月繳約 ${yen(x.monthly)} 元</small></div>
+  <dl><div><dt>長照時每月約可用</dt><dd>${wan(x.amtNTD/12)} 萬</dd></div><div><dt>第一次另給一次金${x.equip?'＋輔具金':''}</dt><dd>${x.once?wan(x.once+(x.equip||0))+' 萬':'沒有'}</dd></div><div><dt>沒用到，身故時</dt><dd>${back}</dd></div><div><dt>${o.p} 年總繳保費（未折）</dt><dd>${wan(x.totalPrem)} 萬</dd></div></dl>
+  ${o.cap?`<p class="w">保額上限 ${o.c.maxAmount} 萬，每月還差約 ${wan(q.target-x.amtNTD/12)} 萬，要搭配其他商品。</p>`:''}${o.chg?`<p class="w">沒有 ${rad('period')} 年期可選，改用 ${o.p} 年期計算。</p>`:''}
+  <button type="button" class="nb" data-go="${o.k}">看完整給付明細</button></div>`}
+function draw(){
+  document.querySelectorAll('.no button').forEach(b=>{const y=N[b.dataset.g]===b.dataset.v;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+  const q=need();$('n-sum').textContent=yen(q.total)+' 元';$('n-gap').textContent=yen(q.gap)+' 元';
+  $('nf-a').textContent=q.amt?`建議保額 ${q.amt} 萬`:'準備已足夠';$('nf-b').textContent=`每月需要 ${wan(q.total)} 萬，還缺 ${wan(q.gap)} 萬`;
+  const R=$('n-r');
+  if(!q.gap){R.innerHTML='<div class="section-label">建議保額</div><div class="nk"><div class="k">準備已足夠</div><p>現有的準備已經蓋過每月支出。可以回頭確認金額是否真的都能用在照顧上。</p></div>';return}
+  const L=plans(q),ok=L?L.filter(o=>!o.bad):[];
+  let h=`<div class="section-label">建議保額</div><div class="nk"><p>長照保額</p><div class="k">${q.amt}<small>萬元</small></div><p>每月要補 ${wan(q.target)} 萬 × 12 個月。分期保險金每年給付一次，金額等於保額，最多 15 次。${q.target*12<120000?'最低保額是 12 萬。':''}</p>
+   <p class="t">這次先補多少？</p><div class="np">${[100,80,60,50].map(v=>`<button type="button" data-p="${v}" class="${N.pct===v?'on':''}" aria-pressed="${N.pct===v}">${v===100?'全部':v+'%'}</button>`).join('')}</div></div>`;
+  if(!L)h+='<div class="nc"><h3>輸入年齡，就能看到保費</h3><p style="margin:6px 0 0">在上面的「投保條件」填生日或保險年齡。</p></div>';
+  else{
+    const a=ok.filter(o=>REF[o.k]&&!o.cap),b=ok.filter(o=>!REF[o.k]&&!o.cap);let pair=null;for(const u of a){const v=b.find(v=>v.p===u.p);if(v){pair=[u,v];break}}
+    if(N.ref==='a'&&pair){const[u,v]=pair,df=u.x.annualDisc-v.x.annualDisc;h+=`<div class="nc"><h3>要退還，每年多繳 ${yen(df)} 元</h3><p style="margin:6px 0 0">同樣保額 ${q.amt} 萬、${u.p} 年期，最便宜的退還型（${u.c.name}）和不退還型（${v.c.name}）相比，${u.p} 年共差約 ${wan(df*u.p)} 萬。</p></div>`}
+    h+=`<div class="section-label">適合的險種</div>`+L.map(o=>card(o,q)).join('');
+    if(ok.length)h+=`<button type="button" class="nb p" data-go="all">把這些商品帶入完整比較</button><button type="button" class="nb" id="n-copy">複製規劃摘要</button><div id="n-out"></div>`;
+    h+='<div class="src" style="margin-top:12px">費用為估計值，未計物價上漲。給付條件、次數、免責期間與各商品最高保額，以保單條款及核保規範為準。</div>'}
+  R.innerHTML=h;
+}
+function mode(m,top){const n=m==='need';document.body.classList.toggle('need',n);$('nf').hidden=!n;document.querySelectorAll('.nm button').forEach(b=>{const y=b.dataset.m===m;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+  try{localStorage.setItem('ltcMode',m)}catch(e){} if(n)draw(); if(top)document.querySelector('.nm').scrollIntoView({block:'center'})}
+function go(k){const q=need(),L=(plans(q)||[]).filter(o=>!o.bad&&(k==='all'||o.k===k));if(!L.length)return;
+  const keys=new Set(L.map(o=>o.k));SEL_PRODS.clear();document.querySelectorAll('.prod-card').forEach(e=>{const y=keys.has(e.dataset.prod);if(y)SEL_PRODS.add(e.dataset.prod);e.classList.toggle('active',y);e.querySelector('.prod-check').textContent=y?'✓':''});
+  $('amount').value=k==='all'?q.amt:L[0].amt;if(k!=='all')$('p-'+L[0].p).checked=true;mode('direct');calculate()}
+function summary(){const q=need(),L=(plans(q)||[]).filter(o=>!o.bad);
+  return[`【長照需求規劃】`,`照顧方式：${CARE[N.care].t}`,`每月需要：約 ${wan(q.total)} 萬元`,q.have?`已有準備：每月 ${wan(q.have)} 萬元`:'',`每月還缺：約 ${wan(q.gap)} 萬元`,`建議保額：${q.amt} 萬元${N.pct<100?`（先補 ${N.pct}%）`:''}`,``,...L.map(o=>`・${o.c.name}（${o.k}）${o.p} 年期，保額 ${o.amt} 萬：年繳 ${yen(o.x.annualDisc)} 元，${REF[o.k]?'保費退還型':'不退還型'}`),``,`費用為估計值，實際保費與給付以保單條款及核保結果為準。`].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m)mode(d.m,true);
+  else if(d.g){N[d.g]=d.v;if(d.g==='care')setCare(d.v);draw()}
+  else if(d.d){const i=$('n-'+d.i);i.value=Math.max(0,(+i.value||0)+ +d.d);draw()}
+  else if(d.p&&b.closest('.np')){N.pct=+d.p;draw()}
+  else if(d.go)go(d.go);
+  else if(b.id==='nf-go')$('n-r').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else if(b.id==='n-copy'){const t=summary(),fail=()=>{$('n-out').innerHTML='<textarea readonly rows="10" style="width:100%;margin-top:8px;font:16px/1.6 var(--sans);padding:12px;border:1.5px solid #c8d5e7;border-radius:12px"></textarea>';const a=$('n-out').firstChild;a.value=t;a.select()};
+    try{navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製，可以貼到 LINE'},fail)}catch(x){fail()}}
+});
+document.addEventListener('input',e=>{if(document.body.classList.contains('need')&&(e.target.closest('.nq')||e.target.closest('.input-card')))draw()});
+document.addEventListener('change',e=>{if(document.body.classList.contains('need')&&e.target.closest('.input-card'))draw()});
+setCare('f');let m='need';try{m=localStorage.getItem('ltcMode')||m}catch(e){}mode(m);
+}
 </script>
 <script src="./assets/age.js"></script>
 </body>
